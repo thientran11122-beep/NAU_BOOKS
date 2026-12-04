@@ -1,0 +1,527 @@
+
+@model NAU_BOOKS.Web.Models.Order
+
+@{
+    ViewData["Title"] = T["Orders.DetailTitle"];
+    ViewBag.ActiveAccountSection = "Orders";
+    Layout = "~/Views/Shared/_CustomerAccountLayout.cshtml";
+
+    var status = (Model.Status ?? "").Trim().ToLowerInvariant();
+
+    // Xác định bước hiện tại dựa trên trạng thái lưu trong MongoDB.
+    int currentStep = 0;
+
+    if (status.Contains("xác nhận") || status.Contains("chuẩn bị"))
+        currentStep = 1;
+    else if (status.Contains("đang giao") || status.Contains("vận chuyển"))
+        currentStep = 2;
+    else if (status.Contains("đã giao") || status.Contains("hoàn thành"))
+        currentStep = 3;
+    else if (status.Contains("đã hủy") || status.Contains("hủy"))
+        currentStep = -1;
+
+    var steps = new[]
+    {
+        T["Orders.Step.Placed"].Value,
+        T["Orders.Step.Confirmed"].Value,
+        T["Orders.Step.Shipping"].Value,
+        T["Orders.Step.Delivered"].Value,
+        T["Orders.Step.Review"].Value
+    };
+
+    var address = string.Join(", ",
+        new[] { Model.Address, Model.Ward, Model.Province }
+            .Where(x => !string.IsNullOrWhiteSpace(x)));
+
+    var totalQuantity = Model.Items?.Sum(x => x.Quantity) ?? 0;
+    var subtotal = Model.Items?.Sum(x => x.Subtotal) ?? 0;
+    string LocalizeOrderStatus(string value) => value switch
+    {
+        "Chờ xác nhận" => T["Orders.Status.Pending"],
+        "Đã xác nhận" => T["Orders.Status.Confirmed"],
+        "Đang giao hàng" => T["Orders.Status.Shipping"],
+        "Đã giao hàng" => T["Orders.Status.Delivered"],
+        "Đã hủy" => T["Orders.Status.Cancelled"],
+        _ => value
+    };
+}
+
+<style>
+    .order-detail-page {
+        background: #f5f5f5;
+        min-height: 100vh;
+        padding: 28px 0 50px;
+    }
+
+    .order-detail-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+
+    .order-topline {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 16px;
+        margin-bottom: 28px;
+        font-size: 14px;
+    }
+
+    .order-code {
+        color: #d70018;
+        font-weight: 700;
+    }
+
+    .order-progress {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin: 35px 10px 18px;
+    }
+
+    .order-progress::before {
+        content: "";
+        position: absolute;
+        height: 3px;
+        background: #e5e5e5;
+        top: 18px;
+        left: 8%;
+        right: 8%;
+        z-index: 0;
+    }
+
+    .order-progress-line {
+        position: absolute;
+        height: 3px;
+        background: #28a745;
+        top: 18px;
+        left: 8%;
+        z-index: 1;
+        transition: width .3s ease;
+    }
+
+    .order-step {
+        width: 20%;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        font-size: 12px;
+        color: #777;
+    }
+
+    .order-step-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid #ddd;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        color: #aaa;
+        font-size: 16px;
+    }
+
+    .order-step.done .order-step-icon,
+    .order-step.active .order-step-icon {
+        border-color: #28a745;
+        background: #fff;
+        color: #28a745;
+    }
+
+    .order-step.done,
+    .order-step.active {
+        color: #218838;
+        font-weight: 600;
+    }
+
+    .order-step-label {
+        max-width: 125px;
+        margin: auto;
+    }
+
+    .order-status-message {
+        background: #f0fff4;
+        border: 1px solid #c9efd4;
+        border-radius: 8px;
+        padding: 13px 16px;
+        color: #218838;
+        margin-top: 25px;
+    }
+
+    .order-section-title {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .order-info-label {
+        color: #777;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .order-info-value {
+        font-weight: 600;
+        margin-bottom: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .order-product {
+        display: flex;
+        gap: 16px;
+        padding: 18px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .order-product img {
+        width: 82px;
+        height: 105px;
+        object-fit: contain;
+        border: 1px solid #eee;
+        border-radius: 6px;
+        padding: 4px;
+        background: #fff;
+    }
+
+    .order-product-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .order-product-title {
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .order-product-price {
+        color: #d70018;
+        font-weight: 700;
+    }
+
+    .order-total-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px dashed #eee;
+    }
+
+    .order-grand-total {
+        color: #d70018;
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    .order-cancelled {
+        background: #fff3f3;
+        border: 1px solid #f2c5c5;
+        color: #c62828;
+        padding: 14px;
+        border-radius: 8px;
+        margin-top: 20px;
+    }
+
+    @@media (max-width: 767px) {
+        .order-detail-card {
+            padding: 16px;
+        }
+
+        .order-progress {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .order-step {
+            font-size: 10px;
+        }
+
+        .order-step-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 13px;
+        }
+
+        .order-progress::before,
+        .order-progress-line {
+            top: 15px;
+        }
+
+        .order-product img {
+            width: 68px;
+            height: 90px;
+        }
+    }
+</style>
+
+<div class="order-detail-page">
+    <div class="container">
+
+        <!-- ĐẦU TRANG -->
+        <div class="order-detail-card">
+
+            <div class="order-topline">
+                <a asp-controller="Orders"
+                   asp-action="Index"
+                   class="text-decoration-none text-secondary">
+                    <i class="bi bi-arrow-left"></i>
+                    @T["Orders.BackToList"]
+                </a>
+
+                <div>
+                    @T["Checkout.OrderCode"].Value.ToUpperInvariant():
+                    <span class="order-code">@Model.OrderCode</span>
+                    <span class="mx-2">|</span>
+                    <strong>@LocalizeOrderStatus(Model.Status ?? string.Empty)</strong>
+                </div>
+            </div>
+
+            <!-- TIẾN TRÌNH ĐƠN HÀNG -->
+            @if (currentStep >= 0)
+            {
+                var progressWidth = currentStep * 21;
+
+                <div class="order-progress">
+
+                    <div class="order-progress-line"
+                         style="width: calc(@progressWidth%);">
+                    </div>
+
+                    @for (int i = 0; i < steps.Length; i++)
+                    {
+                        var stepClass = i < currentStep
+                            ? "done"
+                            : i == currentStep
+                                ? "active"
+                                : "";
+
+                        var icons = new[]
+                        {
+                            "bi-receipt",
+                            "bi-clipboard-check",
+                            "bi-truck",
+                            "bi-house-check",
+                            "bi-star"
+                        };
+
+                        <div class="order-step @stepClass">
+                            <div class="order-step-icon">
+                                <i class="bi @icons[i]"></i>
+                            </div>
+
+                            <div class="order-step-label">
+                                @steps[i]
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="order-cancelled">
+                    <i class="bi bi-x-circle-fill me-2"></i>
+                    @T["Orders.CancelledMessage"]
+                </div>
+            }
+
+            <div class="order-status-message">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                @T["Orders.CurrentStatus"]:
+                <strong>@LocalizeOrderStatus(Model.Status ?? string.Empty)</strong>
+            </div>
+
+            <div class="text-muted small mt-3">
+                @T["Orders.OrderDate"]:
+                @Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+            </div>
+        </div>
+
+        <!-- ĐỊA CHỈ VÀ THÔNG TIN NHẬN HÀNG -->
+        <div class="order-detail-card">
+            <h3 class="order-section-title">
+                <i class="bi bi-geo-alt text-danger me-2"></i>
+                @T["Checkout.DeliveryInformation"]
+            </h3>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="order-info-label">@T["Checkout.RecipientName"]</div>
+                    <div class="order-info-value">@Model.CustomerName</div>
+
+                    <div class="order-info-label">@T["Auth.Phone"]</div>
+                    <div class="order-info-value">@Model.Phone</div>
+
+                    <div class="order-info-label">Email</div>
+                    <div class="order-info-value">
+                        @(string.IsNullOrWhiteSpace(Model.Email)
+                            ? T["Orders.NotProvided"]
+                            : Model.Email)
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="order-info-label">@T["Checkout.Address"]</div>
+                    <div class="order-info-value">
+                        @(string.IsNullOrWhiteSpace(address)
+                            ? T["Orders.NoAddress"]
+                            : address)
+                    </div>
+
+                    <div class="order-info-label">@T["Checkout.Note"]</div>
+                    <div class="order-info-value">
+                        @(string.IsNullOrWhiteSpace(Model.Note)
+                            ? T["Orders.NoNote"]
+                            : Model.Note)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SẢN PHẨM -->
+        <div class="order-detail-card">
+            <h3 class="order-section-title">
+                <i class="bi bi-box-seam text-danger me-2"></i>
+                @T["Orders.ProductsOrdered"]
+            </h3>
+
+            @if (Model.Items != null && Model.Items.Count > 0)
+            {
+                @foreach (var item in Model.Items)
+                {
+                    var imageUrl = string.IsNullOrWhiteSpace(item.ImageUrl)
+                        ? Url.Content("~/assets/naubooks-logo.png")
+                        : item.ImageUrl;
+
+                    <div class="order-product">
+                        <img src="@imageUrl"
+                             alt="@item.Title"
+                             onerror="this.onerror=null;this.src='@Url.Content("~/assets/naubooks-logo.png")';" />
+
+                        <div class="order-product-info">
+                            <div class="order-product-title">
+                                @item.Title
+                            </div>
+
+                            <div class="text-muted small">
+                                @T["Product.Author"]: @item.Author
+                            </div>
+
+                            <div class="text-muted small mt-2">
+                                @T["Common.Quantity"]: @item.Quantity
+                            </div>
+
+                            <div class="order-product-price mt-2">
+                                @item.Subtotal.ToString("N0") đ
+                            </div>
+                        </div>
+
+                        <div class="text-end small text-muted">
+                            @item.Price.ToString("N0") đ / cuốn
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">@T["Orders.NoProducts"]</p>
+            }
+
+            <!-- TỔNG TIỀN -->
+            <div class="mt-4">
+                <div class="order-total-row">
+                    <span>@T["Cart.TotalQuantity"]</span>
+                    <strong>@T["Common.ProductCount", totalQuantity]</strong>
+                </div>
+
+                <div class="order-total-row">
+                    <span>@T["Orders.ItemsSubtotal"]</span>
+                    <strong>@subtotal.ToString("N0") đ</strong>
+                </div>
+
+                <div class="order-total-row">
+                    <span>@T["Checkout.PaymentMethod"]</span>
+                    <strong>
+                        @(Model.PaymentMethod == "COD"
+                            ? T["Checkout.CashOnDelivery"]
+                            : T["Checkout.BankTransfer"])
+                    </strong>
+                </div>
+
+                <div class="order-total-row">
+                    <span>@T["Orders.PaymentStatus"]</span>
+                    <strong>@Model.PaymentStatus</strong>
+                </div>
+
+                <div class="order-total-row border-0 pt-3">
+                    <strong>@T["Checkout.TotalPayment"]</strong>
+                    <span class="order-grand-total">
+                        @Model.TotalAmount.ToString("N0") đ
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-detail-card">
+            <h3 class="order-section-title">
+                <i class="bi bi-clock-history text-danger me-2"></i>
+                @T["Orders.StatusHistory"]
+            </h3>
+            @if (Model.StatusHistory == null || Model.StatusHistory.Count == 0)
+            {
+                <p class="text-muted mb-0">@T["Orders.NoStatusUpdates"]</p>
+            }
+            else
+            {
+                <div class="border-start border-2 border-danger ps-3 ms-2">
+                    @foreach (var history in Model.StatusHistory.OrderByDescending(x => x.UpdatedAt))
+                    {
+                        <div class="mb-3">
+                            <span class="badge bg-danger-subtle text-danger">@history.Status</span>
+                            <div class="fw-semibold mt-1">@history.Note</div>
+                            <small class="text-muted">
+                                @history.UpdatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                · @history.UpdatedBy
+                            </small>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- NÚT ĐIỀU HƯỚNG -->
+        <div class="d-flex flex-wrap gap-2 justify-content-between">
+            <a asp-controller="Orders"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>
+                @T["Orders.BackToList"]
+            </a>
+
+            <a asp-controller="Books"
+               asp-action="Index"
+               class="btn btn-danger">
+                <i class="bi bi-book me-1"></i>
+                @T["Cart.ContinueShopping"]
+            </a>
+            @if (Model.Status == "Chờ xác nhận" &&
+                 string.Equals(Model.PaymentStatus, "Chưa thanh toán", StringComparison.OrdinalIgnoreCase))
+            {
+                <form asp-controller="Orders" asp-action="Cancel" method="post"
+                      onsubmit="return confirm('@T["Orders.ConfirmCancel"]');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button type="submit" class="btn btn-outline-danger">
+                        <i class="bi bi-x-circle me-1"></i> @T["Orders.CancelOrder"]
+                    </button>
+                </form>
+            }
+        </div>
+
+    </div>
+</div>

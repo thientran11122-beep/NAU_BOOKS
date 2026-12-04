@@ -1,0 +1,99 @@
+@model NAU_BOOKS.Web.ViewModels.AddressBookViewModel
+@{
+    ViewData["Title"] = T["Account.AddressBook"];
+    ViewBag.ActiveAccountSection = "Addresses";
+    Layout = "~/Views/Shared/_CustomerAccountLayout.cshtml";
+}
+
+<div class="nau-profile-card">
+    <div class="nau-profile-title">
+        <div><h3>@T["Account.AddressBook"]</h3><p>@T["Account.ManageAddresses"]</p></div>
+        <i class="bi bi-geo-alt"></i>
+    </div>
+
+    @if (Model.Addresses.Count == 0)
+    {
+        <div class="alert alert-light border">@T["Account.NoAddresses"]</div>
+    }
+    @foreach (var address in Model.Addresses)
+    {
+        <article class="account-list-card">
+            <div>
+                <strong>@address.RecipientName</strong>
+                @if (address.IsDefault)
+                {
+                    <span class="badge text-bg-danger ms-2">@T["Account.Default"]</span>
+                }
+                <div class="text-muted">@address.Phone</div>
+                <div>@address.StreetAddress, @address.Ward, @address.District, @address.Province</div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-action="Addresses" asp-route-editId="@address.Id" class="btn btn-sm btn-outline-danger">@T["Account.Edit"]</a>
+                @if (!address.IsDefault)
+                {
+                    <form asp-action="SetDefaultAddress" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@address.Id" />
+                        <button class="btn btn-sm btn-outline-secondary" type="submit">@T["Account.SetDefault"]</button>
+                    </form>
+                }
+                <form asp-action="DeleteAddress" method="post" onsubmit="return confirm('@T["Account.ConfirmDeleteAddress"]');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@address.Id" />
+                    <button class="btn btn-sm btn-outline-secondary" type="submit">@T["Account.Delete"]</button>
+                </form>
+            </div>
+        </article>
+    }
+
+    <hr class="my-4" />
+    <h4 class="h5 fw-bold">@(string.IsNullOrWhiteSpace(Model.Form.AddressId) ? T["Account.AddAddress"] : T["Account.UpdateAddress"])</h4>
+    <form asp-action="SaveAddress" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <input asp-for="Form.AddressId" type="hidden" />
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Form.RecipientName" class="form-label">@T["Account.Recipient"]</label>
+                <input asp-for="Form.RecipientName" class="form-control" />
+                <span asp-validation-for="Form.RecipientName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Form.Phone" class="form-label">@T["Auth.Phone"]</label>
+                <input asp-for="Form.Phone" class="form-control" />
+                <span asp-validation-for="Form.Phone" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Form.Province" class="form-label">@T["Account.Province"]</label>
+                <input asp-for="Form.Province" class="form-control" />
+                <span asp-validation-for="Form.Province" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Form.District" class="form-label">@T["Account.District"]</label>
+                <input asp-for="Form.District" class="form-control" />
+                <span asp-validation-for="Form.District" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Form.Ward" class="form-label">@T["Account.Ward"]</label>
+                <input asp-for="Form.Ward" class="form-control" />
+                <span asp-validation-for="Form.Ward" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Form.StreetAddress" class="form-label">@T["Account.StreetAddress"]</label>
+                <input asp-for="Form.StreetAddress" class="form-control" />
+                <span asp-validation-for="Form.StreetAddress" class="text-danger small"></span>
+            </div>
+            <div class="col-12 form-check ms-2">
+                <input asp-for="Form.IsDefault" class="form-check-input" />
+                <label asp-for="Form.IsDefault" class="form-check-label">@T["Account.MakeDefault"]</label>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-danger mt-3">@T["Account.SaveAddress"]</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Form.AddressId))
+        {
+            <a asp-action="Addresses" class="btn btn-outline-secondary mt-3">@T["Account.CancelEdit"]</a>
+        }
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

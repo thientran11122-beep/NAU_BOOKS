@@ -1,0 +1,139 @@
+@model NAU_BOOKS.Web.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = T["Auth.Login"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="account-page">
+    <div class="account-card">
+
+        <!-- LOGO -->
+        <div class="account-brand">
+            <a asp-controller="Home" asp-action="Index">
+                NAU BOOKS
+            </a>
+            <p>@T["Common.Tagline"]</p>
+        </div>
+
+        <!-- TAB ĐĂNG NHẬP / ĐĂNG KÝ -->
+        <div class="account-tabs">
+            <a asp-controller="Account" asp-action="Login" class="active">
+                @T["Auth.Login"]
+            </a>
+
+            <a asp-controller="Account" asp-action="Register">
+                @T["Auth.Register"]
+            </a>
+        </div>
+@if (TempData["AccountMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show"
+         role="alert">
+        <i class="bi bi-check-circle me-2"></i>
+        @TempData["AccountMessage"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
+}
+        <h2>@T["Auth.WelcomeBack"]</h2>
+
+        <p class="account-description">
+            @T["Auth.LoginIntro"]
+        </p>
+
+        <!-- FORM ĐĂNG NHẬP -->
+        <form asp-controller="Account" asp-action="Login" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="account-validation">
+            </div>
+
+            <!-- EMAIL / SỐ ĐIỆN THOẠI -->
+            <div class="account-field">
+                <label asp-for="EmailOrPhone">
+                    @T["Auth.EmailOrPhone"]
+                </label>
+
+                <input asp-for="EmailOrPhone" class="form-control" placeholder="@T["Auth.EnterEmailOrPhone"]"
+                       autocomplete="username" />
+
+                <span asp-validation-for="EmailOrPhone" class="field-error">
+                </span>
+            </div>
+
+            <!-- MẬT KHẨU -->
+            <div class="account-field">
+                <label asp-for="Password">
+                    @T["Auth.Password"]
+                </label>
+
+                <div class="password-wrap">
+                    <input asp-for="Password" type="password" id="loginPassword" class="form-control"
+                           placeholder="@T["Auth.EnterPassword"]" autocomplete="current-password" />
+
+                    <button type="button" class="password-toggle" data-password-toggle="loginPassword"
+                            aria-label="@T["Auth.TogglePassword"]">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+
+                <span asp-validation-for="Password" class="field-error">
+                </span>
+            </div>
+
+            <!-- GHI NHỚ / QUÊN MẬT KHẨU -->
+            <div class="account-options">
+                <label class="remember-option">
+                    <input asp-for="RememberMe" />
+                    <span>@T["Auth.RememberMe"]</span>
+                </label>
+
+                <a asp-controller="Account" asp-action="ForgotPassword" class="forgot-link">
+                    @T["Auth.ForgotPassword"]
+                </a>
+            </div>
+
+            <!-- NÚT ĐĂNG NHẬP -->
+            <button type="submit" class="account-submit">
+                <i class="bi bi-box-arrow-in-right me-2"></i>
+                @T["Auth.Login"]
+            </button>
+
+        </form>
+
+        <!-- ĐĂNG KÝ -->
+        <div class="account-switch">
+            @T["Auth.NoAccount"]
+
+            <a asp-controller="Account" asp-action="Register">
+                @T["Auth.RegisterNow"]
+            </a>
+        </div>
+
+        <!-- BẢO MẬT -->
+        <div class="account-safe">
+            <i class="bi bi-shield-check"></i>
+            @T["Auth.SafeShopping"]
+        </div>
+
+        <!-- QUAY LẠI -->
+        <a asp-controller="Home" asp-action="Index" class="account-back">
+            <i class="bi bi-arrow-left"></i>
+            @T["Auth.BackHome"]
+        </a>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/account.js" asp-append-version="true">
+    </script>
+}

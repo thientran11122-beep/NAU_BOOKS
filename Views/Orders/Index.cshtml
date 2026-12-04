@@ -1,0 +1,133 @@
+
+@model List<NAU_BOOKS.Web.Models.Order>
+
+@{
+    ViewData["Title"] = T["Orders.Title"];
+    ViewBag.ActiveAccountSection = "Orders";
+    Layout = "~/Views/Shared/_CustomerAccountLayout.cshtml";
+
+    string LocalizeOrderStatus(string status) => status switch
+    {
+        "Chờ xác nhận" => T["Orders.Status.Pending"],
+        "Đã xác nhận" => T["Orders.Status.Confirmed"],
+        "Đang giao hàng" => T["Orders.Status.Shipping"],
+        "Đã giao hàng" => T["Orders.Status.Delivered"],
+        "Đã hủy" => T["Orders.Status.Cancelled"],
+        _ => status
+    };
+}
+
+<div class="nau-profile-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">@T["Orders.Title"]</h3>
+            <p class="text-muted mb-0">@T["Orders.TrackOrders"]</p>
+        </div>
+    </div>
+
+    <form method="get" class="row g-2 align-items-end mb-4">
+        <div class="col-sm-8 col-md-5">
+            <label for="status" class="form-label">@T["Orders.FilterByStatus"]</label>
+            <select id="status" name="status" class="form-select">
+                <option value="">@T["Orders.AllOrders"]</option>
+                @foreach (var status in new[] { "Chờ xác nhận", "Đã xác nhận", "Đang giao hàng", "Đã giao hàng", "Đã hủy" })
+                {
+                    <option value="@status" selected="@(string.Equals((string?)ViewBag.SelectedStatus, status, StringComparison.Ordinal) ? "selected" : null)">@LocalizeOrderStatus(status)</option>
+                }
+            </select>
+        </div>
+        <div class="col-auto"><button type="submit" class="btn btn-danger">@T["Orders.Filter"]</button></div>
+    </form>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="text-center p-4">
+            <i class="bi bi-receipt display-1 text-secondary"></i>
+
+            <h4 class="fw-bold mt-3">@T["Orders.Empty"]</h4>
+
+            <p class="text-muted">
+                @T["Cart.EmptyMessage"]
+            </p>
+
+            <a asp-controller="Books"
+               asp-action="Index"
+               class="btn btn-danger mt-2">
+                @T["Cart.ExploreBooks"]
+            </a>
+        </div>
+    }
+    else
+    {
+        <div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@T["Checkout.OrderCode"]</th>
+                            <th>@T["Orders.OrderDate"]</th>
+                            <th>@T["Cart.Total"]</th>
+                            <th>@T["Checkout.PaymentMethod"]</th>
+                            <th>@T["Orders.Status"]</th>
+                            <th class="text-center">@T["Orders.Details"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong class="text-danger">
+                                        @order.OrderCode
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    @order.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        @order.TotalAmount.ToString("N0") đ
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    @if (order.PaymentMethod == "COD")
+                                    {
+                                        <span>@T["Checkout.CashOnDelivery"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@T["Checkout.BankTransfer"]</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-warning text-dark">
+                                        @LocalizeOrderStatus(order.Status)
+                                    </span>
+                                </td>
+
+                                <td class="text-center">
+                                    <a asp-controller="Orders"
+                                       asp-action="Details"
+                                       asp-route-id="@order.Id"
+                                       class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-eye"></i>
+                                        @T["Common.View"]
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-muted small mt-2">
+                @T["Orders.TotalOrders", Model.Count]
+            </div>
+        </div>
+    }
+</div>

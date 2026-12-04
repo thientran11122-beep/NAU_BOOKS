@@ -1,0 +1,689 @@
+﻿
+@model NAU_BOOKS.Web.ViewModels.HomePageViewModel
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/flash-sale.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/christmas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/best-sellers.css" asp-append-version="true" />
+}
+
+@{
+    ViewData["Title"] = T["Home.Title"];
+
+    var sideBannerItems = Model.PromoBanners
+        .Take(2)
+        .Select(banner => (
+            Title: banner.Title,
+            ImageUrl: banner.ImageUrl,
+            MobileImageUrl: banner.MobileImageUrl,
+            LinkUrl: banner.LinkUrl))
+        .ToList();
+
+    var currentSideBanners = new[]
+    {
+        (
+            Title: "Banner sách mới NAU BOOKS",
+            ImageUrl: Url.Content("~/assets/Banner2.webp"),
+            MobileImageUrl: string.Empty,
+            LinkUrl: "#sach-moi"
+        ),
+        (
+            Title: "Banner tri ân thầy cô NAU BOOKS",
+            ImageUrl: Url.Content("~/assets/Banner3.1.png"),
+            MobileImageUrl: string.Empty,
+            LinkUrl: "#uu-dai"
+        )
+    };
+
+    if (sideBannerItems.Count < 2)
+    {
+        sideBannerItems.AddRange(
+            currentSideBanners.Skip(sideBannerItems.Count));
+    }
+
+    sideBannerItems.Add(
+        ("Banner 5", Url.Content("~/images/Banner 5.png"), string.Empty, string.Empty));
+    sideBannerItems.Add(
+        ("Banner 6", Url.Content("~/images/Banner 6.png"), string.Empty, string.Empty));
+
+    var sideBannerSlides = sideBannerItems.Chunk(2).ToList();
+}
+
+@functions {
+    private static string? SafeBannerLink(string? linkUrl)
+    {
+        if (string.IsNullOrWhiteSpace(linkUrl))
+            return null;
+
+        var link = linkUrl.Trim();
+        if (link.StartsWith("/", StringComparison.Ordinal))
+        {
+            return !link.StartsWith("//", StringComparison.Ordinal) &&
+                   !link.Contains('\\')
+                ? link
+                : null;
+        }
+
+        if (link.StartsWith("#", StringComparison.Ordinal))
+            return link;
+
+        return Uri.TryCreate(link, UriKind.Absolute, out var uri) &&
+               (uri.Scheme == Uri.UriSchemeHttps ||
+                uri.Scheme == Uri.UriSchemeHttp)
+            ? link
+            : null;
+    }
+
+    private static bool IsChristmasBanner(NAU_BOOKS.Web.Models.Banner banner)
+    {
+        var titleAndDescription = $"{banner.Title} {banner.Description}";
+        if (titleAndDescription.Contains("Giáng Sinh", StringComparison.OrdinalIgnoreCase) ||
+            titleAndDescription.Contains("Christmas", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        var imagePath = Uri.UnescapeDataString(banner.ImageUrl ?? string.Empty);
+        return imagePath.EndsWith("/banner 1.png", StringComparison.OrdinalIgnoreCase);
+    }
+}
+
+<div class="homepage">
+
+    @if (ViewData["CatalogError"] is string catalogError)
+    {
+        <div class="container mt-3">
+            <div class="alert alert-warning mb-0">@catalogError</div>
+        </div>
+    }
+
+    <!-- =====================================
+         HERO BANNERS
+    ====================================== -->
+    <section class="home-hero container">
+
+        <!-- MAIN SLIDER -->
+        <div id="mainBanner"
+             class="carousel slide main-slider"
+             data-bs-ride="carousel"
+             data-bs-interval="4500"
+             data-bs-pause="hover">
+
+            @if (Model.HeroBanners.Count > 0)
+            {
+                <div class="carousel-indicators">
+                    @for (var index = 0; index < Model.HeroBanners.Count; index++)
+                    {
+                        <button type="button"
+                                data-bs-target="#mainBanner"
+                                data-bs-slide-to="@index"
+                                class="@(index == 0 ? "active" : "")"
+                                aria-label="@T["Home.BannerNumber", index + 1]"
+                                aria-current="@(index == 0 ? "true" : null)">
+                        </button>
+                    }
+                </div>
+
+                <div class="carousel-inner">
+                    @for (var index = 0; index < Model.HeroBanners.Count; index++)
+                    {
+                        var banner = Model.HeroBanners[index];
+                        var link = IsChristmasBanner(banner)
+                            ? Url.RouteUrl("PublicEventDetail", new { slug = Model.ChristmasEventSlug })
+                            : SafeBannerLink(banner.LinkUrl);
+                        <div class="carousel-item @(index == 0 ? "active" : "")">
+                            @if (link != null)
+                            {
+                                <a href="@link">
+                                    <picture>
+                                        @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                                        {
+                                            <source media="(max-width: 576px)"
+                                                    srcset="@banner.MobileImageUrl" />
+                                        }
+                                        <img src="@banner.ImageUrl"
+                                             alt="@banner.Title"
+                                             class="banner-image" />
+                                    </picture>
+                                </a>
+                            }
+                            else
+                            {
+                                <picture>
+                                    @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                                    {
+                                        <source media="(max-width: 576px)"
+                                                srcset="@banner.MobileImageUrl" />
+                                    }
+                                    <img src="@banner.ImageUrl"
+                                         alt="@banner.Title"
+                                         class="banner-image" />
+                                </picture>
+                            }
+                        </div>
+                    }
+                </div>
+
+                @if (Model.HeroBanners.Count > 1)
+                {
+                    <button class="carousel-control-prev"
+                            type="button"
+                            data-bs-target="#mainBanner"
+                            data-bs-slide="prev"
+                            aria-label="@T["Home.PreviousBanner"]">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <button class="carousel-control-next"
+                            type="button"
+                            data-bs-target="#mainBanner"
+                            data-bs-slide="next"
+                            aria-label="@T["Home.NextBanner"]">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                }
+            }
+            else
+            {
+                <div class="carousel-inner" aria-live="polite"></div>
+            }
+
+        </div>
+
+
+        <!-- SIDE BANNERS -->
+        <div id="sideBannerCarousel"
+             class="carousel slide side-banner-carousel"
+             data-bs-ride="carousel"
+             data-bs-interval="4500"
+             data-bs-pause="hover">
+            @if (sideBannerSlides.Count > 1)
+            {
+                <div class="carousel-indicators">
+                    @for (var index = 0; index < sideBannerSlides.Count; index++)
+                    {
+                        <button type="button"
+                                data-bs-target="#sideBannerCarousel"
+                                data-bs-slide-to="@index"
+                                class="@(index == 0 ? "active" : "")"
+                                aria-label="@T["Home.SideBannerGroup", index + 1]"
+                                aria-current="@(index == 0 ? "true" : null)">
+                        </button>
+                    }
+                </div>
+            }
+
+            <div class="carousel-inner">
+                @for (var slideIndex = 0; slideIndex < sideBannerSlides.Count; slideIndex++)
+                {
+                    <div class="carousel-item @(slideIndex == 0 ? "active" : "")">
+                        <div class="side-banner-stack">
+                            @foreach (var banner in sideBannerSlides[slideIndex])
+                            {
+                                var link = SafeBannerLink(banner.LinkUrl);
+                                <div class="side-banner">
+                                    @if (link != null)
+                                    {
+                                        <a href="@link">
+                                            <picture>
+                                                @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                                                {
+                                                    <source media="(max-width: 576px)"
+                                                            srcset="@banner.MobileImageUrl" />
+                                                }
+                                                <img src="@banner.ImageUrl"
+                                                     alt="@banner.Title"
+                                                     loading="lazy" />
+                                            </picture>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <picture>
+                                            @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                                            {
+                                                <source media="(max-width: 576px)"
+                                                        srcset="@banner.MobileImageUrl" />
+                                            }
+                                            <img src="@banner.ImageUrl"
+                                                 alt="@banner.Title"
+                                                 loading="lazy" />
+                                        </picture>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (sideBannerSlides.Count > 1)
+            {
+                <button class="carousel-control-prev"
+                        type="button"
+                        data-bs-target="#sideBannerCarousel"
+                        data-bs-slide="prev"
+                        aria-label="@T["Home.PreviousSideBanner"]">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next"
+                        type="button"
+                        data-bs-target="#sideBannerCarousel"
+                        data-bs-slide="next"
+                        aria-label="@T["Home.NextSideBanner"]">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            }
+        </div>
+
+    </section>
+
+    @section Scripts {
+        <script src="~/js/flash-sale.js" asp-append-version="true"></script>
+        <script src="~/js/best-sellers.js" asp-append-version="true" defer></script>
+        @if (Model.ChristmasCampaign != null)
+        {
+            <script src="~/js/christmas.js" asp-append-version="true"></script>
+        }
+    }
+    <section id="secondary-banners" class="home-secondary-banners container" aria-label="@T["Home.SideBanners"]">
+        <div class="home-secondary-banner-grid">
+            <a class="home-secondary-banner" href="#secondary-banners" aria-label="@T["Home.SideBannerNumber", 1]">
+                <img src="@Url.Content("~/images/banner phụ 1.webp")"
+                     alt="@T["Home.SideBannerNumber", 1]"
+                     loading="lazy"
+                     decoding="async" />
+            </a>
+            <a class="home-secondary-banner" href="#secondary-banners" aria-label="@T["Home.SideBannerNumber", 2]">
+                <img src="@Url.Content("~/images/banner phụ 2.gif")"
+                     alt="@T["Home.SideBannerNumber", 2]"
+                     loading="lazy"
+                     decoding="async" />
+            </a>
+            <a class="home-secondary-banner" href="#secondary-banners" aria-label="@T["Home.SideBannerNumber", 3]">
+                <img src="@Url.Content("~/images/banner phụ 3.webp")"
+                     alt="@T["Home.SideBannerNumber", 3]"
+                     loading="lazy"
+                     decoding="async" />
+            </a>
+            <a class="home-secondary-banner" href="#secondary-banners" aria-label="@T["Home.SideBannerNumber", 4]">
+                <img src="@Url.Content("~/images/banner phụ 4.webp")"
+                     alt="@T["Home.SideBannerNumber", 4]"
+                     loading="lazy"
+                     decoding="async" />
+            </a>
+        </div>
+    </section>
+
+    @if (Model.PromoBanners.Count > 2)
+    {
+        <section class="promo-extra-banners container" aria-label="@T["Home.PromoBanners"]">
+            @foreach (var banner in Model.PromoBanners.Skip(2))
+            {
+                var link = SafeBannerLink(banner.LinkUrl);
+                <div class="promo-extra-banner">
+                    @if (link != null)
+                    {
+                        <a href="@link">
+                            <picture>
+                                @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                                {
+                                    <source media="(max-width: 576px)"
+                                            srcset="@banner.MobileImageUrl" />
+                                }
+                                <img src="@banner.ImageUrl" alt="@banner.Title" loading="lazy" />
+                            </picture>
+                        </a>
+                    }
+                    else
+                    {
+                        <picture>
+                            @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                            {
+                                <source media="(max-width: 576px)"
+                                        srcset="@banner.MobileImageUrl" />
+                            }
+                            <img src="@banner.ImageUrl" alt="@banner.Title" loading="lazy" />
+                        </picture>
+                    }
+                </div>
+            }
+        </section>
+    }
+
+    @if (Model.FlashSaleCampaign != null)
+    {
+        <partial name="_FlashSaleSection" model="Model.FlashSaleCampaign" />
+    }
+
+    @if (Model.ChristmasCampaign != null)
+    {
+        <partial name="_ChristmasSection" model="Model.ChristmasCampaign" />
+    }
+
+    <!-- =====================================
+         QUICK ACCESS
+    ====================================== -->
+    @{
+        var holidayFestUrl = Model.ChristmasCampaign is not null
+            ? "#christmas-space"
+            : "#uu-dai";
+    }
+    <section class="quick-access container" aria-label="@T["Home.QuickCategories"]">
+        <a href="@holidayFestUrl" class="quick-item" aria-label="@T["Home.HolidayFest"]">
+            <span class="quick-icon-badge quick-icon-holiday" aria-hidden="true">
+                <i class="bi bi-tree-fill"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.HolidayFest"]</span>
+        </a>
+
+        <a href="#uu-dai" class="quick-item" aria-label="@T["Home.CheckInRewards"]">
+            <span class="quick-icon-badge quick-icon-reward" aria-hidden="true">
+                <i class="bi bi-calendar-check-fill"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.CheckInRewards"]</span>
+        </a>
+
+        <a asp-controller="Books" asp-action="Index" asp-route-keyword="Máy tính"
+           class="quick-item" aria-label="@T["Home.Computers"]">
+            <span class="quick-icon-badge quick-icon-computer" aria-hidden="true">
+                <i class="bi bi-calculator-fill"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.Computers"]</span>
+        </a>
+
+        <a asp-controller="Books" asp-action="Index" asp-route-keyword="Gift Card"
+           class="quick-item" aria-label="@T["Home.GiftCards"]">
+            <span class="quick-icon-badge quick-icon-gift-card" aria-hidden="true">
+                <i class="bi bi-gift-fill"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.GiftCards"]</span>
+        </a>
+
+        <a asp-controller="Account" asp-action="Vouchers"
+           class="quick-item" aria-label="@T["Home.Discounts"]">
+            <span class="quick-icon-badge quick-icon-discount" aria-hidden="true">
+                <i class="bi bi-ticket-perforated-fill"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.Discounts"]</span>
+        </a>
+
+        <a asp-controller="Books" asp-action="Index" asp-route-keyword="Deli"
+           class="quick-item" aria-label="@T["Home.Deli"]">
+            <span class="quick-icon-badge quick-icon-deli" aria-hidden="true">
+                <i class="bi bi-pencil-fill"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.Deli"]</span>
+        </a>
+
+        <a href="#sach-moi" class="quick-item" aria-label="@T["Home.NewProducts"]">
+            <span class="quick-icon-badge quick-icon-new" aria-hidden="true">
+                <i class="bi bi-stars"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.NewProducts"]</span>
+        </a>
+
+        <a asp-controller="Books" asp-action="Index" asp-route-keyword="Đồ chơi"
+           class="quick-item" aria-label="@T["Home.Toys"]">
+            <span class="quick-icon-badge quick-icon-toys" aria-hidden="true">
+                <i class="bi bi-puzzle-fill"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.Toys"]</span>
+        </a>
+
+        <a asp-controller="Books" asp-action="Index" asp-route-keyword="Foreign Books"
+           class="quick-item" aria-label="@T["Home.ForeignBooks"]">
+            <span class="quick-icon-badge quick-icon-foreign" aria-hidden="true">
+                <i class="bi bi-globe2"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.ForeignBooks"]</span>
+        </a>
+
+        <a href="#sach-manga" class="quick-item" aria-label="@T["Home.Manga"]">
+            <span class="quick-icon-badge quick-icon-manga" aria-hidden="true">
+                <i class="bi bi-book-half"></i>
+            </span>
+            <span class="quick-item-label">@T["Home.Manga"]</span>
+        </a>
+    </section>
+
+
+    <!-- =====================================
+         CATEGORIES
+    ====================================== -->
+    <section class="store-section container" id="danh-muc">
+
+        <div class="store-section-heading">
+
+            <h2>@T["Home.Categories"]</h2>
+
+            <a asp-controller="Books" asp-action="Index">
+                @T["Home.ViewAll"]
+                <i class="bi bi-chevron-right"></i>
+            </a>
+
+        </div>
+
+        <div class="category-list">
+
+            @if (Model.Categories.Count > 0)
+            {
+                foreach (var category in Model.Categories.Where(category => category.IsActive))
+                {
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       asp-route-categoryId="@category.Id"
+                       class="category-item">
+                        <i class="bi bi-journal-bookmark"></i>
+                        <span>@category.Name</span>
+                    </a>
+                }
+            }
+            else
+            {
+                <p class="text-muted">@T["Home.NoCategories"]</p>
+            }
+
+        </div>
+
+    </section>
+
+
+    <partial name="_BestSellers" model="Model.BestSellerSection" />
+
+
+    <!-- =====================================
+         NEW BOOKS
+    ====================================== -->
+    <section class="store-section container"
+             id="sach-moi">
+
+        <div class="store-section-heading">
+
+            <h2>
+                <i class="bi bi-bookmark-star"></i>
+                @T["Home.NewBooks"]
+            </h2>
+
+            <a href="#sach-moi">
+                @T["Home.ViewAll"]
+                <i class="bi bi-chevron-right"></i>
+            </a>
+
+        </div>
+
+        @if (Model.NewBooks.Count > 0)
+        {
+            <div class="product-grid">
+                @foreach (var book in Model.NewBooks)
+                {
+                    <partial name="_BookCard" model="book" />
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">@T["Home.NoNewBooks"]</p>
+        }
+
+    </section>
+
+    <section class="store-section container" id="sach-noi-bat">
+        <div class="store-section-heading">
+            <h2><i class="bi bi-stars"></i> @T["Home.FeaturedBooks"]</h2>
+            <a asp-controller="Books" asp-action="Index">
+                @T["Home.ViewAll"]
+                <i class="bi bi-chevron-right"></i>
+            </a>
+        </div>
+
+        @if (Model.FeaturedBooks.Count > 0)
+        {
+            <div class="product-grid">
+                @foreach (var book in Model.FeaturedBooks)
+                {
+                    <partial name="_BookCard" model="book" />
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">@T["Home.NoFeaturedBooks"]</p>
+        }
+    </section>
+
+
+    <!-- =====================================
+         MANGA
+    ====================================== -->
+    <section class="store-section container"
+             id="sach-manga">
+
+        <div class="store-section-heading">
+
+            <h2>
+                <i class="bi bi-book"></i>
+                @T["Home.MangaWorld"]
+            </h2>
+
+            <a href="#sach-manga">
+                @T["Home.ExploreNow"]
+                <i class="bi bi-chevron-right"></i>
+            </a>
+
+        </div>
+
+        @if (Model.MiddleBanners.Count > 0)
+        {
+            <div class="middle-banner-grid">
+                @foreach (var banner in Model.MiddleBanners)
+                {
+                    var link = SafeBannerLink(banner.LinkUrl);
+                    <div class="middle-banner">
+                        @if (link != null)
+                        {
+                            <a href="@link">
+                                <picture>
+                                    @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                                    {
+                                        <source media="(max-width: 576px)"
+                                                srcset="@banner.MobileImageUrl" />
+                                    }
+                                    <img src="@banner.ImageUrl" alt="@banner.Title" loading="lazy" />
+                                </picture>
+                            </a>
+                        }
+                        else
+                        {
+                            <picture>
+                                @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                                {
+                                    <source media="(max-width: 576px)"
+                                            srcset="@banner.MobileImageUrl" />
+                                }
+                                <img src="@banner.ImageUrl" alt="@banner.Title" loading="lazy" />
+                            </picture>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="manga-banner">
+                <a href="#sach-manga">
+                    <img src="@Url.Content("~/assets/Banner3.1.png")"
+                         alt="@T["Home.MangaWorld"]" loading="lazy" />
+                </a>
+            </div>
+        }
+
+    </section>
+
+
+    <!-- =====================================
+         PROMOTION
+    ====================================== -->
+    <section class="promotion-area container"
+             id="uu-dai">
+
+        <div class="promotion-content">
+
+            <span>@T["Home.PromotionProgram"]</span>
+
+            <h2>
+                @T["Home.ReadEveryDay"]
+                <br />
+                @T["Home.GetOffers"]
+            </h2>
+
+            <p>
+                @T["Home.ShareKnowledge"]
+            </p>
+
+            <a href="#sach-ban-chay">
+                @T["Home.ExploreNow"]
+            </a>
+
+        </div>
+
+        <i class="bi bi-gift-fill"></i>
+
+    </section>
+
+    @if (Model.FooterBanners.Count > 0)
+    {
+        <section class="footer-banner-grid container" aria-label="@T["Home.FooterBanners"]">
+            @foreach (var banner in Model.FooterBanners)
+            {
+                var link = SafeBannerLink(banner.LinkUrl);
+                <div class="footer-banner">
+                    @if (link != null)
+                    {
+                        <a href="@link">
+                            <picture>
+                                @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                                {
+                                    <source media="(max-width: 576px)"
+                                            srcset="@banner.MobileImageUrl" />
+                                }
+                                <img src="@banner.ImageUrl" alt="@banner.Title" loading="lazy" />
+                            </picture>
+                        </a>
+                    }
+                    else
+                    {
+                        <picture>
+                            @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
+                            {
+                                <source media="(max-width: 576px)"
+                                        srcset="@banner.MobileImageUrl" />
+                            }
+                            <img src="@banner.ImageUrl" alt="@banner.Title" loading="lazy" />
+                        </picture>
+                    }
+                </div>
+            }
+        </section>
+    }
+
+</div>

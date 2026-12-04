@@ -1,0 +1,139 @@
+@model List<NAU_BOOKS.Web.Areas.Admin.Models.SupportConversationViewModel>
+
+@{
+    ViewData["Title"] = "Tin nhắn hỗ trợ";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/admin-support.css"
+          asp-append-version="true" />
+}
+
+<div class="page-heading support-page-heading">
+    <div>
+        <h1>Tin nhắn hỗ trợ</h1>
+        <p>Trò chuyện trực tiếp với khách hàng NAU BOOKS.</p>
+    </div>
+</div>
+
+<div class="support-workspace"
+     id="adminSupport"
+     data-messages-url="@Url.Action("Messages", "Support", new { area = "Admin" })">
+    <aside class="support-inbox admin-card" aria-label="Danh sách hội thoại">
+        <div class="support-inbox-heading">
+            <div>
+                <h2>Hội thoại</h2>
+                <span><span id="supportConversationCount">@Model.Count</span> khách hàng</span>
+            </div>
+            <i class="bi bi-chat-square-text"></i>
+        </div>
+
+        <div class="support-conversation-list" id="supportConversationList">
+            @if (Model.Count == 0)
+            {
+                <div class="support-list-empty" id="supportListEmpty">
+                    <i class="bi bi-chat-square-dots"></i>
+                    <strong>Chưa có hội thoại</strong>
+                    <span>Hội thoại mới sẽ xuất hiện tại đây.</span>
+                </div>
+            }
+            else
+            {
+                @foreach (var conversation in Model)
+                {
+                    <button type="button"
+                            class="support-conversation"
+                            data-conversation-id="@conversation.Id"
+                            data-customer-name="@conversation.CustomerName"
+                            data-email="@conversation.Email"
+                            data-phone="@conversation.Phone"
+                            data-last-message="@conversation.LastMessage"
+                            data-last-message-at="@conversation.LastMessageAt.ToString("O")"
+                            data-status="@conversation.Status"
+                            data-unread-by-admin="@conversation.UnreadByAdmin">
+                        <span class="support-conversation-avatar">
+                            @(string.IsNullOrWhiteSpace(conversation.CustomerName)
+                                ? "?"
+                                : conversation.CustomerName.Trim()[0].ToString().ToUpperInvariant())
+                        </span>
+                        <span class="support-conversation-copy">
+                            <span class="support-conversation-topline">
+                                <strong>@conversation.CustomerName</strong>
+                                <time>@conversation.LastMessageAt.ToLocalTime().ToString("dd/MM HH:mm")</time>
+                            </span>
+                            <span class="support-conversation-preview">
+                                <span>@(string.IsNullOrWhiteSpace(conversation.LastMessage)
+                                    ? "Chưa có tin nhắn"
+                                    : conversation.LastMessage)</span>
+                                @if (conversation.UnreadByAdmin > 0)
+                                {
+                                    <span class="support-unread-badge">@conversation.UnreadByAdmin</span>
+                                }
+                            </span>
+                        </span>
+                    </button>
+                }
+            }
+        </div>
+    </aside>
+
+    <section class="support-chat admin-card" aria-label="Nội dung hội thoại">
+        <div class="support-chat-empty" id="supportChatEmpty">
+            <i class="bi bi-chat-heart"></i>
+            <strong>Chọn một hội thoại</strong>
+            <span>Lịch sử trò chuyện và thông tin khách hàng sẽ hiển thị tại đây.</span>
+        </div>
+
+        <div class="support-chat-active" id="supportChatActive" hidden>
+            <header class="support-chat-header">
+                <div class="support-chat-customer">
+                    <span class="support-conversation-avatar" id="supportCustomerAvatar">?</span>
+                    <div>
+                        <strong id="supportCustomerName"></strong>
+                        <div class="support-customer-contact">
+                            <span id="supportCustomerEmail"></span>
+                            <span id="supportCustomerPhone"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button"
+                        class="btn btn-sm support-status-button"
+                        id="supportStatusButton"
+                        disabled>
+                    Đang tải...
+                </button>
+            </header>
+
+            <div class="support-connection-status" id="supportConnectionStatus"
+                 role="status" aria-live="polite"></div>
+
+            <div class="support-message-list" id="supportMessageList"
+                 aria-live="polite" aria-label="Lịch sử tin nhắn"></div>
+
+            <form class="support-message-form" id="supportMessageForm">
+                <input type="text"
+                       id="supportMessageInput"
+                       maxlength="2000"
+                       autocomplete="off"
+                       placeholder="Nhập tin nhắn trả lời..."
+                       aria-label="Tin nhắn trả lời"
+                       disabled />
+                <button type="submit"
+                        class="btn btn-admin-primary"
+                        id="supportSendButton"
+                        aria-label="Gửi tin nhắn"
+                        disabled>
+                    <i class="bi bi-send-fill"></i>
+                    <span>Gửi</span>
+                </button>
+            </form>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/10.0.0/signalr.min.js"></script>
+    <script src="~/js/admin-support.js" asp-append-version="true"></script>
+}

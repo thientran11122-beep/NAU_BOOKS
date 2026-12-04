@@ -1,0 +1,177 @@
+
+@model NAU_BOOKS.Web.ViewModels.CheckoutViewModel
+
+@{
+    ViewData["Title"] = T["Checkout.Title"];
+}
+
+<section class="container py-4">
+    <h1 class="h3 fw-bold mb-4">@T["Checkout.Heading"]</h1>
+
+    <div asp-validation-summary="ModelOnly"
+         class="alert alert-danger"></div>
+
+    <form asp-controller="Checkout" asp-action="Index" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 fw-bold mb-4">
+                            <i class="bi bi-geo-alt text-danger"></i>
+                            @T["Checkout.DeliveryInformation"]
+                        </h2>
+
+                        <div class="mb-3">
+                            <label asp-for="CustomerName" class="form-label">@T["Checkout.RecipientName"]</label>
+                            <input asp-for="CustomerName" class="form-control" />
+                            <span asp-validation-for="CustomerName" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Phone" class="form-label">@T["Auth.Phone"]</label>
+                                <input asp-for="Phone" class="form-control" />
+                                <span asp-validation-for="Phone" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label">Email</label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Province" class="form-label">@T["Checkout.Province"]</label>
+                            <input asp-for="Province" class="form-control"
+                                   placeholder="@T["Checkout.ProvincePlaceholder"]" />
+                            <span asp-validation-for="Province" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Ward" class="form-label">@T["Checkout.Ward"]</label>
+                            <input asp-for="Ward" class="form-control"
+                                   placeholder="@T["Checkout.WardPlaceholder"]" />
+                            <span asp-validation-for="Ward" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Address" class="form-label">@T["Checkout.Address"]</label>
+                            <textarea asp-for="Address" class="form-control"
+                                      rows="2"
+                                      placeholder="@T["Checkout.AddressPlaceholder"]"></textarea>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Note" class="form-label">@T["Checkout.Note"]</label>
+                            <textarea asp-for="Note" class="form-control"
+                                      rows="2"
+                                      placeholder="@T["Checkout.NotePlaceholder"]"></textarea>
+                        </div>
+
+                        <hr />
+
+                        <h2 class="h5 fw-bold mb-3">@T["Checkout.PaymentMethod"]</h2>
+
+                        <div class="form-check border rounded-3 p-3 mb-2">
+                            <input asp-for="PaymentMethod"
+                                   class="form-check-input ms-0 me-2"
+                                   type="radio"
+                                   value="COD"
+                                   id="paymentCOD" />
+                            <label class="form-check-label" for="paymentCOD">
+                                <i class="bi bi-cash-stack text-success"></i>
+                                @T["Checkout.CashOnDelivery"]
+                            </label>
+                        </div>
+
+                        <div class="form-check border rounded-3 p-3">
+                            <input asp-for="PaymentMethod"
+                                   class="form-check-input ms-0 me-2"
+                                   type="radio"
+                                   value="BankTransfer"
+                                   id="paymentBank" />
+                            <label class="form-check-label" for="paymentBank">
+                                <i class="bi bi-bank text-primary"></i>
+                                @T["Checkout.BankTransfer"]
+                            </label>
+                        </div>
+
+                        <p class="small text-muted mt-2 mb-0">
+                            @T["Checkout.BankTransferNote"]
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 fw-bold mb-3">@T["Checkout.YourOrder"]</h2>
+
+                        @foreach (var item in Model.Items)
+                        {
+                            <div class="d-flex gap-3 align-items-center mb-3">
+                                <img src="@(string.IsNullOrWhiteSpace(item.ImageUrl)
+                                    ? Url.Content("~/assets/naubooks-logo.png")
+                                    : item.ImageUrl)"
+                                     alt="@item.Title"
+                                     style="width:65px;height:85px;object-fit:contain"
+                                     class="border rounded p-1" />
+
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold">@item.Title</div>
+                                    <small class="text-muted">
+                                        @T["Common.Quantity"]: @item.Quantity
+                                    </small>
+                                    @if (item.IsFlashSale)
+                                    {
+                                        <span class="badge text-bg-danger d-inline-block mt-1">FLASH SALE</span>
+                                    }
+                                    <div class="text-danger fw-bold">
+                                        @item.Subtotal.ToString("N0") đ
+                                    </div>
+                                    @if (item.OriginalPrice > item.Price)
+                                    {
+                                        <small class="text-muted"><del>@item.OriginalPrice.ToString("N0") đ</del></small>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>@T["Cart.TotalQuantity"]</span>
+                            <strong>@T["Common.ProductCount", Model.TotalQuantity]</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fw-bold">@T["Checkout.TotalPayment"]</span>
+                            <strong class="text-danger fs-4">
+                                @Model.TotalAmount.ToString("N0") đ
+                            </strong>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100 py-3 fw-bold">
+                            <i class="bi bi-bag-check me-2"></i>
+                            @T["Checkout.ConfirmOrder"]
+                        </button>
+
+                        <a asp-controller="Cart" asp-action="Index"
+                           class="btn btn-outline-secondary w-100 mt-2">
+                            @T["Checkout.BackToCart"]
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

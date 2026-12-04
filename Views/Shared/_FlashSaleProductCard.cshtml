@@ -1,0 +1,58 @@
+@model NAU_BOOKS.Web.ViewModels.FlashSaleProductViewModel
+
+<article class="flash-product-card">
+    <a class="flash-product-image" asp-controller="Books" asp-action="Details"
+       asp-route-id="@Model.BookId" aria-label="@T["Product.ViewBook", Model.Title]">
+        @if (Model.DiscountPercentage > 0)
+        {
+            <span class="flash-discount-badge">-@Model.DiscountPercentage%</span>
+        }
+        <span class="flash-product-tag">
+            <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> @T["FlashSale.Title"]
+        </span>
+        <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl)
+            ? Url.Content("~/assets/naubooks-logo.png")
+            : Model.ImageUrl)"
+             alt="@Model.Title"
+             loading="lazy"
+             decoding="async" />
+    </a>
+    <div class="flash-product-copy">
+        <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.BookId"
+           class="flash-product-name">@Model.Title</a>
+        @if (!string.IsNullOrWhiteSpace(Model.Author))
+        {
+            <div class="flash-product-author">@Model.Author</div>
+        }
+        <div class="flash-product-prices">
+            <strong>@Model.FlashPrice.ToString("N0") đ</strong>
+            <del>@Model.RegularPrice.ToString("N0") đ</del>
+        </div>
+        @if (Model.MaximumQuantity.HasValue)
+        {
+            <div class="flash-product-stock">
+                <div class="flash-product-stock-copy">
+                    <span>
+                        @if (Model.RemainingQuantity is int remainingQuantity)
+                        {
+                            @(remainingQuantity == 0
+                                ? T["FlashSale.SoldOut"]
+                                : T["FlashSale.Remaining", remainingQuantity])
+                        }
+                        else
+                        {
+                            @T["FlashSale.RemainingUnknown"]
+                        }
+                    </span>
+                    <span>@T["FlashSale.Sold", Model.SoldQuantity, Model.MaximumQuantity]</span>
+                </div>
+                <div class="progress" role="progressbar"
+                     aria-valuenow="@Model.SoldPercentage" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width:@Model.SoldPercentage%"></div>
+                </div>
+            </div>
+        }
+        <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.BookId"
+           class="btn btn-sm btn-outline-danger w-100 mt-2">@T["Product.ViewBookAction"]</a>
+    </div>
+</article>

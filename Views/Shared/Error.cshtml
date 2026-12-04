@@ -1,0 +1,17 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = T["Error.Title"];
+}
+
+<h1 class="text-danger">@T["Error.Title"]</h1>
+<h2 class="text-danger">@T["Error.Heading"]</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>@T["Error.RequestId"]:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>@T["Error.DevelopmentMode"]</h3>
+<p>@T["Error.DevelopmentWarning"]</p>

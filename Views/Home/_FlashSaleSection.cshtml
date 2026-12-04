@@ -1,0 +1,52 @@
+@model NAU_BOOKS.Web.ViewModels.FlashSaleCampaignViewModel
+
+<section class="home-flash-sale container"
+         aria-label="@T["FlashSale.Title"]"
+         data-flash-carousel>
+    <div class="flash-sale-heading">
+        <div class="flash-sale-title">
+            <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+            <div>
+                <h2>FLASH SALE</h2>
+                <span>@Model.Name</span>
+            </div>
+        </div>
+        <div class="flash-sale-timer"
+             data-flash-countdown
+             data-start-at="@Model.StartsAtUtc.ToString("O")"
+             data-end-at="@Model.EndsAtUtc.ToString("O")"
+             data-server-now="@Model.ServerNowUtc.ToString("O")">
+            <span class="flash-sale-timer-label" data-countdown-label>
+                @(Model.IsLive ? T["FlashSale.EndsIn"] : T["FlashSale.StartsIn"])
+            </span>
+            <strong class="flash-sale-timer-value" data-countdown-value>--:--:--</strong>
+        </div>
+        <a asp-controller="FlashSale" asp-action="Index" class="flash-sale-all-link">
+            @T["FlashSale.ViewAll"] <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    @if (Model.Products.Count == 0)
+    {
+        <p class="flash-sale-ended">@T["FlashSale.EndedMessage"]</p>
+    }
+    else
+    {
+        <div class="flash-sale-carousel">
+            <button type="button" class="flash-sale-nav flash-sale-prev"
+                    data-flash-previous aria-label="@T["FlashSale.PreviousProduct"]">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="flash-sale-track" data-flash-track>
+                @foreach (var product in Model.Products.OrderBy(item => item.SortOrder))
+                {
+                    <partial name="_FlashSaleProductCard" model="product" />
+                }
+            </div>
+            <button type="button" class="flash-sale-nav flash-sale-next"
+                    data-flash-next aria-label="@T["FlashSale.NextProduct"]">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+    }
+</section>

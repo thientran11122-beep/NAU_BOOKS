@@ -1,0 +1,236 @@
+.christmas-admin-heading {
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.christmas-admin-heading h1 {
+    margin-bottom: 5px;
+}
+
+.christmas-admin-heading p,
+.christmas-admin-card-heading p {
+    margin: 0;
+    color: #737782;
+}
+
+.christmas-admin-card {
+    margin-bottom: 18px;
+    padding: clamp(16px, 2vw, 24px);
+}
+
+.christmas-admin-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.christmas-admin-card-heading h2 {
+    margin: 0 0 4px;
+    font-size: 1.08rem;
+    font-weight: 750;
+}
+
+.christmas-image-previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.christmas-image-preview {
+    position: relative;
+    display: flex;
+    width: 150px;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.christmas-image-preview img {
+    width: 100%;
+    height: 92px;
+    border: 1px solid #e1e4e9;
+    border-radius: 9px;
+    background: #f5f6f7;
+    object-fit: cover;
+}
+
+.christmas-single-image-preview,
+.christmas-category-image-preview {
+    margin-top: 8px;
+}
+
+.christmas-single-image-preview img {
+    width: min(100%, 300px);
+    height: 110px;
+    border: 1px solid #e1e4e9;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+.christmas-category-row {
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.christmas-category-image-preview img {
+    width: 82px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.christmas-selected-product {
+    display: grid;
+    grid-template-columns: minmax(180px, .8fr) minmax(0, 1.5fr);
+    gap: 18px;
+    margin-bottom: 10px;
+    padding: 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.christmas-selected-product-info {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.christmas-selected-product-info img,
+.christmas-book-result img {
+    width: 55px;
+    height: 68px;
+    flex: 0 0 55px;
+    border-radius: 6px;
+    background: #f4f4f4;
+    object-fit: contain;
+}
+
+.christmas-selected-product-info div,
+.christmas-book-result-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.christmas-selected-product-info strong,
+.christmas-book-result-copy strong {
+    overflow-wrap: anywhere;
+}
+
+.christmas-selected-product-info small,
+.christmas-book-result-copy small {
+    color: #737782;
+}
+
+.christmas-selected-product-fields {
+    display: grid;
+    grid-template-columns: minmax(130px, 1.2fr) minmax(95px, .6fr) auto auto;
+    align-items: end;
+    gap: 10px;
+}
+
+.christmas-featured-check {
+    align-self: center;
+    margin-top: 27px;
+}
+
+.christmas-book-search-results {
+    display: grid;
+    gap: 8px;
+}
+
+.christmas-book-result {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #e8e9ec;
+    border-radius: 10px;
+}
+
+.christmas-admin-submit {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-block: 20px 34px;
+}
+
+.christmas-admin-empty {
+    padding: 54px 20px;
+    color: #6d737d;
+    text-align: center;
+}
+
+.christmas-admin-empty > i {
+    color: #22764d;
+    font-size: 2.5rem;
+}
+
+.christmas-admin-empty h2 {
+    margin: 12px 0 6px;
+    color: #242832;
+    font-size: 1.2rem;
+}
+
+.christmas-admin-empty p {
+    margin-bottom: 18px;
+}
+
+.christmas-admin-table th {
+    white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+    .christmas-admin-heading,
+    .christmas-admin-card-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .christmas-admin-heading > a,
+    .christmas-admin-card-heading > button {
+        align-self: flex-start;
+    }
+
+    .christmas-selected-product {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .christmas-selected-product-fields {
+        grid-template-columns: minmax(120px, 1fr) minmax(80px, .6fr);
+    }
+
+    .christmas-featured-check {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .christmas-selected-product-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .christmas-book-result {
+        grid-template-columns: 45px minmax(0, 1fr);
+    }
+
+    .christmas-book-result img {
+        width: 45px;
+        height: 60px;
+        flex-basis: 45px;
+    }
+
+    .christmas-book-result > button {
+        grid-column: 2;
+        justify-self: start;
+    }
+}

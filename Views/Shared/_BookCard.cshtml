@@ -1,0 +1,40 @@
+@model NAU_BOOKS.Web.Models.Book
+
+@{
+    var discountPercent = Model.OriginalPrice > Model.Price && Model.OriginalPrice > 0
+        ? (int)Math.Round((Model.OriginalPrice - Model.Price) * 100 / Model.OriginalPrice)
+        : 0;
+    var coverUrl = string.IsNullOrWhiteSpace(Model.ImageUrl)
+        ? Url.Content("~/assets/naubooks-logo.png")
+        : Model.ImageUrl;
+}
+
+<article class="book-card">
+    @if (discountPercent > 0)
+    {
+        <span class="book-discount">-@discountPercent%</span>
+    }
+
+    <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.Id" class="book-cover">
+        <img src="@coverUrl" alt="@T["Product.BookCover", Model.Title]" loading="lazy" />
+    </a>
+
+    <div class="book-info">
+        <span class="book-category">@Model.CategoryName</span>
+        <h3>
+            <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a>
+        </h3>
+        <small class="text-muted">@Model.Author</small>
+        <div class="book-price">
+            <strong>@Model.Price.ToString("N0") đ</strong>
+            @if (Model.OriginalPrice > Model.Price)
+            {
+                <del>@Model.OriginalPrice.ToString("N0") đ</del>
+            }
+        </div>
+        <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.Id" class="book-add-cart">
+            <i class="bi bi-eye"></i>
+            @T["Product.ViewDetails"]
+        </a>
+    </div>
+</article>

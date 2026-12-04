@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Maintenance.Title" xml:space="preserve"><value>점검 중</value></data>
+  <data name="Maintenance.Message" xml:space="preserve"><value>시스템을 업그레이드하고 있습니다. 잠시 후 다시 방문해 주세요.</value></data>
+  <data name="Language.Current" xml:space="preserve"><value>한국어</value></data>
+  <data name="Language.Select" xml:space="preserve"><value>언어 선택</value></data>
+  <data name="Language.Vietnamese" xml:space="preserve"><value>Tiếng Việt</value></data>
+  <data name="Language.English" xml:space="preserve"><value>English</value></data>
+  <data name="Language.Chinese" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Language.Korean" xml:space="preserve"><value>한국어</value></data>
+  <data name="Header.CategoryMenu" xml:space="preserve"><value>도서 카테고리</value></data>
+  <data name="Header.SearchPlaceholder" xml:space="preserve"><value>도서명 또는 저자로 검색...</value></data>
+  <data name="Header.SearchBooks" xml:space="preserve"><value>도서 검색</value></data>
+  <data name="Header.Notifications" xml:space="preserve"><value>알림</value></data>
+  <data name="Header.NotificationCount" xml:space="preserve"><value>알림 ({0})</value></data>
+  <data name="Header.MarkAllRead" xml:space="preserve"><value>읽음으로 표시</value></data>
+  <data name="Header.NoNotifications" xml:space="preserve"><value>새 알림이 없습니다.</value></data>
+  <data name="Header.ViewAllNotifications" xml:space="preserve"><value>모든 알림 보기</value></data>
+  <data name="Header.Cart" xml:space="preserve"><value>장바구니</value></data>
+  <data name="Header.CartAccessible" xml:space="preserve"><value>장바구니, 상품 {0}개</value></data>
+  <data name="Header.Account" xml:space="preserve"><value>계정</value></data>
+  <data name="Header.Profile" xml:space="preserve"><value>프로필</value></data>
+  <data name="Header.AddressBook" xml:space="preserve"><value>주소록</value></data>
+  <data name="Header.MyOrders" xml:space="preserve"><value>내 주문</value></data>
+  <data name="Header.Favorites" xml:space="preserve"><value>관심 도서</value></data>
+  <data name="Header.Vouchers" xml:space="preserve"><value>쿠폰함</value></data>
+  <data name="Header.ChangePassword" xml:space="preserve"><value>비밀번호 변경</value></data>
+  <data name="Header.Invoice" xml:space="preserve"><value>세금계산서 정보</value></data>
+  <data name="Header.Logout" xml:space="preserve"><value>로그아웃</value></data>
+  <data name="Header.Member" xml:space="preserve"><value>NAU BOOKS 회원</value></data>
+  <data name="Header.Login" xml:space="preserve"><value>로그인</value></data>
+  <data name="Header.Register" xml:space="preserve"><value>회원가입</value></data>
+  <data name="Sidebar.AllCategories" xml:space="preserve"><value>전체 카테고리</value></data>
+  <data name="Sidebar.Literature" xml:space="preserve"><value>문학</value></data>
+  <data name="Sidebar.Business" xml:space="preserve"><value>경제 및 경영</value></data>
+  <data name="Sidebar.LifeSkills" xml:space="preserve"><value>자기계발</value></data>
+  <data name="Sidebar.Children" xml:space="preserve"><value>아동 도서</value></data>
+  <data name="Sidebar.Technology" xml:space="preserve"><value>기술 및 컴퓨터</value></data>
+  <data name="Sidebar.Education" xml:space="preserve"><value>교육</value></data>
+  <data name="Sidebar.NewBooks" xml:space="preserve"><value>신간 도서</value></data>
+  <data name="Sidebar.BestSellers" xml:space="preserve"><value>베스트셀러</value></data>
+  <data name="Auth.SafeShopping" xml:space="preserve"><value>NAU BOOKS에서 안심하고 쇼핑하세요</value></data>
+  <data name="Auth.WelcomeBack" xml:space="preserve"><value>다시 오신 것을 환영합니다!</value></data>
+  <data name="Auth.LoginIntro" xml:space="preserve"><value>로그인하고 NAU BOOKS의 다양한 도서를 만나보세요.</value></data>
+  <data name="Auth.EmailOrPhone" xml:space="preserve"><value>전화번호 / 이메일</value></data>
+  <data name="Auth.EnterEmailOrPhone" xml:space="preserve"><value>전화번호 또는 이메일을 입력하세요</value></data>
+  <data name="Auth.Password" xml:space="preserve"><value>비밀번호</value></data>
+  <data name="Auth.EnterPassword" xml:space="preserve"><value>비밀번호를 입력하세요</value></data>
+  <data name="Auth.RememberMe" xml:space="preserve"><value>로그인 상태 유지</value></data>
+  <data name="Auth.ForgotPassword" xml:space="preserve"><value>비밀번호를 잊으셨나요?</value></data>
+  <data name="Auth.NoAccount" xml:space="preserve"><value>계정이 없으신가요?</value></data>
+  <data name="Auth.RegisterNow" xml:space="preserve"><value>지금 가입하기</value></data>
+  <data name="Auth.LoginNow" xml:space="preserve"><value>지금 로그인</value></data>
+  <data name="Auth.CreateAccount" xml:space="preserve"><value>새 계정 만들기</value></data>
+  <data name="Auth.JoinCommunity" xml:space="preserve"><value>NAU BOOKS 독서 커뮤니티에 참여하세요.</value></data>
+  <data name="Auth.FullName" xml:space="preserve"><value>이름</value></data>
+  <data name="Auth.EnterFullName" xml:space="preserve"><value>이름을 입력하세요</value></data>
+  <data name="Auth.Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="Auth.EnterEmail" xml:space="preserve"><value>이메일 주소를 입력하세요</value></data>
+  <data name="Auth.Phone" xml:space="preserve"><value>전화번호</value></data>
+  <data name="Auth.EnterPhone" xml:space="preserve"><value>전화번호를 입력하세요</value></data>
+  <data name="Auth.MinimumPassword" xml:space="preserve"><value>8자 이상</value></data>
+  <data name="Auth.ConfirmPassword" xml:space="preserve"><value>비밀번호 확인</value></data>
+  <data name="Auth.ReenterPassword" xml:space="preserve"><value>비밀번호를 다시 입력하세요</value></data>
+  <data name="Auth.AgreeTerms" xml:space="preserve"><value>다음에 동의합니다:</value></data>
+  <data name="Auth.And" xml:space="preserve"><value>및</value></data>
+  <data name="Auth.Terms" xml:space="preserve"><value>이용 약관</value></data>
+  <data name="Auth.Privacy" xml:space="preserve"><value>개인정보 처리방침</value></data>
+  <data name="Auth.AlreadyHaveAccount" xml:space="preserve"><value>이미 계정이 있으신가요?</value></data>
+  <data name="Auth.RegisterAccount" xml:space="preserve"><value>계정 만들기</value></data>
+  <data name="Auth.BackHome" xml:space="preserve"><value>홈으로 돌아가기</value></data>
+  <data name="Auth.ForgotInstructions" xml:space="preserve"><value>가입한 이메일 주소를 입력해 주세요. 비밀번호 재설정 방법을 안내해 드립니다.</value></data>
+  <data name="Auth.EmailAddress" xml:space="preserve"><value>이메일 주소</value></data>
+  <data name="Auth.SendResetInstructions" xml:space="preserve"><value>비밀번호 재설정 안내 보내기</value></data>
+  <data name="Auth.RememberPassword" xml:space="preserve"><value>비밀번호가 기억나셨나요?</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>홈</value></data>
+  <data name="Home.Categories" xml:space="preserve"><value>도서 카테고리</value></data>
+  <data name="Home.ViewAll" xml:space="preserve"><value>전체 보기</value></data>
+  <data name="Home.QuickCategories" xml:space="preserve"><value>빠른 카테고리</value></data>
+  <data name="Home.HolidayFest" xml:space="preserve"><value>Fahasa Holiday Fest</value></data>
+  <data name="Home.CheckInRewards" xml:space="preserve"><value>출석하고 혜택 받기</value></data>
+  <data name="Home.Computers" xml:space="preserve"><value>컴퓨터</value></data>
+  <data name="Home.GiftCards" xml:space="preserve"><value>기프트 카드</value></data>
+  <data name="Home.Discounts" xml:space="preserve"><value>할인 쿠폰</value></data>
+  <data name="Home.Deli" xml:space="preserve"><value>Deli</value></data>
+  <data name="Home.NewProducts" xml:space="preserve"><value>신상품</value></data>
+  <data name="Home.Toys" xml:space="preserve"><value>장난감</value></data>
+  <data name="Home.ForeignBooks" xml:space="preserve"><value>외국 도서</value></data>
+  <data name="Home.Manga" xml:space="preserve"><value>만화</value></data>
+  <data name="Home.BannerNumber" xml:space="preserve"><value>배너 {0}</value></data>
+  <data name="Home.SideBannerGroup" xml:space="preserve"><value>사이드 배너 그룹 {0}</value></data>
+  <data name="Home.PreviousBanner" xml:space="preserve"><value>이전 배너</value></data>
+  <data name="Home.NextBanner" xml:space="preserve"><value>다음 배너</value></data>
+  <data name="Home.PreviousSideBanner" xml:space="preserve"><value>이전 사이드 배너</value></data>
+  <data name="Home.NextSideBanner" xml:space="preserve"><value>다음 사이드 배너</value></data>
+  <data name="Home.SideBanners" xml:space="preserve"><value>사이드 배너</value></data>
+  <data name="Home.SideBannerNumber" xml:space="preserve"><value>사이드 배너 {0}</value></data>
+  <data name="Home.BestSellers" xml:space="preserve"><value>베스트셀러</value></data>
+  <data name="Home.NewBooks" xml:space="preserve"><value>신간 도서</value></data>
+  <data name="Home.FeaturedBooks" xml:space="preserve"><value>추천 도서</value></data>
+  <data name="Home.Promotions" xml:space="preserve"><value>혜택</value></data>
+  <data name="Home.NoCategories" xml:space="preserve"><value>등록된 도서 카테고리가 없습니다.</value></data>
+  <data name="Home.NoBestSellers" xml:space="preserve"><value>베스트셀러 데이터가 없습니다.</value></data>
+  <data name="Home.NoNewBooks" xml:space="preserve"><value>등록된 신간 도서가 없습니다.</value></data>
+  <data name="Home.NoFeaturedBooks" xml:space="preserve"><value>추천 도서가 없습니다.</value></data>
+  <data name="Home.MangaWorld" xml:space="preserve"><value>만화의 세계</value></data>
+  <data name="Home.ExploreNow" xml:space="preserve"><value>지금 둘러보기</value></data>
+  <data name="Home.PromotionProgram" xml:space="preserve"><value>특별 혜택</value></data>
+  <data name="Home.ReadEveryDay" xml:space="preserve"><value>매일 책을 읽고</value></data>
+  <data name="Home.GetOffers" xml:space="preserve"><value>다양한 혜택을 누리세요</value></data>
+  <data name="Home.ShareKnowledge" xml:space="preserve"><value>NAU BOOKS와 함께 지식을 나누세요.</value></data>
+  <data name="Home.CatalogUnavailable" xml:space="preserve"><value>상품을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.</value></data>
+  <data name="Books.Title" xml:space="preserve"><value>NAU BOOKS 도서</value></data>
+  <data name="Books.ProductCount" xml:space="preserve"><value>상품 {0}개</value></data>
+  <data name="Books.Keyword" xml:space="preserve"><value>검색어</value></data>
+  <data name="Books.SearchPlaceholder" xml:space="preserve"><value>도서명, 저자 또는 카테고리로 검색</value></data>
+  <data name="Books.Category" xml:space="preserve"><value>카테고리</value></data>
+  <data name="Books.AllCategories" xml:space="preserve"><value>전체 카테고리</value></data>
+  <data name="Books.Search" xml:space="preserve"><value>도서 검색</value></data>
+  <data name="Books.NoResults" xml:space="preserve"><value>조건에 맞는 도서를 찾을 수 없습니다.</value></data>
+  <data name="BookDetails.Breadcrumb" xml:space="preserve"><value>현재 위치</value></data>
+  <data name="BookDetails.ZoomCover" xml:space="preserve"><value>표지 확대</value></data>
+  <data name="BookDetails.ClickToZoom" xml:space="preserve"><value>클릭하여 확대</value></data>
+  <data name="BookDetails.ViewBookImage" xml:space="preserve"><value>도서 이미지 보기</value></data>
+  <data name="BookDetails.Author" xml:space="preserve"><value>저자:</value></data>
+  <data name="BookDetails.Publisher" xml:space="preserve"><value>출판사:</value></data>
+  <data name="BookDetails.ReviewsCount" xml:space="preserve"><value>리뷰 {0}개</value></data>
+  <data name="BookDetails.NoReviewsYet" xml:space="preserve"><value>아직 리뷰가 없습니다</value></data>
+  <data name="BookDetails.InStock" xml:space="preserve"><value>재고 있음 ({0})</value></data>
+  <data name="BookDetails.OutOfStock" xml:space="preserve"><value>일시 품절</value></data>
+  <data name="BookDetails.DeliveryNote" xml:space="preserve"><value>배송 정보는 결제 단계에서 입력합니다. 상품 페이지에서는 배송비를 계산하지 않습니다.</value></data>
+  <data name="BookDetails.Quantity" xml:space="preserve"><value>수량</value></data>
+  <data name="BookDetails.AddToCart" xml:space="preserve"><value>장바구니에 담기</value></data>
+  <data name="BookDetails.BuyNow" xml:space="preserve"><value>바로 구매</value></data>
+  <data name="BookDetails.OutOfStockMessage" xml:space="preserve"><value>현재 품절된 상품입니다</value></data>
+  <data name="BookDetails.Information" xml:space="preserve"><value>도서 정보</value></data>
+  <data name="BookDetails.Code" xml:space="preserve"><value>도서 코드</value></data>
+  <data name="BookDetails.Category" xml:space="preserve"><value>카테고리</value></data>
+  <data name="BookDetails.Description" xml:space="preserve"><value>상품 설명</value></data>
+  <data name="BookDetails.ShowMore" xml:space="preserve"><value>더 보기</value></data>
+  <data name="BookDetails.ShowLess" xml:space="preserve"><value>접기</value></data>
+  <data name="BookDetails.NoDescription" xml:space="preserve"><value>도서 소개가 없습니다.</value></data>
+  <data name="BookDetails.Reviews" xml:space="preserve"><value>도서 리뷰</value></data>
+  <data name="BookDetails.ReviewCount" xml:space="preserve"><value>리뷰 {0}개</value></data>
+  <data name="BookDetails.AverageRating" xml:space="preserve"><value>평균 {0}/5</value></data>
+  <data name="BookDetails.WriteReview" xml:space="preserve"><value>리뷰 작성</value></data>
+  <data name="BookDetails.UpdateReview" xml:space="preserve"><value>리뷰 수정</value></data>
+  <data name="BookDetails.Rating" xml:space="preserve"><value>별점</value></data>
+  <data name="BookDetails.VeryGood" xml:space="preserve"><value>매우 좋음</value></data>
+  <data name="BookDetails.Good" xml:space="preserve"><value>좋음</value></data>
+  <data name="BookDetails.Average" xml:space="preserve"><value>보통</value></data>
+  <data name="BookDetails.NotGood" xml:space="preserve"><value>아쉬움</value></data>
+  <data name="BookDetails.Dissatisfied" xml:space="preserve"><value>불만족</value></data>
+  <data name="BookDetails.Comment" xml:space="preserve"><value>후기</value></data>
+  <data name="BookDetails.ReviewPlaceholder" xml:space="preserve"><value>실제 경험을 공유해 주세요</value></data>
+  <data name="BookDetails.SubmitReview" xml:space="preserve"><value>리뷰 등록</value></data>
+  <data name="BookDetails.NoReviewsForBook" xml:space="preserve"><value>이 도서에는 아직 리뷰가 없습니다.</value></data>
+  <data name="BookDetails.RelatedBooks" xml:space="preserve"><value>같은 카테고리 도서</value></data>
+  <data name="Cart.Title" xml:space="preserve"><value>장바구니</value></data>
+  <data name="Cart.YourCart" xml:space="preserve"><value>내 장바구니</value></data>
+  <data name="Cart.QuantityInCart" xml:space="preserve"><value>장바구니에 상품 {0}개가 있습니다</value></data>
+  <data name="Cart.ContinueShopping" xml:space="preserve"><value>쇼핑 계속하기</value></data>
+  <data name="Cart.Empty" xml:space="preserve"><value>장바구니가 비어 있습니다</value></data>
+  <data name="Cart.EmptyPrompt" xml:space="preserve"><value>NAU BOOKS에서 마음에 드는 책을 찾아보세요.</value></data>
+  <data name="Cart.ExploreBooks" xml:space="preserve"><value>도서 둘러보기</value></data>
+  <data name="Cart.RemainingOffers" xml:space="preserve"><value>혜택 수량 {0}개 남음</value></data>
+  <data name="Cart.UpdateQuantity" xml:space="preserve"><value>수량 변경</value></data>
+  <data name="Cart.CopiesInStock" xml:space="preserve"><value>재고 {0}권</value></data>
+  <data name="Cart.Remove" xml:space="preserve"><value>삭제</value></data>
+  <data name="Cart.ConfirmRemove" xml:space="preserve"><value>이 도서를 장바구니에서 삭제하시겠습니까?</value></data>
+  <data name="Cart.ClearCart" xml:space="preserve"><value>장바구니 비우기</value></data>
+  <data name="Cart.ConfirmClear" xml:space="preserve"><value>장바구니를 모두 비우시겠습니까?</value></data>
+  <data name="Cart.OrderSummary" xml:space="preserve"><value>주문 요약</value></data>
+  <data name="Cart.TotalQuantity" xml:space="preserve"><value>총 수량</value></data>
+  <data name="Cart.Items" xml:space="preserve"><value>상품 {0}개</value></data>
+  <data name="Cart.Subtotal" xml:space="preserve"><value>소계</value></data>
+  <data name="Cart.Total" xml:space="preserve"><value>합계</value></data>
+  <data name="Cart.Checkout" xml:space="preserve"><value>결제하기</value></data>
+  <data name="Checkout.Title" xml:space="preserve"><value>결제</value></data>
+  <data name="Checkout.OrderTitle" xml:space="preserve"><value>주문 결제</value></data>
+  <data name="Checkout.ShippingInfo" xml:space="preserve"><value>배송 정보</value></data>
+  <data name="Checkout.Recipient" xml:space="preserve"><value>수령인 이름</value></data>
+  <data name="Checkout.Phone" xml:space="preserve"><value>전화번호</value></data>
+  <data name="Checkout.Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="Checkout.Province" xml:space="preserve"><value>도 / 시</value></data>
+  <data name="Checkout.ProvincePlaceholder" xml:space="preserve"><value>예: 응에안</value></data>
+  <data name="Checkout.Ward" xml:space="preserve"><value>동 / 면</value></data>
+  <data name="Checkout.EnterWard" xml:space="preserve"><value>동 / 면을 입력하세요</value></data>
+  <data name="Checkout.Address" xml:space="preserve"><value>상세 주소</value></data>
+  <data name="Checkout.AddressPlaceholder" xml:space="preserve"><value>번지, 도로명, 마을...</value></data>
+  <data name="Checkout.Note" xml:space="preserve"><value>주문 메모</value></data>
+  <data name="Checkout.NotePlaceholder" xml:space="preserve"><value>배송 기사에게 전달할 내용...</value></data>
+  <data name="Checkout.PaymentMethod" xml:space="preserve"><value>결제 방법</value></data>
+  <data name="Checkout.COD" xml:space="preserve"><value>상품 수령 시 결제 (COD)</value></data>
+  <data name="Checkout.BankTransfer" xml:space="preserve"><value>계좌 이체</value></data>
+  <data name="Checkout.TransferNotice" xml:space="preserve"><value>현재 계좌 이체는 결제 방법만 기록하며 온라인 결제는 지원하지 않습니다.</value></data>
+  <data name="Checkout.YourOrder" xml:space="preserve"><value>내 주문</value></data>
+  <data name="Checkout.Quantity" xml:space="preserve"><value>수량: {0}</value></data>
+  <data name="Checkout.PayableTotal" xml:space="preserve"><value>결제 금액</value></data>
+  <data name="Checkout.PlaceOrder" xml:space="preserve"><value>주문 확인</value></data>
+  <data name="Checkout.BackToCart" xml:space="preserve"><value>장바구니로 돌아가기</value></data>
+  <data name="Order.SuccessTitle" xml:space="preserve"><value>주문이 완료되었습니다!</value></data>
+  <data name="Order.ThankYou" xml:space="preserve"><value>NAU BOOKS를 이용해 주셔서 감사합니다.</value></data>
+  <data name="Order.Code" xml:space="preserve"><value>주문 번호:</value></data>
+  <data name="Order.Recipient" xml:space="preserve"><value>수령인:</value></data>
+  <data name="Order.Payment" xml:space="preserve"><value>결제:</value></data>
+  <data name="Order.Status" xml:space="preserve"><value>상태:</value></data>
+  <data name="Order.Total" xml:space="preserve"><value>총 주문 금액</value></data>
+  <data name="Order.ContinueShopping" xml:space="preserve"><value>쇼핑 계속하기</value></data>
+  <data name="Order.MyAccount" xml:space="preserve"><value>내 계정</value></data>
+  <data name="Payment.COD" xml:space="preserve"><value>상품 수령 시 결제</value></data>
+  <data name="Payment.BankTransfer" xml:space="preserve"><value>계좌 이체</value></data>
+  <data name="Account.MyAccount" xml:space="preserve"><value>내 계정</value></data>
+  <data name="Account.Manage" xml:space="preserve"><value>NAU BOOKS 계정 정보와 활동을 관리하세요</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>다시 오신 것을 환영합니다!</value></data>
+  <data name="Account.Information" xml:space="preserve"><value>계정 정보</value></data>
+  <data name="Account.PurchaseActivity" xml:space="preserve"><value>쇼핑 활동</value></data>
+  <data name="Account.Greeting" xml:space="preserve"><value>안녕하세요, {0}님!</value></data>
+  <data name="Account.Thanks" xml:space="preserve"><value>지식의 나눔, 함께해 주셔서 감사합니다.</value></data>
+  <data name="Account.Profile" xml:space="preserve"><value>개인 프로필</value></data>
+  <data name="Account.ProfileManage" xml:space="preserve"><value>개인 정보를 관리하세요</value></data>
+  <data name="Account.EmailReadOnly" xml:space="preserve"><value>이메일 인증 기능이 제공된 후 이메일을 변경할 수 있습니다.</value></data>
+  <data name="Account.Gender" xml:space="preserve"><value>성별</value></data>
+  <data name="Account.SelectGender" xml:space="preserve"><value>성별 선택</value></data>
+  <data name="Account.BirthDate" xml:space="preserve"><value>생년월일</value></data>
+  <data name="Account.Avatar" xml:space="preserve"><value>프로필 사진</value></data>
+  <data name="Account.AvatarRules" xml:space="preserve"><value>JPG, PNG 또는 WEBP, 최대 5MB.</value></data>
+  <data name="Account.SaveChanges" xml:space="preserve"><value>변경 사항 저장</value></data>
+  <data name="Account.AddressBook" xml:space="preserve"><value>주소록</value></data>
+  <data name="Account.ManageAddresses" xml:space="preserve"><value>배송 주소를 관리하세요</value></data>
+  <data name="Account.NoAddresses" xml:space="preserve"><value>저장된 배송 주소가 없습니다.</value></data>
+  <data name="Account.Default" xml:space="preserve"><value>기본</value></data>
+  <data name="Account.Edit" xml:space="preserve"><value>수정</value></data>
+  <data name="Account.SetDefault" xml:space="preserve"><value>기본으로 설정</value></data>
+  <data name="Account.Delete" xml:space="preserve"><value>삭제</value></data>
+  <data name="Account.ConfirmDeleteAddress" xml:space="preserve"><value>이 주소를 삭제하시겠습니까?</value></data>
+  <data name="Account.AddAddress" xml:space="preserve"><value>주소 추가</value></data>
+  <data name="Account.UpdateAddress" xml:space="preserve"><value>주소 수정</value></data>
+  <data name="Account.Recipient" xml:space="preserve"><value>수령인</value></data>
+  <data name="Account.Province" xml:space="preserve"><value>도 / 시</value></data>
+  <data name="Account.District" xml:space="preserve"><value>구 / 군</value></data>
+  <data name="Account.Ward" xml:space="preserve"><value>동 / 면</value></data>
+  <data name="Account.StreetAddress" xml:space="preserve"><value>상세 주소</value></data>
+  <data name="Account.MakeDefault" xml:space="preserve"><value>기본 배송 주소로 설정</value></data>
+  <data name="Account.SaveAddress" xml:space="preserve"><value>주소 저장</value></data>
+  <data name="Account.CancelEdit" xml:space="preserve"><value>수정 취소</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>비밀번호 변경</value></data>
+  <data name="Account.Favorites" xml:space="preserve"><value>관심 도서</value></data>
+  <data name="Account.Vouchers" xml:space="preserve"><value>내 쿠폰</value></data>
+  <data name="Orders.Title" xml:space="preserve"><value>내 주문</value></data>
+  <data name="Orders.Empty" xml:space="preserve"><value>아직 주문 내역이 없습니다.</value></data>
+  <data name="Orders.ViewDetails" xml:space="preserve"><value>상세 보기</value></data>
+  <data name="Notifications.Title" xml:space="preserve"><value>알림</value></data>
+  <data name="Notifications.Empty" xml:space="preserve"><value>알림이 없습니다.</value></data>
+  <data name="Notifications.MarkRead" xml:space="preserve"><value>읽음으로 표시</value></data>
+  <data name="Notifications.MarkAllRead" xml:space="preserve"><value>모두 읽음으로 표시</value></data>
+  <data name="FlashSale.Title" xml:space="preserve"><value>타임 세일</value></data>
+  <data name="FlashSale.Description" xml:space="preserve"><value>좋은 책을 특별한 가격으로, 기간 한정 혜택입니다.</value></data>
+  <data name="FlashSale.EndsIn" xml:space="preserve"><value>종료까지</value></data>
+  <data name="FlashSale.StartsIn" xml:space="preserve"><value>시작까지</value></data>
+  <data name="FlashSale.Empty" xml:space="preserve"><value>현재 진행 중인 타임 세일이 없습니다</value></data>
+  <data name="FlashSale.EmptyPrompt" xml:space="preserve"><value>도서 혜택을 확인하려면 나중에 다시 방문해 주세요.</value></data>
+  <data name="FlashSale.Ended" xml:space="preserve"><value>타임 세일이 종료되었습니다</value></data>
+  <data name="FlashSale.EndedPrompt" xml:space="preserve"><value>최근 행사가 종료되었습니다. 새로운 혜택을 기대해 주세요.</value></data>
+  <data name="FlashSale.SearchLabel" xml:space="preserve"><value>타임 세일 도서 검색</value></data>
+  <data name="FlashSale.SearchPlaceholder" xml:space="preserve"><value>도서명, 저자 또는 ISBN으로 검색</value></data>
+  <data name="FlashSale.Search" xml:space="preserve"><value>검색</value></data>
+  <data name="FlashSale.NoResults" xml:space="preserve"><value>조건에 맞는 상품이 없습니다</value></data>
+  <data name="FlashSale.TryAnotherSearch" xml:space="preserve"><value>다른 검색어를 입력하거나 검색 내용을 지워 보세요.</value></data>
+  <data name="FlashSale.Previous" xml:space="preserve"><value>이전</value></data>
+  <data name="FlashSale.Next" xml:space="preserve"><value>다음</value></data>
+  <data name="FlashSale.ViewAll" xml:space="preserve"><value>전체 보기</value></data>
+  <data name="FlashSale.ViewBook" xml:space="preserve"><value>도서 보기</value></data>
+  <data name="FlashSale.SoldOut" xml:space="preserve"><value>수량 소진</value></data>
+  <data name="FlashSale.Remaining" xml:space="preserve"><value>{0}개 남음</value></data>
+  <data name="FlashSale.Sold" xml:space="preserve"><value>판매 {0}/{1}</value></data>
+  <data name="Christmas.Title" xml:space="preserve"><value>크리스마스 테마 공간</value></data>
+  <data name="Christmas.Categories" xml:space="preserve"><value>크리스마스 카테고리</value></data>
+  <data name="Christmas.Products" xml:space="preserve"><value>홀리데이 베스트셀러</value></data>
+  <data name="Christmas.AddToCart" xml:space="preserve"><value>장바구니에 담기</value></data>
+  <data name="Christmas.OutOfStock" xml:space="preserve"><value>일시 품절</value></data>
+  <data name="Christmas.InStock" xml:space="preserve"><value>재고 있음 ({0})</value></data>
+  <data name="Common.Close" xml:space="preserve"><value>닫기</value></data>
+  <data name="Common.Back" xml:space="preserve"><value>뒤로</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>저장</value></data>
+  <data name="Common.Error" xml:space="preserve"><value>오류가 발생했습니다. 다시 시도해 주세요.</value></data>
+  <data name="Footer.Tagline" xml:space="preserve"><value>책의 세계를 탐험하는 여정에 함께합니다.</value></data>
+  <data name="Footer.About" xml:space="preserve"><value>NAU BOOKS 소개</value></data>
+  <data name="Footer.Introduction" xml:space="preserve"><value>소개</value></data>
+  <data name="Footer.Contact" xml:space="preserve"><value>문의하기</value></data>
+  <data name="Footer.News" xml:space="preserve"><value>소식</value></data>
+  <data name="Footer.CustomerSupport" xml:space="preserve"><value>고객 지원</value></data>
+  <data name="Footer.PurchaseGuide" xml:space="preserve"><value>구매 안내</value></data>
+  <data name="Footer.ShippingPolicy" xml:space="preserve"><value>배송 정책</value></data>
+  <data name="Footer.ReturnPolicy" xml:space="preserve"><value>교환 및 반품 정책</value></data>
+  <data name="Footer.PrivacyPolicy" xml:space="preserve"><value>개인정보 처리방침</value></data>
+  <data name="Footer.Connect" xml:space="preserve"><value>소셜 미디어</value></data>
+  <data name="Footer.Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="Footer.Hotline" xml:space="preserve"><value>고객센터</value></data>
+  <data name="Footer.Address" xml:space="preserve"><value>주소</value></data>
+  <data name="Footer.WorkingHours" xml:space="preserve"><value>운영 시간</value></data>
+  <data name="Footer.Copyright" xml:space="preserve"><value>© {0} NAU BOOKS. 모든 권리 보유.</value></data>
+  <data name="Account.FavoritesEmpty" xml:space="preserve"><value>찜한 도서가 없습니다.</value></data>
+  <data name="Account.FavoritesIntro" xml:space="preserve"><value>저장한 도서</value></data>
+  <data name="Account.Invoice" xml:space="preserve"><value>세금계산서 정보</value></data>
+  <data name="Account.Member" xml:space="preserve"><value>NAU BOOKS 회원</value></data>
+  <data name="Account.RemoveFavorite" xml:space="preserve"><value>찜 목록에서 삭제</value></data>
+  <data name="Auth.BackToLogin" xml:space="preserve"><value>로그인으로 돌아가기</value></data>
+  <data name="Auth.ConfirmPasswordChange" xml:space="preserve"><value>비밀번호 변경 확인</value></data>
+  <data name="Auth.EnterNewPassword" xml:space="preserve"><value>새 비밀번호를 입력하세요</value></data>
+  <data name="Auth.Login" xml:space="preserve"><value>로그인</value></data>
+  <data name="Auth.NewPassword" xml:space="preserve"><value>새 비밀번호</value></data>
+  <data name="Auth.Register" xml:space="preserve"><value>회원가입</value></data>
+  <data name="Auth.ResetPassword" xml:space="preserve"><value>비밀번호 재설정</value></data>
+  <data name="Auth.ResetPasswordInstructions" xml:space="preserve"><value>NAU BOOKS 계정의 새 비밀번호를 입력해 주세요.</value></data>
+  <data name="Auth.TogglePassword" xml:space="preserve"><value>비밀번호 표시 또는 숨기기</value></data>
+  <data name="BookDetails.Images" xml:space="preserve"><value>도서 이미지</value></data>
+  <data name="BookDetails.NoReviews" xml:space="preserve"><value>아직 리뷰가 없습니다</value></data>
+  <data name="BookDetails.RatingAndCount" xml:space="preserve"><value>{0} (리뷰 {1}개)</value></data>
+  <data name="BookDetails.RatingOutOfFive" xml:space="preserve"><value>5점 만점에 {0}점</value></data>
+  <data name="BookDetails.StarRating" xml:space="preserve"><value>{0}점</value></data>
+  <data name="BookDetails.ViewImage" xml:space="preserve"><value>도서 이미지 보기</value></data>
+  <data name="BookDetails.ZoomHint" xml:space="preserve"><value>눌러서 확대</value></data>
+  <data name="Books.StoreTitle" xml:space="preserve"><value>NAU BOOKS 도서</value></data>
+  <data name="Cart.Clear" xml:space="preserve"><value>장바구니 전체 비우기</value></data>
+  <data name="Cart.EmptyMessage" xml:space="preserve"><value>NAU BOOKS에서 마음에 드는 책을 찾아보세요.</value></data>
+  <data name="Cart.PaymentNote" xml:space="preserve"><value>주문 관리가 완료되면 결제 기능을 연결할 예정입니다.</value></data>
+  <data name="Cart.Stock" xml:space="preserve"><value>재고 {0}권</value></data>
+  <data name="Checkout.BankTransferNote" xml:space="preserve"><value>현재 계좌 이체는 결제 방법만 기록하며 온라인 결제는 지원하지 않습니다.</value></data>
+  <data name="Checkout.CashOnDelivery" xml:space="preserve"><value>상품 수령 시 결제 (COD)</value></data>
+  <data name="Checkout.ConfirmOrder" xml:space="preserve"><value>주문 확인</value></data>
+  <data name="Checkout.DeliveryInformation" xml:space="preserve"><value>배송 정보</value></data>
+  <data name="Checkout.Heading" xml:space="preserve"><value>주문 결제</value></data>
+  <data name="Checkout.OrderCode" xml:space="preserve"><value>주문 번호</value></data>
+  <data name="Checkout.RecipientName" xml:space="preserve"><value>수령인 이름</value></data>
+  <data name="Checkout.Status" xml:space="preserve"><value>상태</value></data>
+  <data name="Checkout.SuccessHeading" xml:space="preserve"><value>주문이 완료되었습니다!</value></data>
+  <data name="Checkout.SuccessTitle" xml:space="preserve"><value>주문 완료</value></data>
+  <data name="Checkout.ThankYou" xml:space="preserve"><value>NAU BOOKS를 이용해 주셔서 감사합니다.</value></data>
+  <data name="Checkout.TotalPayment" xml:space="preserve"><value>결제 금액</value></data>
+  <data name="Checkout.WardPlaceholder" xml:space="preserve"><value>동 / 면을 입력하세요</value></data>
+  <data name="Christmas.BestSellers" xml:space="preserve"><value>연말 시즌 베스트셀러</value></data>
+  <data name="Christmas.Explore" xml:space="preserve"><value>둘러보기</value></data>
+  <data name="Christmas.Eyebrow" xml:space="preserve"><value>책과 함께하는 연말</value></data>
+  <data name="Christmas.HeroCaption" xml:space="preserve"><value>지식을 나누고 따뜻한 마음을 전하세요</value></data>
+  <data name="Christmas.ImageNumber" xml:space="preserve"><value>크리스마스 이미지 {0}</value></data>
+  <data name="Christmas.Mascot" xml:space="preserve"><value>NAU BOOKS 크리스마스 책 마스코트</value></data>
+  <data name="Christmas.NextImage" xml:space="preserve"><value>다음 크리스마스 이미지</value></data>
+  <data name="Christmas.NoProductsInCategory" xml:space="preserve"><value>이 카테고리에 상품이 없습니다.</value></data>
+  <data name="Christmas.Popular" xml:space="preserve"><value>인기 상품</value></data>
+  <data name="Christmas.PreviewNotice" xml:space="preserve"><value>관리자 미리보기 — 아직 공개되지 않은 캠페인입니다.</value></data>
+  <data name="Christmas.PreviousImage" xml:space="preserve"><value>이전 크리스마스 이미지</value></data>
+  <data name="Christmas.PromotionBanner" xml:space="preserve"><value>NAU BOOKS 크리스마스 특별 혜택</value></data>
+  <data name="Christmas.SectionTitle" xml:space="preserve"><value>크리스마스 테마 공간</value></data>
+  <data name="ChristmasEvent.DefaultTitle" xml:space="preserve"><value>평안한 크리스마스 – NAU BOOKS와 함께</value></data>
+  <data name="ChristmasEvent.Intro" xml:space="preserve"><value>NAU BOOKS와 따뜻한 연말을 맞이하며 지식과 마음을 나눠 보세요.</value></data>
+  <data name="ChristmasEvent.CountdownTitle" xml:space="preserve"><value>크리스마스 카운트다운</value></data>
+  <data name="ChristmasEvent.Days" xml:space="preserve"><value>일</value></data>
+  <data name="ChristmasEvent.Hours" xml:space="preserve"><value>시간</value></data>
+  <data name="ChristmasEvent.Minutes" xml:space="preserve"><value>분</value></data>
+  <data name="ChristmasEvent.Seconds" xml:space="preserve"><value>초</value></data>
+  <data name="ChristmasEvent.Arrived" xml:space="preserve"><value>크리스마스가 찾아왔습니다! 평안하고 따뜻한 연말 보내세요.</value></data>
+  <data name="ChristmasEvent.Gallery" xml:space="preserve"><value>크리스마스 순간</value></data>
+  <data name="ChristmasEvent.PromotionTitle" xml:space="preserve"><value>크리스마스 특별 혜택</value></data>
+  <data name="ChristmasEvent.PromotionText" xml:space="preserve"><value>연말을 위해 준비한 도서와 선물을 만나 보세요.</value></data>
+  <data name="ChristmasEvent.ProductsEmpty" xml:space="preserve"><value>소개할 도서가 아직 없습니다.</value></data>
+  <data name="ChristmasEvent.CategoriesEmpty" xml:space="preserve"><value>크리스마스 카테고리를 곧 업데이트할 예정입니다.</value></data>
+  <data name="ChristmasEvent.EventPeriod" xml:space="preserve"><value>행사 기간</value></data>
+  <data name="ChristmasEvent.Location" xml:space="preserve"><value>장소</value></data>
+  <data name="BestSellers.Title" xml:space="preserve"><value>베스트셀러</value></data>
+  <data name="BestSellers.CategoryNavigation" xml:space="preserve"><value>도서 카테고리</value></data>
+  <data name="BestSellers.FeaturedTab" xml:space="preserve"><value>NAU BOOKS 추천</value></data>
+  <data name="BestSellers.FeaturedFallback" xml:space="preserve"><value>배송 완료된 주문이 아직 없어 관리자가 선택한 도서를 보여 드립니다.</value></data>
+  <data name="BestSellers.NoFeatured" xml:space="preserve"><value>우선 표시할 도서가 아직 선택되지 않았습니다.</value></data>
+  <data name="BestSellers.NoCategorySales" xml:space="preserve"><value>이 카테고리에는 판매된 도서가 없습니다.</value></data>
+  <data name="BestSellers.NoProducts" xml:space="preserve"><value>순위를 표시할 수 있는 도서가 없습니다.</value></data>
+  <data name="BestSellers.Sold" xml:space="preserve"><value>{0}권 판매</value></data>
+  <data name="BestSellers.Top" xml:space="preserve"><value>TOP {0}</value></data>
+  <data name="BestSellers.Priority" xml:space="preserve"><value>추천 {0}</value></data>
+  <data name="BestSellers.Author" xml:space="preserve"><value>저자</value></data>
+  <data name="BestSellers.Publisher" xml:space="preserve"><value>출판사</value></data>
+  <data name="BestSellers.ReviewCount" xml:space="preserve"><value>리뷰 {0}개</value></data>
+  <data name="BestSellers.NoReviews" xml:space="preserve"><value>아직 리뷰가 없습니다.</value></data>
+  <data name="BestSellers.Description" xml:space="preserve"><value>도서 소개</value></data>
+  <data name="BestSellers.EmptyDescription" xml:space="preserve"><value>도서 소개가 없습니다.</value></data>
+  <data name="BestSellers.Discount" xml:space="preserve"><value>-{0}%</value></data>
+  <data name="BestSellers.AddToCart" xml:space="preserve"><value>장바구니에 담기</value></data>
+  <data name="BestSellers.ViewDetails" xml:space="preserve"><value>상세 보기</value></data>
+  <data name="BestSellers.Ranking" xml:space="preserve"><value>베스트셀러 순위</value></data>
+  <data name="Common.All" xml:space="preserve"><value>전체</value></data>
+  <data name="Common.Customer" xml:space="preserve"><value>고객</value></data>
+  <data name="Common.Featured" xml:space="preserve"><value>추천</value></data>
+  <data name="Common.Female" xml:space="preserve"><value>여성</value></data>
+  <data name="Common.Keyword" xml:space="preserve"><value>검색어</value></data>
+  <data name="Common.Male" xml:space="preserve"><value>남성</value></data>
+  <data name="Common.New" xml:space="preserve"><value>신규</value></data>
+  <data name="Common.Next" xml:space="preserve"><value>다음</value></data>
+  <data name="Common.Other" xml:space="preserve"><value>기타</value></data>
+  <data name="Common.Page" xml:space="preserve"><value>페이지</value></data>
+  <data name="Common.Previous" xml:space="preserve"><value>이전</value></data>
+  <data name="Common.ProductCount" xml:space="preserve"><value>상품 {0}개</value></data>
+  <data name="Common.ProductPagination" xml:space="preserve"><value>상품 페이지 탐색</value></data>
+  <data name="Common.Products" xml:space="preserve"><value>개 상품</value></data>
+  <data name="Common.Quantity" xml:space="preserve"><value>수량</value></data>
+  <data name="Common.Remove" xml:space="preserve"><value>삭제</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>검색</value></data>
+  <data name="Common.Tagline" xml:space="preserve"><value>지식을 나누고 미래를 연결합니다</value></data>
+  <data name="Common.View" xml:space="preserve"><value>보기</value></data>
+  <data name="FlashSale.ComeBackLater" xml:space="preserve"><value>나중에 다시 방문하여 도서 혜택을 확인해 주세요.</value></data>
+  <data name="FlashSale.EndedMessage" xml:space="preserve"><value>타임 세일이 종료되었습니다. 새로운 혜택을 확인해 주세요.</value></data>
+  <data name="FlashSale.NextProduct" xml:space="preserve"><value>다음 타임 세일 상품</value></data>
+  <data name="FlashSale.NotAvailable" xml:space="preserve"><value>현재 진행 중인 타임 세일이 없습니다</value></data>
+  <data name="FlashSale.Pagination" xml:space="preserve"><value>타임 세일 페이지 탐색</value></data>
+  <data name="FlashSale.PreviousProduct" xml:space="preserve"><value>이전 타임 세일 상품</value></data>
+  <data name="FlashSale.RemainingUnknown" xml:space="preserve"><value>수량 한정</value></data>
+  <data name="Notifications.UnreadCount" xml:space="preserve"><value>읽지 않은 알림 {0}개</value></data>
+  <data name="Orders.AllOrders" xml:space="preserve"><value>전체 주문</value></data>
+  <data name="Orders.BackToList" xml:space="preserve"><value>주문 목록</value></data>
+  <data name="Orders.CancelledMessage" xml:space="preserve"><value>주문이 취소되었습니다.</value></data>
+  <data name="Orders.CancelOrder" xml:space="preserve"><value>주문 취소</value></data>
+  <data name="Orders.ConfirmCancel" xml:space="preserve"><value>이 주문을 취소하시겠습니까?</value></data>
+  <data name="Orders.CurrentStatus" xml:space="preserve"><value>현재 상태</value></data>
+  <data name="Orders.Details" xml:space="preserve"><value>상세 정보</value></data>
+  <data name="Orders.DetailTitle" xml:space="preserve"><value>주문 상세</value></data>
+  <data name="Orders.Filter" xml:space="preserve"><value>주문 필터</value></data>
+  <data name="Orders.FilterByStatus" xml:space="preserve"><value>상태별 필터</value></data>
+  <data name="Orders.ItemsSubtotal" xml:space="preserve"><value>상품 금액</value></data>
+  <data name="Orders.NoAddress" xml:space="preserve"><value>주소 정보가 없습니다</value></data>
+  <data name="Orders.NoNote" xml:space="preserve"><value>메모 없음</value></data>
+  <data name="Orders.NoProducts" xml:space="preserve"><value>주문에 상품이 없습니다.</value></data>
+  <data name="Orders.NoStatusUpdates" xml:space="preserve"><value>추가 상태 업데이트가 없습니다.</value></data>
+  <data name="Orders.NotProvided" xml:space="preserve"><value>입력되지 않음</value></data>
+  <data name="Orders.OrderDate" xml:space="preserve"><value>주문일</value></data>
+  <data name="Orders.PaymentStatus" xml:space="preserve"><value>결제 상태</value></data>
+  <data name="Orders.ProductsOrdered" xml:space="preserve"><value>주문 상품</value></data>
+  <data name="Orders.Status" xml:space="preserve"><value>상태</value></data>
+  <data name="Orders.Status.Cancelled" xml:space="preserve"><value>취소됨</value></data>
+  <data name="Orders.Status.Confirmed" xml:space="preserve"><value>확인됨</value></data>
+  <data name="Orders.Status.Delivered" xml:space="preserve"><value>배송 완료</value></data>
+  <data name="Orders.Status.Pending" xml:space="preserve"><value>확인 대기</value></data>
+  <data name="Orders.Status.Shipping" xml:space="preserve"><value>배송 중</value></data>
+  <data name="Orders.StatusHistory" xml:space="preserve"><value>상태 기록</value></data>
+  <data name="Orders.Step.Confirmed" xml:space="preserve"><value>주문 확인</value></data>
+  <data name="Orders.Step.Delivered" xml:space="preserve"><value>배송 완료</value></data>
+  <data name="Orders.Step.Placed" xml:space="preserve"><value>주문 접수</value></data>
+  <data name="Orders.Step.Review" xml:space="preserve"><value>리뷰</value></data>
+  <data name="Orders.Step.Shipping" xml:space="preserve"><value>배송 업체 인계</value></data>
+  <data name="Orders.TotalOrders" xml:space="preserve"><value>총 주문 {0}건</value></data>
+  <data name="Orders.TrackOrders" xml:space="preserve"><value>주문 및 배송 상태를 확인하세요.</value></data>
+  <data name="Product.AddToCart" xml:space="preserve"><value>장바구니에 담기</value></data>
+  <data name="Product.Author" xml:space="preserve"><value>저자</value></data>
+  <data name="Product.BookCover" xml:space="preserve"><value>{0} 표지</value></data>
+  <data name="Product.BuyNow" xml:space="preserve"><value>바로 구매</value></data>
+  <data name="Product.InStock" xml:space="preserve"><value>재고 있음 ({0})</value></data>
+  <data name="Product.OutOfStock" xml:space="preserve"><value>일시 품절</value></data>
+  <data name="Product.ViewBook" xml:space="preserve"><value>{0} 보기</value></data>
+  <data name="Product.ViewBookAction" xml:space="preserve"><value>도서 보기</value></data>
+  <data name="Product.ViewDetails" xml:space="preserve"><value>상세 보기</value></data>
+  <data name="Voucher.Available" xml:space="preserve"><value>사용 가능</value></data>
+  <data name="Voucher.CartTotal" xml:space="preserve"><value>현재 장바구니 금액</value></data>
+  <data name="Voucher.DiscountAmount" xml:space="preserve"><value>{0} 할인</value></data>
+  <data name="Voucher.DiscountPercent" xml:space="preserve"><value>{0}% 할인</value></data>
+  <data name="Voucher.Empty" xml:space="preserve"><value>발급된 쿠폰이 없습니다.</value></data>
+  <data name="Voucher.EmptyHint" xml:space="preserve"><value>계정에 연결된 쿠폰이 여기에 표시됩니다.</value></data>
+  <data name="Voucher.Expired" xml:space="preserve"><value>만료 / 사용 불가</value></data>
+  <data name="Voucher.ExpiresOn" xml:space="preserve"><value>만료일</value></data>
+  <data name="Voucher.MinimumOrder" xml:space="preserve"><value>최소 주문 금액 {0}</value></data>
+  <data name="Voucher.NoItems" xml:space="preserve"><value>이 그룹에 쿠폰이 없습니다.</value></data>
+  <data name="Voucher.Used" xml:space="preserve"><value>사용 완료</value></data>
+  <data name="Account.InvoiceEmail" xml:space="preserve"><value>세금계산서 이메일</value></data>
+  <data name="Account.InvoiceIntro" xml:space="preserve"><value>세금계산서 발행에 사용할 정보를 저장하세요.</value></data>
+  <data name="Account.InvoiceTitle" xml:space="preserve"><value>부가가치세 세금계산서 정보</value></data>
+  <data name="Account.SaveInvoice" xml:space="preserve"><value>세금계산서 정보 저장</value></data>
+  <data name="Account.TaxName" xml:space="preserve"><value>개인 / 사업체 이름</value></data>
+  <data name="Account.TaxNumber" xml:space="preserve"><value>사업자 등록번호</value></data>
+  <data name="Account.UpdatePassword" xml:space="preserve"><value>비밀번호 변경</value></data>
+  <data name="Auth.ConfirmNewPassword" xml:space="preserve"><value>새 비밀번호 확인</value></data>
+  <data name="Auth.CurrentPassword" xml:space="preserve"><value>현재 비밀번호</value></data>
+  <data name="Books.BackToList" xml:space="preserve"><value>도서 목록으로 돌아가기</value></data>
+  <data name="Books.NotFound" xml:space="preserve"><value>도서를 찾을 수 없습니다</value></data>
+  <data name="Books.NotFoundMessage" xml:space="preserve"><value>도서가 삭제되었거나 링크가 더 이상 유효하지 않을 수 있습니다.</value></data>
+  <data name="Home.PrivacyText" xml:space="preserve"><value>NAU BOOKS는 고객의 개인정보를 존중하고 보호합니다. 서비스 제공과 개선에 필요한 정보만 사용합니다.</value></data>
+  <data name="Home.PrivacyTitle" xml:space="preserve"><value>개인정보 처리방침</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>이 항목을 입력해 주세요.</value></data>
+  <data name="Validation.InvalidEmail" xml:space="preserve"><value>올바른 이메일 주소를 입력해 주세요.</value></data>
+  <data name="Validation.InvalidPhone" xml:space="preserve"><value>올바른 전화번호를 입력해 주세요.</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>비밀번호는 8자 이상이어야 합니다.</value></data>
+  <data name="Validation.PasswordMismatch" xml:space="preserve"><value>비밀번호가 일치하지 않습니다.</value></data>
+  <data name="Validation.InvalidRating" xml:space="preserve"><value>별점은 1점에서 5점 사이로 선택해 주세요.</value></data>
+  <data name="Validation.ReviewLength" xml:space="preserve"><value>리뷰는 10자 이상 2,000자 이하로 작성해 주세요.</value></data>
+  <data name="Validation.InvalidTaxNumber" xml:space="preserve"><value>올바른 사업자 등록번호를 입력해 주세요.</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>이메일, 전화번호 또는 비밀번호가 올바르지 않습니다.</value></data>
+  <data name="Account.TermsRequired" xml:space="preserve"><value>이용 약관에 동의해 주세요.</value></data>
+  <data name="Account.EmailAlreadyUsed" xml:space="preserve"><value>이미 사용 중인 이메일입니다.</value></data>
+  <data name="Account.RegisterSuccess" xml:space="preserve"><value>계정이 생성되었습니다. 로그인해 주세요.</value></data>
+  <data name="Account.ForgotPasswordNotice" xml:space="preserve"><value>등록된 이메일인 경우 비밀번호 재설정 안내가 발송됩니다.</value></data>
+  <data name="Account.ResetLinkInvalid" xml:space="preserve"><value>비밀번호 재설정 링크가 올바르지 않습니다.</value></data>
+  <data name="Account.ResetLinkExpired" xml:space="preserve"><value>링크가 만료되었거나 올바르지 않습니다. 다시 요청해 주세요.</value></data>
+  <data name="Account.ResetPasswordSuccess" xml:space="preserve"><value>비밀번호가 변경되었습니다. 새 비밀번호로 로그인할 수 있습니다.</value></data>
+  <data name="Account.InvalidGender" xml:space="preserve"><value>선택한 성별이 올바르지 않습니다.</value></data>
+  <data name="Account.BirthDateInFuture" xml:space="preserve"><value>생년월일은 오늘 이후일 수 없습니다.</value></data>
+  <data name="Account.InvalidAvatar" xml:space="preserve"><value>프로필 이미지는 JPG, PNG 또는 WEBP 형식이며 5MB 이하여야 합니다.</value></data>
+  <data name="Account.ProfileSaveFailed" xml:space="preserve"><value>프로필을 저장할 수 없습니다. 나중에 다시 시도해 주세요.</value></data>
+  <data name="Account.ProfileSaveSuccess" xml:space="preserve"><value>프로필이 업데이트되었습니다.</value></data>
+  <data name="Account.AddressInvalid" xml:space="preserve"><value>주소 정보가 올바르지 않습니다.</value></data>
+  <data name="Account.AddressIdInvalid" xml:space="preserve"><value>주소 ID가 올바르지 않습니다.</value></data>
+  <data name="Account.AddressSaveFailed" xml:space="preserve"><value>주소를 저장할 수 없습니다. 페이지를 새로고침한 후 다시 시도해 주세요.</value></data>
+  <data name="Account.AddressSaveSuccess" xml:space="preserve"><value>배송 주소가 저장되었습니다.</value></data>
+  <data name="Account.AddressDefaultSuccess" xml:space="preserve"><value>기본 주소가 업데이트되었습니다.</value></data>
+  <data name="Account.AddressNotFound" xml:space="preserve"><value>계정에 속한 주소를 찾을 수 없습니다.</value></data>
+  <data name="Account.AddressDeleteSuccess" xml:space="preserve"><value>주소가 삭제되었습니다.</value></data>
+  <data name="Account.PasswordChangeFailed" xml:space="preserve"><value>비밀번호를 변경할 수 없습니다. 현재 비밀번호를 확인하고 다시 시도해 주세요.</value></data>
+  <data name="Account.PasswordChangeSuccess" xml:space="preserve"><value>비밀번호가 변경되었습니다.</value></data>
+  <data name="Account.InvoiceSaveSuccess" xml:space="preserve"><value>세금계산서 정보가 저장되었습니다.</value></data>
+  <data name="Account.InvoiceSaveFailed" xml:space="preserve"><value>정보를 저장할 수 없습니다. 다시 시도해 주세요.</value></data>
+  <data name="Chat.Assistant" xml:space="preserve"><value>NAU BOOKS 도우미</value></data>
+  <data name="Chat.ConnectionError" xml:space="preserve"><value>Live Chat에 연결할 수 없습니다.</value></data>
+  <data name="Chat.EmailOptional" xml:space="preserve"><value>이메일 (선택)</value></data>
+  <data name="Chat.Greeting" xml:space="preserve"><value>안녕하세요!</value></data>
+  <data name="Chat.HelpPrompt" xml:space="preserve"><value>도서 검색, 주문 또는 상품 상담이 필요하신가요?</value></data>
+  <data name="Chat.HistoryError" xml:space="preserve"><value>채팅 기록을 불러올 수 없습니다.</value></data>
+  <data name="Chat.MessagePlaceholder" xml:space="preserve"><value>메시지를 입력하세요...</value></data>
+  <data name="Chat.Minimize" xml:space="preserve"><value>채팅 창 최소화</value></data>
+  <data name="Chat.Name" xml:space="preserve"><value>이름</value></data>
+  <data name="Chat.Open" xml:space="preserve"><value>온라인 지원 열기</value></data>
+  <data name="Chat.Panel" xml:space="preserve"><value>NAU BOOKS와 채팅</value></data>
+  <data name="Chat.PhoneOptional" xml:space="preserve"><value>전화번호 (선택)</value></data>
+  <data name="Chat.RequiredName" xml:space="preserve"><value>이름을 입력해 주세요.</value></data>
+  <data name="Chat.Send" xml:space="preserve"><value>메시지 보내기</value></data>
+  <data name="Chat.SendError" xml:space="preserve"><value>메시지를 보낼 수 없습니다. 다시 시도해 주세요.</value></data>
+  <data name="Chat.SignalRError" xml:space="preserve"><value>채팅 연결을 불러올 수 없습니다.</value></data>
+  <data name="Chat.Start" xml:space="preserve"><value>채팅 시작</value></data>
+  <data name="Chat.StartError" xml:space="preserve"><value>채팅을 시작할 수 없습니다.</value></data>
+  <data name="Chat.Tagline" xml:space="preserve"><value>NAU BOOKS — 지식의 동반자</value></data>
+  <data name="Chat.Welcome" xml:space="preserve"><value>NAU BOOKS에 오신 것을 환영합니다.</value></data>
+  <data name="Error.DevelopmentMode" xml:space="preserve"><value>개발 모드</value></data>
+  <data name="Error.DevelopmentWarning" xml:space="preserve"><value>배포된 웹사이트에서 개발 모드를 활성화하면 예외의 민감한 정보가 노출될 수 있습니다. 로컬 디버깅은 ASPNETCORE_ENVIRONMENT를 Development로 설정하고 앱을 다시 시작하세요.</value></data>
+  <data name="Error.Heading" xml:space="preserve"><value>요청을 처리하는 중 오류가 발생했습니다.</value></data>
+  <data name="Error.RequestId" xml:space="preserve"><value>요청 ID</value></data>
+  <data name="Error.Title" xml:space="preserve"><value>오류</value></data>
+  <data name="Home.FooterBanners" xml:space="preserve"><value>하단 배너</value></data>
+  <data name="Home.PromoBanners" xml:space="preserve"><value>프로모션 배너</value></data>
+  <data name="Cart.Error.InvalidAccount" xml:space="preserve"><value>계정이 올바르지 않습니다.</value></data>
+  <data name="Cart.Error.InvalidBookId" xml:space="preserve"><value>도서 ID가 올바르지 않습니다.</value></data>
+  <data name="Cart.Error.InvalidQuantity" xml:space="preserve"><value>도서 수량이 올바르지 않습니다.</value></data>
+  <data name="Cart.Error.BookUnavailable" xml:space="preserve"><value>도서가 없거나 판매가 중단되었습니다.</value></data>
+  <data name="Cart.Error.StockLimit" xml:space="preserve"><value>이 도서는 재고가 {0}권 남았습니다.</value></data>
+  <data name="Cart.Error.InvalidProduct" xml:space="preserve"><value>상품이 올바르지 않습니다.</value></data>
+  <data name="Cart.Error.PositiveQuantity" xml:space="preserve"><value>수량은 0보다 커야 합니다.</value></data>
+  <data name="Cart.Error.ProductUnavailable" xml:space="preserve"><value>이 상품은 더 이상 판매하지 않습니다.</value></data>
+  <data name="Cart.Error.QuantityStockLimit" xml:space="preserve"><value>요청 수량이 재고를 초과합니다. 현재 {0}권 남았습니다.</value></data>
+  <data name="Cart.Error.ProductNotInCart" xml:space="preserve"><value>장바구니에서 상품을 찾을 수 없습니다.</value></data>
+  <data name="Cart.Error.RemoveFailed" xml:space="preserve"><value>상품을 삭제할 수 없습니다.</value></data>
+  <data name="Cart.Error.Empty" xml:space="preserve"><value>장바구니가 비어 있습니다.</value></data>
+  <data name="Cart.Error.NoLongerAvailable" xml:space="preserve"><value>장바구니의 상품이 더 이상 판매되지 않습니다.</value></data>
+  <data name="Cart.Success.Added" xml:space="preserve"><value>도서가 장바구니에 추가되었습니다.</value></data>
+  <data name="Cart.Success.QuantityUpdated" xml:space="preserve"><value>상품 수량이 변경되었습니다.</value></data>
+  <data name="Cart.Success.Removed" xml:space="preserve"><value>상품이 장바구니에서 삭제되었습니다.</value></data>
+  <data name="Cart.Success.Cleared" xml:space="preserve"><value>장바구니를 비웠습니다.</value></data>
+  <data name="Order.Error.InvalidAccount" xml:space="preserve"><value>계정이 올바르지 않습니다.</value></data>
+  <data name="Order.Error.InvalidRequest" xml:space="preserve"><value>주문 정보가 올바르지 않습니다.</value></data>
+  <data name="Order.Error.PrepareUnavailable" xml:space="preserve"><value>현재 주문을 확인할 수 없습니다. 장바구니는 그대로 유지됩니다. 다시 시도해 주세요.</value></data>
+  <data name="Order.Error.DeliveryRequired" xml:space="preserve"><value>배송 정보를 모두 입력해 주세요.</value></data>
+  <data name="Order.Error.InvalidPaymentMethod" xml:space="preserve"><value>결제 방법이 올바르지 않습니다.</value></data>
+  <data name="Order.Error.InvalidCartItem" xml:space="preserve"><value>장바구니 상품 정보가 올바르지 않습니다.</value></data>
+  <data name="Order.Error.BookUnavailable" xml:space="preserve"><value>장바구니의 상품이 더 이상 판매되지 않습니다.</value></data>
+  <data name="Order.Error.StockLimit" xml:space="preserve"><value>'{0}' 재고가 {1}권 남았습니다.</value></data>
+  <data name="Order.Error.FlashSaleSoldOut" xml:space="preserve"><value>'{0}' 타임 세일 수량이 소진되었습니다. 장바구니를 새로고침해 주세요.</value></data>
+  <data name="Order.Error.FlashSaleLimit" xml:space="preserve"><value>'{0}' 타임 세일 수량이 {1}개 남았습니다.</value></data>
+  <data name="Order.Error.ReservationRollbackFailed" xml:space="preserve"><value>주문을 완료하지 못했고 재고 또는 혜택 예약을 완전히 복구하지 못했습니다. 확인을 위해 고객 지원에 전달했습니다.</value></data>
+  <data name="Order.Error.BookChanged" xml:space="preserve"><value>'{0}'의 가격 또는 재고가 변경되었습니다. 장바구니를 새로고침하고 다시 시도해 주세요.</value></data>
+  <data name="Order.Error.FlashSaleEnded" xml:space="preserve"><value>'{0}'의 타임 세일이 종료되었거나 수량이 소진되었습니다. 다시 시도해 주세요.</value></data>
+  <data name="Order.Success" xml:space="preserve"><value>주문이 완료되었습니다! 주문 번호: {0}</value></data>
+  <data name="Order.Error.UncertainState" xml:space="preserve"><value>주문 상태를 확인할 수 없습니다. 다시 시도하기 전에 고객 지원에 문의해 주세요.</value></data>
+  <data name="Order.Error.CodeRetriesExhausted" xml:space="preserve"><value>여러 번 시도했지만 고유한 주문 번호를 만들지 못했습니다. 장바구니는 유지됩니다. 나중에 다시 시도하거나 고객 지원에 문의해 주세요.</value></data>
+  <data name="Order.Error.CreateFailed" xml:space="preserve"><value>주문이 완료되지 않았습니다. 장바구니는 유지됩니다. 나중에 다시 시도하거나 고객 지원에 문의해 주세요.</value></data>
+  <data name="Order.Error.InvalidOrder" xml:space="preserve"><value>주문이 올바르지 않습니다.</value></data>
+  <data name="Order.Error.NotFound" xml:space="preserve"><value>주문을 찾을 수 없습니다.</value></data>
+  <data name="Order.Error.CancelPendingOnly" xml:space="preserve"><value>확인 대기 중인 주문만 여기서 취소할 수 있습니다. 도움이 필요하면 고객 지원에 문의해 주세요.</value></data>
+  <data name="Order.Error.AlreadyPaid" xml:space="preserve"><value>이미 결제된 주문입니다. 처리 방법은 고객 지원에 문의해 주세요.</value></data>
+  <data name="Order.Error.StatusChanged" xml:space="preserve"><value>주문 상태가 변경되었습니다. 페이지를 새로고침해 주세요.</value></data>
+  <data name="Order.Error.CancelledStockReview" xml:space="preserve"><value>주문이 취소되었지만 재고를 완전히 업데이트하지 못했습니다. 확인을 위해 고객 지원에 전달했습니다.</value></data>
+  <data name="Order.Success.Cancelled" xml:space="preserve"><value>주문이 취소되고 재고가 복구되었습니다.</value></data>
+  <data name="Books.CatalogError" xml:space="preserve"><value>도서 목록을 불러올 수 없습니다.</value></data>
+  <data name="Books.DetailsError" xml:space="preserve"><value>도서 정보를 불러올 수 없습니다.</value></data>
+  <data name="BookDetails.ReviewSaveError" xml:space="preserve"><value>리뷰를 저장할 수 없습니다. 나중에 다시 시도해 주세요.</value></data>
+</root>

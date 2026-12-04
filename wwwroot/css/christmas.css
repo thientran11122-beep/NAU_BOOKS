@@ -1,0 +1,631 @@
+.christmas-space {
+    --christmas-green: #15583b;
+    --christmas-deep-green: #103f2d;
+    --christmas-red: #bd2034;
+    --christmas-gold: #b88932;
+    position: relative;
+    isolation: isolate;
+    margin-block: 30px;
+    padding: clamp(16px, 2.5vw, 30px);
+    overflow: hidden;
+    border: 2px solid var(--christmas-green);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 5% 10%, rgba(255,255,255,.96), transparent 28%),
+        linear-gradient(135deg, #f8fff8, #f0f8f2 54%, #fff8f1);
+    box-shadow: 0 14px 35px rgba(14, 66, 43, .12);
+}
+
+.christmas-decoration-image {
+    position: absolute;
+    z-index: -1;
+    top: 16%;
+    right: 3%;
+    width: min(24%, 260px);
+    max-height: 48%;
+    object-fit: contain;
+    opacity: .09;
+    pointer-events: none;
+}
+
+.christmas-snow {
+    position: absolute;
+    z-index: -1;
+    color: rgba(21, 88, 59, .15);
+    pointer-events: none;
+}
+
+.christmas-snow-one {
+    top: 18%;
+    left: 47%;
+    font-size: 30px;
+}
+
+.christmas-snow-two {
+    right: 4%;
+    bottom: 17%;
+    color: rgba(189, 32, 52, .16);
+    font-size: 28px;
+}
+
+.christmas-preview-note {
+    position: relative;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fff3cd;
+    color: #664d03;
+    font-size: .9rem;
+}
+
+.christmas-space-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.christmas-space-heading h2 {
+    margin: 0;
+    color: var(--christmas-deep-green);
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    font-weight: 800;
+}
+
+.christmas-space-subtitle {
+    margin: 5px 0 0;
+    color: #52635a;
+    line-height: 1.5;
+}
+
+.christmas-space-subtitle strong {
+    color: var(--christmas-red);
+}
+
+.christmas-eyebrow,
+.christmas-mini-label {
+    margin: 0 0 4px;
+    color: var(--christmas-gold);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.christmas-mascot {
+    position: relative;
+    display: grid;
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    place-items: center;
+    border: 2px solid #e8c86d;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--christmas-green);
+    box-shadow: 0 5px 14px rgba(16, 63, 45, .15);
+}
+
+.christmas-mascot i {
+    font-size: 26px;
+}
+
+.christmas-mascot small {
+    position: absolute;
+    right: 11px;
+    bottom: 7px;
+    display: grid;
+    width: 17px;
+    height: 17px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--christmas-red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.christmas-mascot-hat {
+    position: absolute;
+    z-index: 1;
+    top: -6px;
+    left: 14px;
+    width: 24px;
+    height: 18px;
+    border-bottom: 5px solid #fff;
+    border-radius: 3px 14px 4px 3px;
+    background: var(--christmas-red);
+    transform: rotate(-15deg);
+}
+
+.christmas-mascot-hat::after {
+    position: absolute;
+    top: -4px;
+    right: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+}
+
+.christmas-heading-tree {
+    margin-left: auto;
+    font-size: clamp(2rem, 4vw, 3rem);
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .12));
+}
+
+.christmas-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.christmas-hero-panel,
+.christmas-category-panel,
+.christmas-products-panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(21, 88, 59, .13);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 7px 20px rgba(16, 63, 45, .07);
+}
+
+.christmas-hero-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.christmas-hero-carousel {
+    overflow: hidden;
+    border-radius: 17px 17px 0 0;
+}
+
+.christmas-hero-carousel .carousel-item {
+    aspect-ratio: 16 / 10;
+    background: #eaf3ec;
+}
+
+.christmas-hero-carousel .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.christmas-hero-carousel .carousel-indicators {
+    margin-bottom: 10px;
+}
+
+.christmas-hero-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 17px;
+    color: var(--christmas-green);
+    font-weight: 700;
+}
+
+.christmas-hero-caption i {
+    color: var(--christmas-gold);
+    font-size: 1.2rem;
+}
+
+.christmas-side-content {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.christmas-category-panel,
+.christmas-products-panel {
+    padding: 16px;
+}
+
+.christmas-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.christmas-panel-heading h3 {
+    margin: 0;
+    color: var(--christmas-deep-green);
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+
+.christmas-panel-heading .christmas-mini-label {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.christmas-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.christmas-category-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 5px;
+    border: 1px solid #e8eee8;
+    border-radius: 12px;
+    background: #fbfdfb;
+    color: #31483b;
+    font-size: .75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.christmas-category-card:hover,
+.christmas-category-card:focus-visible,
+.christmas-category-card.selected {
+    border-color: var(--christmas-red);
+    color: var(--christmas-red);
+    transform: translateY(-2px);
+}
+
+.christmas-category-card img,
+.christmas-category-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border-radius: 50%;
+    background: #edf6ef;
+    color: var(--christmas-green);
+    object-fit: cover;
+}
+
+.christmas-category-icon i {
+    font-size: 1.45rem;
+}
+
+.christmas-product-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.christmas-product-controls button {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    border: 1px solid #d6e5d9;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--christmas-green);
+}
+
+.christmas-product-controls button:hover {
+    border-color: var(--christmas-green);
+    background: var(--christmas-green);
+    color: #fff;
+}
+
+.christmas-filter-status {
+    min-height: 1em;
+    margin: -5px 0 8px;
+    color: #68786d;
+    font-size: .72rem;
+}
+
+.christmas-product-track {
+    display: grid;
+    grid-auto-columns: minmax(150px, 44%);
+    grid-auto-flow: column;
+    gap: 11px;
+    overflow-x: auto;
+    padding: 2px 2px 9px;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #b9d1c0 transparent;
+}
+
+.christmas-product-track::-webkit-scrollbar {
+    height: 5px;
+}
+
+.christmas-product-track::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: #b9d1c0;
+}
+
+.christmas-product-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e7ece7;
+    border-radius: 13px;
+    background: #fff;
+    scroll-snap-align: start;
+}
+
+.christmas-product-card[hidden] {
+    display: none;
+}
+
+.christmas-product-cover {
+    position: relative;
+    display: grid;
+    height: 145px;
+    place-items: center;
+    overflow: hidden;
+    background: #f7faf7;
+}
+
+.christmas-product-cover img {
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    object-fit: contain;
+    transition: transform .25s ease;
+}
+
+.christmas-product-cover:hover img {
+    transform: scale(1.04);
+}
+
+.christmas-product-no-image {
+    color: #8ba292;
+    font-size: 2rem;
+}
+
+.christmas-featured-badge {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    padding: 3px 7px;
+    border-radius: 20px;
+    background: var(--christmas-red);
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+}
+
+.christmas-product-copy {
+    display: flex;
+    min-height: 175px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+}
+
+.christmas-product-category {
+    margin-bottom: 4px;
+    color: var(--christmas-green);
+    font-size: .65rem;
+    font-weight: 700;
+}
+
+.christmas-product-title {
+    display: -webkit-box;
+    min-height: 2.5em;
+    overflow: hidden;
+    color: #26342b;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.28;
+    text-decoration: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.christmas-product-title:hover {
+    color: var(--christmas-red);
+}
+
+.christmas-product-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.christmas-product-price strong {
+    color: var(--christmas-red);
+    font-size: .86rem;
+}
+
+.christmas-product-price del {
+    color: #89918b;
+    font-size: .66rem;
+}
+
+.christmas-stock-status {
+    margin: 5px 0 8px;
+    font-size: .66rem;
+}
+
+.christmas-stock-status.in-stock {
+    color: #26734d;
+}
+
+.christmas-stock-status.out-of-stock {
+    color: #9b3941;
+}
+
+.christmas-add-cart {
+    width: 100%;
+    margin-top: auto;
+}
+
+.christmas-add-cart .btn {
+    width: 100%;
+    padding: 5px 4px;
+    font-size: .7rem;
+}
+
+.christmas-no-filter-results {
+    margin: 12px 0 0;
+    color: #68786d;
+    font-size: .82rem;
+}
+
+.christmas-promotion-banner {
+    position: relative;
+    margin-top: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(184, 137, 50, .42);
+    border-radius: 15px;
+    background: linear-gradient(100deg, #fff4d8, #fff);
+}
+
+.christmas-promotion-banner img {
+    display: block;
+    width: 100%;
+    max-height: 190px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.christmas-promo-decoration {
+    position: absolute;
+    right: 16px;
+    bottom: 10px;
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 3px #0003);
+    pointer-events: none;
+}
+
+@media (max-width: 991.98px) {
+    .christmas-main-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .christmas-side-content {
+        display: grid;
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+        align-items: start;
+    }
+
+    .christmas-category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .christmas-product-track {
+        grid-auto-columns: minmax(150px, 34%);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .christmas-space {
+        margin-block: 20px;
+        padding: 13px;
+        border-radius: 18px;
+    }
+
+    .christmas-space-heading {
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .christmas-mascot {
+        width: 47px;
+        height: 47px;
+        flex-basis: 47px;
+    }
+
+    .christmas-mascot i {
+        font-size: 22px;
+    }
+
+    .christmas-mascot small {
+        right: 7px;
+        bottom: 5px;
+    }
+
+    .christmas-mascot-hat {
+        left: 10px;
+        transform: scale(.85) rotate(-15deg);
+    }
+
+    .christmas-heading-tree {
+        font-size: 1.8rem;
+    }
+
+    .christmas-space-subtitle {
+        font-size: .82rem;
+    }
+
+    .christmas-main-grid {
+        gap: 12px;
+    }
+
+    .christmas-hero-carousel .carousel-item {
+        aspect-ratio: 1.2 / 1;
+    }
+
+    .christmas-side-content {
+        display: flex;
+        gap: 12px;
+    }
+
+    .christmas-category-panel,
+    .christmas-products-panel {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .christmas-category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .christmas-category-card {
+        font-size: .68rem;
+    }
+
+    .christmas-category-card img,
+    .christmas-category-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .christmas-product-track {
+        grid-auto-columns: minmax(142px, 47%);
+        gap: 8px;
+    }
+
+    .christmas-product-cover {
+        height: 132px;
+    }
+
+    .christmas-product-copy {
+        min-height: 169px;
+        padding: 8px;
+    }
+
+    .christmas-product-controls button {
+        width: 28px;
+        height: 28px;
+    }
+
+    .christmas-promotion-banner img {
+        max-height: 120px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-space *,
+    .christmas-space *::before,
+    .christmas-space *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -1,0 +1,62 @@
+@model NAU_BOOKS.Web.ViewModels.FavoriteBooksViewModel
+@{
+    ViewData["Title"] = T["Account.Favorites"];
+    ViewBag.ActiveAccountSection = "Favorites";
+    Layout = "~/Views/Shared/_CustomerAccountLayout.cshtml";
+}
+
+<div class="nau-profile-card">
+    <div class="nau-profile-title">
+        <div><h3>@T["Account.Favorites"]</h3><p>@T["Account.FavoritesIntro"]</p></div>
+        <i class="bi bi-heart"></i>
+    </div>
+
+    @if (Model.Books.Count == 0)
+    {
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-heart display-5"></i>
+            <p class="mt-3 mb-0">@T["Account.FavoritesEmpty"]</p>
+            <a asp-controller="Books" asp-action="Index" class="btn btn-outline-danger mt-3">@T["Cart.ExploreBooks"]</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var entry in Model.Books)
+            {
+                var book = entry.Book;
+                <div class="col-12 col-md-6">
+                    <article class="favorite-book-card">
+                        <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id" class="favorite-book-image">
+                            <img src="@(string.IsNullOrWhiteSpace(book.ImageUrl) ? Url.Content("~/assets/naubooks-logo.png") : book.ImageUrl)"
+                                 alt="@book.Title" loading="lazy" />
+                        </a>
+                        <div class="favorite-book-info">
+                            <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id" class="favorite-book-title">@book.Title</a>
+                            <div class="small text-muted">@book.Author</div>
+                            <strong class="text-danger">@book.Price.ToString("N0") đ</strong>
+                            <div class="small @(book.Stock > 0 && book.IsActive ? "text-success" : "text-secondary")">
+                                @(book.Stock > 0 && book.IsActive ? T["Product.InStock", book.Stock] : T["Product.OutOfStock"])
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                @if (book.Stock > 0 && book.IsActive)
+                                {
+                                    <form asp-action="AddFavoriteToCart" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="bookId" value="@book.Id" />
+                                        <button type="submit" class="btn btn-sm btn-danger">@T["Product.AddToCart"]</button>
+                                    </form>
+                                }
+                                <form asp-action="RemoveFavorite" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="bookId" value="@book.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">@T["Account.RemoveFavorite"]</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</div>

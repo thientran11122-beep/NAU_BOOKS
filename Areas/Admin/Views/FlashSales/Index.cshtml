@@ -1,0 +1,112 @@
+@model IReadOnlyList<NAU_BOOKS.Web.Models.FlashSale>
+
+@{
+    ViewData["Title"] = "Flash Sale";
+    var now = DateTime.UtcNow;
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/admin-flash-sales.css"
+          asp-append-version="true" />
+}
+
+<div class="page-heading flash-admin-heading">
+    <div>
+        <h1>Quản lý Flash Sale</h1>
+        <p>Thiết lập chương trình và chọn sách trực tiếp từ kho sách hiện có.</p>
+    </div>
+    <a asp-area="Admin" asp-controller="FlashSales" asp-action="Create"
+       class="btn btn-danger">
+        <i class="bi bi-plus-lg me-1"></i> Tạo chương trình
+    </a>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<div class="admin-card flash-admin-list">
+    @if (Model.Count == 0)
+    {
+        <div class="flash-admin-empty">
+            <i class="bi bi-lightning-charge"></i>
+            <h2>Chưa có chương trình Flash Sale</h2>
+            <p>Tạo chương trình để chọn sách từ kho và thiết lập giá ưu đãi.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Chương trình</th>
+                        <th>Thời gian (UTC+7)</th>
+                        <th>Sản phẩm</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sale in Model)
+                    {
+                        var status = !sale.IsActive
+                            ? "Đã tắt"
+                            : sale.EndsAtUtc <= now
+                                ? "Đã kết thúc"
+                                : sale.StartsAtUtc <= now
+                                    ? "Đang diễn ra"
+                                    : "Sắp diễn ra";
+                        var statusClass = status switch
+                        {
+                            "Đang diễn ra" => "is-live",
+                            "Sắp diễn ra" => "is-upcoming",
+                            _ => "is-inactive"
+                        };
+
+                        <tr>
+                            <td>
+                                <strong>@sale.Name</strong>
+                                <div class="small text-muted">Thứ tự: @sale.SortOrder</div>
+                            </td>
+                            <td>
+                                <div>@sale.StartsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</div>
+                                <div class="small text-muted">đến @sale.EndsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</div>
+                            </td>
+                            <td>@sale.Items.Count(item => item.IsActive) sách</td>
+                            <td><span class="flash-admin-status @statusClass">@status</span></td>
+                            <td>
+                                <div class="flash-admin-actions">
+                                    <a asp-area="Admin" asp-controller="FlashSales"
+                                       asp-action="Edit" asp-route-id="@sale.Id"
+                                       class="btn btn-sm btn-outline-primary">Sửa</a>
+                                    <form asp-area="Admin" asp-controller="FlashSales"
+                                          asp-action="ToggleStatus" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@sale.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                            @(sale.IsActive ? "Tắt" : "Bật")
+                                        </button>
+                                    </form>
+                                    <form asp-area="Admin" asp-controller="FlashSales"
+                                          asp-action="Delete" method="post"
+                                          onsubmit="return confirm('Xóa chương trình Flash Sale này?')">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@sale.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

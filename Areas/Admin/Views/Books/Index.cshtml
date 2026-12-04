@@ -1,0 +1,352 @@
+
+@model List<NAU_BOOKS.Web.Models.Book>
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+    int totalBooks = Model?.Count ?? 0;
+}
+
+<!-- THÔNG BÁO THÀNH CÔNG -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        @TempData["SuccessMessage"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Đóng">
+        </button>
+    </div>
+}
+
+<!-- THÔNG BÁO LỖI -->
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-circle-fill me-2"></i>
+        @TempData["ErrorMessage"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Đóng">
+        </button>
+    </div>
+}
+
+<!-- TIÊU ĐỀ TRANG -->
+<div class="page-heading">
+    <div>
+        <h1>Quản lý sách</h1>
+        <p>Quản lý sản phẩm và kho sách của NAU BOOKS.</p>
+    </div>
+
+    <div class="heading-date">
+        <i class="bi bi-calendar3"></i>
+        @DateTime.Now.ToString("dd/MM/yyyy")
+    </div>
+</div>
+
+<div class="admin-panel">
+
+    <!-- THANH CÔNG CỤ -->
+    <div class="panel-toolbar">
+        <div>
+            <h5>Danh sách sách</h5>
+            <p>Quản lý toàn bộ sách đang có trong hệ thống.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <!-- TÌM KIẾM -->
+            <div class="book-search">
+                <i class="bi bi-search"></i>
+
+                <input type="text"
+                       id="bookSearch"
+                       placeholder="Tìm tên sách, tác giả..."
+                       autocomplete="off" />
+            </div>
+
+            <!-- THÊM SÁCH -->
+            <a asp-area="Admin"
+               asp-controller="Books"
+               asp-action="Create"
+               class="btn-admin-red">
+
+                <i class="bi bi-plus-lg"></i>
+                Thêm sách mới
+            </a>
+
+        </div>
+    </div>
+
+    <!-- BẢNG DANH SÁCH SÁCH -->
+    <div class="admin-table-wrap">
+
+        <table class="admin-table" id="bookTable">
+
+            <thead>
+                <tr>
+                    <th>Ảnh bìa</th>
+                    <th>Thông tin sách</th>
+                    <th>Danh mục</th>
+                    <th>Giá bán</th>
+                    <th>Tồn kho</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var book in Model)
+                    {
+                        <tr data-book-row>
+
+                            <!-- ẢNH BÌA -->
+                            <td>
+                                <img src="@book.ImageUrl"
+                                     alt="@book.Title"
+                                     class="book-thumbnail"
+                                     onerror="this.style.display='none'" />
+                            </td>
+
+                            <!-- THÔNG TIN SÁCH -->
+                            <td>
+                                <div class="book-title">
+                                    @book.Title
+                                </div>
+
+                                <small class="text-muted">
+                                    @book.Author
+                                </small>
+                            </td>
+
+                            <!-- DANH MỤC -->
+                            <td>
+                                @book.CategoryName
+                            </td>
+
+                            <!-- GIÁ BÁN -->
+                            <td>
+                                <span class="book-price">
+                                    @book.Price.ToString("N0") đ
+                                </span>
+                            </td>
+
+                            <!-- TỒN KHO -->
+                            <td>
+                                @book.Stock
+                            </td>
+
+                            <!-- TRẠNG THÁI -->
+                            <td>
+
+                                @if (book.Stock <= 0)
+                                {
+                                    <span class="stock-badge out">
+                                        Hết hàng
+                                    </span>
+                                }
+                                else if (book.Stock <= 5)
+                                {
+                                    <span class="stock-badge low">
+                                        Sắp hết
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="stock-badge">
+                                        Còn hàng
+                                    </span>
+                                }
+
+                            </td>
+
+                            <!-- CÁC NÚT THAO TÁC -->
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <!-- NÚT XEM -->
+                                    <a asp-area="Admin"
+                                       asp-controller="Books"
+                                       asp-action="Details"
+                                       asp-route-id="@book.Id"
+                                       class="btn btn-sm btn-outline-secondary"
+                                       title="Xem chi tiết sách">
+
+                                        <i class="bi bi-eye"></i>
+                                        Xem
+                                    </a>
+
+                                    <!-- NÚT CHỈNH SỬA -->
+                                    <a asp-area="Admin"
+                                       asp-controller="Books"
+                                       asp-action="Edit"
+                                       asp-route-id="@book.Id"
+                                       class="btn btn-sm btn-outline-danger"
+                                       title="Chỉnh sửa sách">
+
+                                        <i class="bi bi-pencil-square"></i>
+                                        Sửa
+                                    </a>
+
+                                    <!-- NÚT XÓA -->
+                                    <form asp-area="Admin"
+                                          asp-controller="Books"
+                                          asp-action="Delete"
+                                          asp-route-id="@book.Id"
+                                          method="post"
+                                          class="d-inline delete-book-form"
+                                          data-book-title="@book.Title">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger"
+                                                title="Xóa sách">
+
+                                            <i class="bi bi-trash"></i>
+                                            Xóa
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <!-- DANH SÁCH TRỐNG -->
+                    <tr>
+                        <td colspan="7" class="empty-state">
+
+                            <i class="bi bi-journal-x"></i>
+
+                            <strong>
+                                Chưa có sách nào trong hệ thống
+                            </strong>
+
+                            <span>
+                                Hãy thêm sách mới để bắt đầu quản lý kho sách NAU BOOKS.
+                            </span>
+
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- CHÂN BẢNG -->
+    <div class="panel-footer">
+
+        <span>
+            Tổng số sách:
+            <strong>@totalBooks</strong>
+        </span>
+
+        <span>
+            Kết quả tìm kiếm:
+            <strong id="searchResultCount">@totalBooks</strong>
+        </span>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+@section Scripts {
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // ==================================
+            // 1. CHỨC NĂNG TÌM KIẾM SÁCH
+            // ==================================
+
+            const searchInput =
+                document.getElementById("bookSearch");
+
+            const tableRows =
+                document.querySelectorAll("[data-book-row]");
+
+            const resultCount =
+                document.getElementById("searchResultCount");
+
+            if (searchInput) {
+
+                searchInput.addEventListener("input", function () {
+
+                    const keyword = this.value
+                        .trim()
+                        .toLocaleLowerCase("vi");
+
+                    let visibleCount = 0;
+
+                    tableRows.forEach(function (row) {
+
+                        const text = row.textContent
+                            .toLocaleLowerCase("vi");
+
+                        const matched = text.includes(keyword);
+
+                        row.style.display = matched ? "" : "none";
+
+                        if (matched) {
+                            visibleCount++;
+                        }
+
+                    });
+
+                    if (resultCount) {
+                        resultCount.textContent = visibleCount;
+                    }
+
+                });
+
+            }
+
+            // ==================================
+            // 2. XÁC NHẬN TRƯỚC KHI XÓA SÁCH
+            // ==================================
+
+            const deleteForms =
+                document.querySelectorAll(".delete-book-form");
+
+            deleteForms.forEach(function (form) {
+
+                form.addEventListener("submit", function (event) {
+
+                    const bookTitle =
+                        this.dataset.bookTitle || "sách này";
+
+                    const confirmed = window.confirm(
+                        "Bạn có chắc chắn muốn xóa sách:\n\n" +
+                        bookTitle +
+                        "\n\nHành động này không thể hoàn tác!"
+                    );
+
+                    if (!confirmed) {
+                        event.preventDefault();
+                    }
+
+                });
+
+            });
+
+        });
+    </script>
+
+}

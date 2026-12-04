@@ -1,0 +1,91 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var accountName = ViewBag.AccountName as string ?? User.Identity?.Name ?? T["Common.Customer"].Value;
+    var avatarUrl = ViewBag.AccountAvatarUrl as string;
+    var active = ViewBag.ActiveAccountSection as string ?? string.Empty;
+}
+
+<div class="nau-account-page">
+    <div class="nau-account-heading">
+        <h2>@T["Account.MyAccount"]</h2>
+        <p>@T["Account.Manage"]</p>
+    </div>
+
+    <div class="nau-account-layout">
+        <aside class="nau-account-sidebar">
+            <div class="nau-member-card">
+                <div class="nau-avatar">
+                    @if (!string.IsNullOrWhiteSpace(avatarUrl))
+                    {
+                        <img src="@avatarUrl" alt="@T["Account.Avatar"]" />
+                    }
+                    else
+                    {
+                        <i class="bi bi-person-fill"></i>
+                    }
+                </div>
+                <h3>@accountName</h3>
+                <span class="nau-member-badge">@T["Account.Member"]</span>
+                <p>@T["Account.WelcomeBack"]</p>
+            </div>
+
+            <nav class="nau-account-menu">
+                <div class="nau-menu-title">
+                    <i class="bi bi-person-lines-fill"></i>@T["Account.Information"]
+                </div>
+                <a asp-controller="Account" asp-action="Profile" class="@(active == "Profile" ? "active" : "")">
+                    <i class="bi bi-person-vcard"></i> @T["Account.Profile"]
+                </a>
+                <a asp-controller="Account" asp-action="Addresses" class="@(active == "Addresses" ? "active" : "")">
+                    <i class="bi bi-geo-alt"></i> @T["Account.AddressBook"]
+                </a>
+                <a asp-controller="Account" asp-action="ChangePassword" class="@(active == "Password" ? "active" : "")">
+                    <i class="bi bi-shield-lock"></i> @T["Account.Password"]
+                </a>
+                <a asp-controller="Account" asp-action="Invoice" class="@(active == "Invoice" ? "active" : "")">
+                    <i class="bi bi-receipt"></i> @T["Account.Invoice"]
+                </a>
+
+                <div class="nau-menu-title">
+                    <i class="bi bi-bag"></i>@T["Account.PurchaseActivity"]
+                </div>
+                <a asp-controller="Orders" asp-action="Index" class="@(active == "Orders" ? "active" : "")">
+                    <i class="bi bi-receipt"></i> @T["Orders.Title"]
+                </a>
+                <a asp-controller="Account" asp-action="Vouchers" class="@(active == "Vouchers" ? "active" : "")">
+                    <i class="bi bi-ticket-perforated"></i> @T["Account.Vouchers"]
+                </a>
+                <a asp-controller="Account" asp-action="Favorites" class="@(active == "Favorites" ? "active" : "")">
+                    <i class="bi bi-heart"></i> @T["Account.Favorites"]
+                </a>
+                <a asp-controller="Notifications" asp-action="Index" class="@(active == "Notifications" ? "active" : "")">
+                    <i class="bi bi-bell"></i> @T["Notifications.Title"]
+                </a>
+            </nav>
+        </aside>
+
+        <main class="nau-account-content">
+            <div class="nau-welcome-banner">
+                <div>
+                    <span>@T["Account.Member"]</span>
+                    <h2>@T["Account.Greeting", accountName]</h2>
+                    <p>@T["Account.Thanks"]</p>
+                </div>
+                <i class="bi bi-book-half"></i>
+            </div>
+
+            @if (TempData["AccountSuccess"] != null)
+            {
+                <div class="alert alert-success">@TempData["AccountSuccess"]</div>
+            }
+            @if (TempData["AccountError"] != null)
+            {
+                <div class="alert alert-danger">@TempData["AccountError"]</div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+</div>
+
+@await RenderSectionAsync("Scripts", required: false)

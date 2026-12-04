@@ -1,0 +1,191 @@
+@model NAU_BOOKS.Web.Areas.Admin.Models.FlashSaleEditViewModel
+
+@{
+    var isEdit = !string.IsNullOrWhiteSpace(Model.Id);
+    var selectedBooks = Model.SelectedBooks
+        .Where(book => book.Id != null)
+        .ToDictionary(book => book.Id!, StringComparer.Ordinal);
+}
+
+<div class="page-heading flash-admin-heading">
+    <div>
+        <h1>@(isEdit ? "Chỉnh sửa Flash Sale" : "Tạo Flash Sale")</h1>
+        <p>Giá sách và tồn kho được đối chiếu trực tiếp với kho sách khi lưu.</p>
+    </div>
+    <a asp-area="Admin" asp-controller="FlashSales" asp-action="Index"
+       class="btn btn-outline-secondary">Quay lại</a>
+</div>
+
+<form asp-area="Admin" asp-controller="FlashSales"
+      asp-action="@(isEdit ? "Edit" : "Create")"
+      asp-route-id="@Model.Id"
+      method="post"
+      id="flashSaleForm"
+      data-search-url="@Url.Action("SearchBooks", "FlashSales", new { area = "Admin" })">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    @if (isEdit)
+    {
+        <input asp-for="ExpectedUpdatedAtTicks" type="hidden" />
+    }
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="alert alert-danger"></div>
+    }
+
+    <section class="admin-card flash-admin-card">
+        <div class="flash-admin-card-heading">
+            <div>
+                <h2>Thông tin chương trình</h2>
+                <p>Tất cả thời gian nhập theo giờ Việt Nam (UTC+7).</p>
+            </div>
+            <label class="form-check form-switch flash-admin-toggle">
+                <input asp-for="IsActive" class="form-check-input" role="switch" />
+                <span class="form-check-label">Đang bật</span>
+            </label>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <label asp-for="Name" class="form-label">Tên chương trình</label>
+                <input asp-for="Name" class="form-control" maxlength="100" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label asp-for="StartsAtLocal" class="form-label">Thời gian bắt đầu</label>
+                <input asp-for="StartsAtLocal" type="datetime-local" class="form-control" />
+                <span asp-validation-for="StartsAtLocal" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label asp-for="EndsAtLocal" class="form-label">Thời gian kết thúc</label>
+                <input asp-for="EndsAtLocal" type="datetime-local" class="form-control" />
+                <span asp-validation-for="EndsAtLocal" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="SortOrder" class="form-label">Thứ tự chương trình</label>
+                <input asp-for="SortOrder" type="number" min="0" class="form-control" />
+                <span asp-validation-for="SortOrder" class="text-danger"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-card flash-admin-card">
+        <div class="flash-admin-card-heading">
+            <div>
+                <h2>Sách trong chương trình</h2>
+                <p>Chọn sách đang kinh doanh và còn hàng. Mỗi sách chỉ được tham gia một chương trình đang giao nhau.</p>
+            </div>
+            <button type="button" class="btn btn-danger"
+                    data-bs-toggle="modal" data-bs-target="#bookPickerModal">
+                <i class="bi bi-plus-lg me-1"></i> Chọn sản phẩm
+            </button>
+        </div>
+
+        <span asp-validation-for="Items" class="text-danger d-block mb-2"></span>
+        <div id="selectedBooks"
+             class="flash-selected-books"
+             data-next-index="@Model.Items.Count">
+            @for (var index = 0; index < Model.Items.Count; index++)
+            {
+                var item = Model.Items[index];
+                selectedBooks.TryGetValue(item.BookId, out var book);
+                <article class="flash-selected-book" data-selected-book="@item.BookId">
+                    <div class="flash-selected-book-info">
+                        @if (!string.IsNullOrWhiteSpace(book?.ImageUrl))
+                        {
+                            <img src="@book.ImageUrl" alt="" loading="lazy" />
+                        }
+                        <div>
+                            <strong>@(book?.Title ?? "Không tìm thấy sách")</strong>
+                            <span>@(book?.Author ?? "")</span>
+                            @if (book != null)
+                            {
+                                <small>Giá hiện tại: @book.Price.ToString("N0") đ · Tồn: @book.Stock</small>
+                            }
+                        </div>
+                    </div>
+                    <div class="flash-selected-book-fields">
+                        <input asp-for="Items[index].BookId" type="hidden" />
+                        <div>
+                            <label class="form-label">Giá Flash Sale</label>
+                            <input asp-for="Items[index].FlashPrice"
+                                   type="number" min="0.01" step="0.01"
+                                   class="form-control" />
+                            <span asp-validation-for="Items[index].FlashPrice" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <label class="form-label">Giới hạn sản phẩm</label>
+                            <input asp-for="Items[index].MaximumQuantity"
+                                   type="number" min="1" step="1"
+                                   class="form-control" placeholder="Không giới hạn" />
+                            <span asp-validation-for="Items[index].MaximumQuantity" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <label class="form-label">Thứ tự</label>
+                            <input asp-for="Items[index].SortOrder"
+                                   type="number" min="0" step="1" class="form-control" />
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger remove-selected-book">
+                            Bỏ chọn
+                        </button>
+                    </div>
+                </article>
+            }
+        </div>
+        <p id="emptySelectedBooks" class="flash-selected-empty"
+           @(Model.Items.Count > 0 ? "hidden" : null)>
+            Chưa chọn sản phẩm nào.
+        </p>
+    </section>
+
+    <div class="flash-admin-submit">
+        <a asp-area="Admin" asp-controller="FlashSales" asp-action="Index"
+           class="btn btn-outline-secondary">Hủy</a>
+        <button type="submit" class="btn btn-danger px-4">
+            @(isEdit ? "Lưu thay đổi" : "Tạo chương trình")
+        </button>
+    </div>
+</form>
+
+<div class="modal fade" id="bookPickerModal" tabindex="-1"
+     aria-labelledby="bookPickerTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title fs-5" id="bookPickerTitle">Chọn sách từ kho</h2>
+                    <p class="small text-muted mb-0">Chỉ sách đang kinh doanh và còn hàng được hiển thị.</p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-7">
+                        <input id="bookSearchQuery" class="form-control"
+                               type="search" maxlength="100"
+                               placeholder="Tìm tên sách, tác giả hoặc ISBN" />
+                    </div>
+                    <div class="col-md-5">
+                        <select id="bookSearchCategory" class="form-select">
+                            <option value="">Tất cả danh mục</option>
+                            @foreach (var category in Model.Categories)
+                            {
+                                <option value="@category.Id">@category.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <button type="button" id="searchBooksButton"
+                                class="btn btn-outline-danger">
+                            <i class="bi bi-search me-1"></i> Tìm sách
+                        </button>
+                    </div>
+                </div>
+                <div id="bookSearchMessage" class="small text-muted mb-2" role="status"></div>
+                <div id="bookSearchResults" class="flash-book-search-results"></div>
+            </div>
+        </div>
+    </div>
+</div>
+

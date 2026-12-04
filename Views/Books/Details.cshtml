@@ -1,0 +1,443 @@
+@model NAU_BOOKS.Web.ViewModels.BookDetailsViewModel
+@{
+    var book = Model.Book;
+    ViewData["Title"] = book.Title;
+    var coverFallback = Url.Content("~/assets/naubooks-logo.png");
+    var coverUrl = Model.ImageUrls.FirstOrDefault();
+    if (string.IsNullOrWhiteSpace(coverUrl))
+    {
+        coverUrl = coverFallback;
+    }
+
+    var hasDiscount = book.Price > 0 && book.OriginalPrice > book.Price;
+    var discountPercent = hasDiscount
+        ? (int)Math.Round((book.OriginalPrice - book.Price) * 100 / book.OriginalPrice)
+        : 0;
+    var filledStars = (int)Math.Round(Model.AverageRating);
+}
+
+<section class="book-detail-page container">
+    <nav aria-label="Breadcrumb" class="book-detail-breadcrumb">
+        <a asp-controller="Home" asp-action="Index">@T["Home.Title"]</a>
+        <i class="bi bi-chevron-right"></i>
+        <a asp-controller="Books" asp-action="Index">@T["Books.Title"]</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>@book.Title</span>
+    </nav>
+
+    @if (TempData["BookReviewSuccess"] is string reviewSuccess)
+    {
+        <div class="alert alert-success">@reviewSuccess</div>
+    }
+
+    <div class="row g-4 g-xl-5 align-items-start">
+        <div class="col-lg-5">
+            <div class="book-gallery-card">
+                <button type="button"
+                        class="book-main-image"
+                        data-bs-toggle="modal"
+                        data-bs-target="#bookImageModal"
+                        aria-label="@T["BookDetails.ZoomCover"]">
+                    <img id="bookMainImage"
+                         src="@coverUrl"
+                         alt="Bìa sách @book.Title"
+                         onerror="this.onerror=null;this.src='@coverFallback';" />
+                    <span><i class="bi bi-zoom-in"></i> @T["BookDetails.ZoomHint"]</span>
+                </button>
+
+                @if (Model.ImageUrls.Count > 1)
+                {
+                    <div class="book-image-thumbnails" aria-label="@T["BookDetails.Images"]">
+                        @foreach (var imageUrl in Model.ImageUrls)
+                        {
+                            <button type="button"
+                                    class="book-detail-thumb"
+                                    data-image="@imageUrl"
+                                    data-alt="Bìa sách @book.Title"
+                                    aria-label="@T["BookDetails.ViewImage"]">
+                                <img src="@imageUrl" alt="" loading="lazy" />
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="book-purchase-card">
+                @if (!string.IsNullOrWhiteSpace(book.CategoryName))
+                {
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       asp-route-categoryId="@book.Category"
+                       class="book-detail-category">@book.CategoryName</a>
+                }
+
+                <h1 class="book-detail-title">@book.Title</h1>
+
+                <div class="book-detail-meta">
+                    @if (!string.IsNullOrWhiteSpace(book.Author))
+                    {
+                        <span><strong>@T["Product.Author"]:</strong> @book.Author</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(book.Publisher))
+                    {
+                        <span><strong>@T["BookDetails.Publisher"]:</strong> @book.Publisher</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(book.ISBN))
+                    {
+                        <span><strong>ISBN:</strong> @book.ISBN</span>
+                    }
+                </div>
+
+                <a href="#book-reviews" class="book-rating-link">
+                    <span class="book-rating-stars" aria-label="@T["BookDetails.RatingOutOfFive", Model.AverageRating.ToString("0.0")]">
+                        @for (var star = 1; star <= 5; star++)
+                        {
+                            <i class="bi @(star <= filledStars ? "bi-star-fill" : "bi-star")"></i>
+                        }
+                    </span>
+                    @if (Model.Reviews.Count > 0)
+                    {
+                        <span>@T["BookDetails.RatingAndCount", Model.AverageRating.ToString("0.0"), Model.Reviews.Count]</span>
+                    }
+                    else
+                    {
+                        <span>@T["BookDetails.NoReviews"]</span>
+                    }
+                </a>
+
+                <div class="book-detail-price">
+                    <strong>@book.Price.ToString("N0") đ</strong>
+                    @if (hasDiscount)
+                    {
+                        <del>@book.OriginalPrice.ToString("N0") đ</del>
+                        @if (discountPercent > 0)
+                        {
+                            <span class="book-detail-discount">-@discountPercent%</span>
+                        }
+                    }
+                </div>
+
+                <div class="book-stock-status @(book.Stock > 0 ? "in-stock" : "out-of-stock")">
+                    <i class="bi @(book.Stock > 0 ? "bi-check-circle-fill" : "bi-x-circle-fill")"></i>
+                    @(book.Stock > 0 ? T["Product.InStock", book.Stock] : T["Product.OutOfStock"])
+                </div>
+
+                <div class="book-delivery-note">
+                    <i class="bi bi-truck"></i>
+                    <span>@T["BookDetails.DeliveryNote"]</span>
+                </div>
+
+                @if (book.Stock > 0)
+                {
+                    <form asp-controller="Cart" asp-action="Add" method="post" class="book-purchase-actions">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="bookId" value="@book.Id" />
+                        <label for="book-quantity">@T["Common.Quantity"]</label>
+                        <input id="book-quantity"
+                               name="quantity"
+                               type="number"
+                               class="form-control book-quantity"
+                               value="1"
+                               min="1"
+                               max="@book.Stock"
+                               required />
+                        <button type="submit" class="btn btn-outline-danger book-add-button">
+                            <i class="bi bi-cart-plus"></i> @T["Product.AddToCart"]
+                        </button>
+                        <button type="submit"
+                                class="btn btn-danger book-buy-button"
+                                formaction="@Url.Action("BuyNow", "Cart")">
+                            <i class="bi bi-bag-check"></i> @T["Product.BuyNow"]
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-secondary w-100" disabled>
+                        @T["Product.OutOfStock"]
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-lg-7">
+            <section class="book-detail-panel">
+                <h2>@T["BookDetails.Information"]</h2>
+                <div class="table-responsive">
+                    <table class="table book-spec-table mb-0">
+                        <tbody>
+                            @if (!string.IsNullOrWhiteSpace(book.Id))
+                            {
+                                <tr><th>@T["BookDetails.Code"]</th><td>@book.Id</td></tr>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(book.ISBN))
+                            {
+                                <tr><th>ISBN</th><td>@book.ISBN</td></tr>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(book.Author))
+                            {
+                                <tr><th>@T["Product.Author"]</th><td>@book.Author</td></tr>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(book.Publisher))
+                            {
+                                <tr><th>@T["BookDetails.Publisher"]</th><td>@book.Publisher</td></tr>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(book.CategoryName))
+                            {
+                                <tr><th>@T["BookDetails.Category"]</th><td>@book.CategoryName</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="col-lg-5">
+            <section id="book-reviews" class="book-detail-panel">
+                <div class="book-reviews-heading">
+                    <div>
+                        <h2>@T["BookDetails.Reviews"]</h2>
+                        <p class="text-muted mb-0">
+                            @T["BookDetails.ReviewCount", Model.Reviews.Count]
+                            @if (Model.Reviews.Count > 0)
+                            {
+                                <span> · @T["BookDetails.AverageRating", Model.AverageRating.ToString("0.0")]</span>
+                            }
+                        </p>
+                    </div>
+                    <i class="bi bi-chat-square-heart"></i>
+                </div>
+
+                @if (Model.Reviews.Count > 0)
+                {
+                    <div class="book-rating-distribution">
+                        @for (var rating = 5; rating >= 1; rating--)
+                        {
+                            var count = Model.RatingCounts.GetValueOrDefault(rating);
+                            var percent = (int)Math.Round(count * 100d / Model.Reviews.Count);
+                            <div class="book-rating-row">
+                                <span>@rating <i class="bi bi-star-fill"></i></span>
+                                <div class="progress" role="progressbar"
+                                     aria-label="@T["BookDetails.StarRating", rating]"
+                                     aria-valuenow="@percent"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100">
+                                    <div class="progress-bar" style="width: @percent%"></div>
+                                </div>
+                                <small>@count</small>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="book-review-list">
+                        @foreach (var review in Model.Reviews)
+                        {
+                            <article class="book-review-item">
+                                <div class="d-flex justify-content-between gap-2">
+                                    <strong>@review.CustomerName</strong>
+                                    <time class="text-muted small" datetime="@review.CreatedAt.ToString("O")">
+                                        @review.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")
+                                    </time>
+                                </div>
+                                <div class="book-rating-stars" aria-label="@T["BookDetails.StarRating", review.Rating]">
+                                    @for (var star = 1; star <= 5; star++)
+                                    {
+                                        <i class="bi @(star <= review.Rating ? "bi-star-fill" : "bi-star")"></i>
+                                    }
+                                </div>
+                                <p class="mb-0">@review.Comment</p>
+                            </article>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="book-review-empty">
+                        <i class="bi bi-chat-square-text"></i>
+                        <p>@T["BookDetails.NoReviewsForBook"]</p>
+                    </div>
+                }
+
+                @if (Model.CanReview)
+                {
+                    <hr />
+                    <h3 class="h6 fw-bold">@(Model.HasReviewed ? T["BookDetails.UpdateReview"] : T["BookDetails.WriteReview"])</h3>
+                    <form asp-controller="Books"
+                          asp-action="SubmitReview"
+                          asp-route-id="@book.Id"
+                          method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+                        <label asp-for="ReviewInput.Rating" class="form-label">@T["BookDetails.Rating"]</label>
+                        <select asp-for="ReviewInput.Rating" class="form-select mb-2">
+                            <option value="5">5 - @T["BookDetails.VeryGood"]</option>
+                            <option value="4">4 - @T["BookDetails.Good"]</option>
+                            <option value="3">3 - @T["BookDetails.Average"]</option>
+                            <option value="2">2 - @T["BookDetails.NotGood"]</option>
+                            <option value="1">1 - @T["BookDetails.Dissatisfied"]</option>
+                        </select>
+                        <span asp-validation-for="ReviewInput.Rating" class="text-danger small"></span>
+                        <label asp-for="ReviewInput.Comment" class="form-label mt-2">@T["BookDetails.Comment"]</label>
+                        <textarea asp-for="ReviewInput.Comment" class="form-control" rows="4" maxlength="2000"
+                                  placeholder="@T["BookDetails.ReviewPlaceholder"]"></textarea>
+                        <span asp-validation-for="ReviewInput.Comment" class="text-danger small"></span>
+                        <button type="submit" class="btn btn-danger mt-3">
+                            @(Model.HasReviewed ? T["BookDetails.UpdateReview"] : T["BookDetails.SubmitReview"])
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <p class="small text-muted mb-0">@Model.ReviewEligibilityMessage</p>
+                }
+            </section>
+        </div>
+    </div>
+
+    <section class="book-detail-panel book-description-panel"
+             aria-labelledby="bookDescriptionHeading">
+        <h2 id="bookDescriptionHeading">@T["BookDetails.Description"]</h2>
+        @if (Model.DescriptionParagraphs.Count > 0)
+        {
+            <h3 class="book-description-title">@book.Title</h3>
+            <div id="bookDescription" class="book-description-content">
+                @foreach (var paragraph in Model.DescriptionParagraphs)
+                {
+                    <p>@paragraph</p>
+                }
+            </div>
+            <button type="button"
+                    id="bookDescriptionToggle"
+                    class="book-description-toggle"
+                    data-show-more="@T["BookDetails.ShowMore"]"
+                    data-show-less="@T["BookDetails.ShowLess"]"
+                    aria-expanded="false"
+                    hidden>
+                @T["BookDetails.ShowMore"] <i class="bi bi-chevron-down"></i>
+            </button>
+        }
+        else
+        {
+            <p class="text-muted mb-0">@T["BookDetails.NoDescription"]</p>
+        }
+    </section>
+
+    @if (Model.RelatedBooks.Count > 0)
+    {
+        <section class="store-section book-related-section">
+            <div class="store-section-heading">
+                <h2>@T["BookDetails.RelatedBooks"]</h2>
+                <a asp-controller="Books"
+                   asp-action="Index"
+                   asp-route-categoryId="@book.Category">
+                    @T["Home.ViewAll"] <i class="bi bi-chevron-right"></i>
+                </a>
+            </div>
+            <div class="product-grid">
+                @foreach (var relatedBook in Model.RelatedBooks)
+                {
+                    <partial name="_BookCard" model="relatedBook" />
+                }
+            </div>
+        </section>
+    }
+</section>
+
+<div class="modal fade book-image-modal" id="bookImageModal" tabindex="-1"
+     aria-labelledby="bookImageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h2 class="modal-title fs-6" id="bookImageModalLabel">@book.Title</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Common.Close"]"></button>
+            </div>
+            <div class="modal-body pt-0">
+                <img id="bookZoomImage" src="@coverUrl" alt="Bìa sách @book.Title" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".book-detail-thumb").forEach(function (button) {
+            button.addEventListener("click", function () {
+                var image = button.getAttribute("data-image");
+                var alt = button.getAttribute("data-alt") || "";
+                var mainImage = document.getElementById("bookMainImage");
+                var zoomImage = document.getElementById("bookZoomImage");
+                if (image && mainImage && zoomImage) {
+                    mainImage.src = image;
+                    mainImage.alt = alt;
+                    zoomImage.src = image;
+                    zoomImage.alt = alt;
+                }
+            });
+        });
+
+        var description = document.getElementById("bookDescription");
+        var descriptionToggle = document.getElementById("bookDescriptionToggle");
+        if (description && descriptionToggle) {
+            function updateDescriptionClamp() {
+                if (descriptionToggle.getAttribute("aria-expanded") === "true") {
+                    return;
+                }
+
+                description.classList.add("is-collapsed");
+                if (description.scrollHeight > description.clientHeight + 1) {
+                    descriptionToggle.hidden = false;
+                } else {
+                    description.classList.remove("is-collapsed");
+                    descriptionToggle.hidden = true;
+                }
+            }
+
+            updateDescriptionClamp();
+
+            var resizeTimer;
+            window.addEventListener("resize", function () {
+                window.clearTimeout(resizeTimer);
+                resizeTimer = window.setTimeout(updateDescriptionClamp, 120);
+            });
+
+            descriptionToggle.addEventListener("click", function () {
+                var expanded = descriptionToggle.getAttribute("aria-expanded") !== "true";
+                if (expanded) {
+                    description.style.maxHeight = description.clientHeight + "px";
+                    description.offsetHeight;
+                    description.classList.remove("is-collapsed");
+                    description.classList.add("is-expanded");
+                    description.style.maxHeight = description.scrollHeight + "px";
+                    description.addEventListener("transitionend", function (event) {
+                        if (event.propertyName === "max-height" &&
+                            descriptionToggle.getAttribute("aria-expanded") === "true") {
+                            description.style.maxHeight = "none";
+                        }
+                    }, { once: true });
+                } else {
+                    description.style.maxHeight = description.scrollHeight + "px";
+                    description.offsetHeight;
+                    description.classList.remove("is-expanded");
+                    description.classList.add("is-collapsed");
+                    description.style.maxHeight = "";
+                }
+
+                descriptionToggle.setAttribute("aria-expanded", expanded.toString());
+                descriptionToggle.firstChild.textContent =
+                    (expanded
+                        ? descriptionToggle.getAttribute("data-show-less")
+                        : descriptionToggle.getAttribute("data-show-more")) + " ";
+                descriptionToggle.querySelector("i").className =
+                    "bi " + (expanded ? "bi-chevron-up" : "bi-chevron-down");
+                if (!expanded) {
+                    window.setTimeout(updateDescriptionClamp, 350);
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,308 @@
+@model NAU_BOOKS.Web.ViewModels.BestSellerSectionViewModel
+@using System.Globalization
+
+<section class="best-sellers-section container" id="sach-ban-chay">
+    <header class="best-sellers-heading">
+        <h2><i class="bi bi-fire" aria-hidden="true"></i> @T["BestSellers.Title"]</h2>
+        <span class="best-sellers-brand-mark">NAU BOOKS</span>
+    </header>
+
+    <nav class="best-sellers-category-nav"
+         aria-label="@T["BestSellers.CategoryNavigation"]">
+        <a class="best-sellers-category-link @(!Model.IsCuratedView && Model.SelectedCategoryId is null ? "active" : "")"
+           asp-controller="Home"
+           asp-action="Index"
+           asp-route-bestSellerCategoryId=""
+           asp-route-bestSellerFeatured="false"
+           asp-fragment="sach-ban-chay"
+           aria-current="@(!Model.IsCuratedView && Model.SelectedCategoryId is null ? "page" : null)">
+            @T["Common.All"]
+        </a>
+        @foreach (var category in Model.Categories)
+        {
+            <a class="best-sellers-category-link @(Model.SelectedCategoryId == category.Id ? "active" : "")"
+               asp-controller="Home"
+               asp-action="Index"
+               asp-route-bestSellerCategoryId="@category.Id"
+               asp-route-bestSellerFeatured="@Model.IsCuratedView.ToString().ToLowerInvariant()"
+               asp-fragment="sach-ban-chay"
+               aria-current="@(Model.SelectedCategoryId == category.Id ? "page" : null)">
+                @category.Name
+            </a>
+        }
+        @if (Model.FeaturedBookCount > 0)
+        {
+            <a class="best-sellers-category-link best-sellers-curated-link @(Model.IsCuratedView && !Model.IsFeaturedFallback ? "active" : "")"
+               asp-controller="Home"
+               asp-action="Index"
+               asp-route-bestSellerCategoryId="@Model.SelectedCategoryId"
+               asp-route-bestSellerFeatured="true"
+               asp-fragment="sach-ban-chay"
+               aria-current="@(Model.IsCuratedView && !Model.IsFeaturedFallback ? "page" : null)">
+                <i class="bi bi-stars" aria-hidden="true"></i>
+                @T["BestSellers.FeaturedTab"]
+            </a>
+        }
+    </nav>
+
+    @if (ViewData["BestSellerError"] is string error)
+    {
+        <div class="alert alert-warning mb-3">@error</div>
+    }
+
+    @if (Model.IsFeaturedFallback && Model.Books.Count > 0)
+    {
+        <p class="best-sellers-fallback-note">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            @T["BestSellers.FeaturedFallback"]
+        </p>
+    }
+
+    @if (Model.Books.Count == 0)
+    {
+        <p class="best-sellers-empty">
+            @if (Model.IsCuratedView || !Model.HasCompletedSales)
+            {
+                @T["BestSellers.NoFeatured"]
+            }
+            else if (Model.SelectedCategoryId is not null)
+            {
+                @T["BestSellers.NoCategorySales"]
+            }
+            else
+            {
+                @T["BestSellers.NoProducts"]
+            }
+        </p>
+    }
+    else
+    {
+        var selected = Model.Books[0];
+        var selectedBook = selected.Book;
+        var selectedHasDiscount = selectedBook.OriginalPrice > selectedBook.Price;
+        var selectedDiscount = selectedHasDiscount
+            ? (int)Math.Round(
+                (selectedBook.OriginalPrice - selectedBook.Price) * 100m / selectedBook.OriginalPrice)
+            : 0;
+        var selectedPriceText =
+            $"{selectedBook.Price.ToString("N0", CultureInfo.CurrentCulture)} ₫";
+        var selectedOriginalPriceText = selectedHasDiscount
+            ? $"{selectedBook.OriginalPrice.ToString("N0", CultureInfo.CurrentCulture)} ₫"
+            : string.Empty;
+        var selectedDiscountText = selectedHasDiscount
+            ? T["BestSellers.Discount", selectedDiscount].Value
+            : string.Empty;
+        var selectedRatingText = selected.AverageRating.ToString(
+            "0.0",
+            CultureInfo.CurrentCulture);
+        var selectedReviewCountText = selected.ReviewCount > 0
+            ? T["BestSellers.ReviewCount", selected.ReviewCount].Value
+            : T["BestSellers.NoReviews"].Value;
+        var selectedSoldText = T["BestSellers.Sold", selected.SoldCount].Value;
+        var selectedDetailsUrl = Url.Action(
+            "Details",
+            "Books",
+            new { id = selectedBook.Id });
+
+        <div class="best-sellers-layout" data-best-sellers>
+            <div class="best-sellers-ranking" aria-label="@T["BestSellers.Ranking"]">
+                @foreach (var item in Model.Books)
+                {
+                    var book = item.Book;
+                    var hasDiscount = book.OriginalPrice > book.Price;
+                    var discountPercent = hasDiscount
+                        ? (int)Math.Round((book.OriginalPrice - book.Price) * 100m / book.OriginalPrice)
+                        : 0;
+                    var priceText = $"{book.Price.ToString("N0", CultureInfo.CurrentCulture)} ₫";
+                    var originalPriceText = hasDiscount
+                        ? $"{book.OriginalPrice.ToString("N0", CultureInfo.CurrentCulture)} ₫"
+                        : string.Empty;
+                    var discountText = hasDiscount
+                        ? T["BestSellers.Discount", discountPercent].Value
+                        : string.Empty;
+                    var detailsUrl = Url.Action("Details", "Books", new { id = book.Id });
+                    var ratingText = item.AverageRating.ToString(
+                        "0.0",
+                        CultureInfo.CurrentCulture);
+                    var reviewCountText = item.ReviewCount > 0
+                        ? T["BestSellers.ReviewCount", item.ReviewCount].Value
+                        : T["BestSellers.NoReviews"].Value;
+                    var soldText = T["BestSellers.Sold", item.SoldCount].Value;
+                    var rankLabel = Model.IsCuratedView
+                        ? T["BestSellers.Priority", item.FeaturedOrder].Value
+                        : T["BestSellers.Top", item.Rank].Value;
+
+                    <button class="best-sellers-ranking-item @(ReferenceEquals(selected, item) ? "active" : "")"
+                            type="button"
+                            data-best-seller-option
+                            data-book-id="@book.Id"
+                            data-title="@book.Title"
+                            data-author="@book.Author"
+                            data-publisher="@book.Publisher"
+                            data-image-url="@book.ImageUrl"
+                            data-price="@book.Price.ToString(CultureInfo.InvariantCulture)"
+                            data-price-text="@priceText"
+                            data-original-price="@book.OriginalPrice.ToString(CultureInfo.InvariantCulture)"
+                            data-original-price-text="@originalPriceText"
+                            data-discount-text="@discountText"
+                            data-has-discount="@hasDiscount.ToString().ToLowerInvariant()"
+                            data-rating="@item.AverageRating.ToString("0.0", CultureInfo.InvariantCulture)"
+                            data-rating-text="@ratingText"
+                            data-review-count="@item.ReviewCount"
+                            data-review-count-text="@reviewCountText"
+                            data-sold-count="@item.SoldCount"
+                            data-sold-text="@soldText"
+                            data-rank-label="@rankLabel"
+                            data-description="@book.Description"
+                            data-empty-description="@T["BestSellers.EmptyDescription"]"
+                            data-details-url="@detailsUrl"
+                            data-stock="@book.Stock"
+                            data-featured="@item.IsAdminFeatured.ToString().ToLowerInvariant()"
+                            aria-pressed="@(ReferenceEquals(selected, item) ? "true" : "false")">
+                        <span class="best-sellers-rank-number">
+                            @(Model.IsCuratedView ? item.FeaturedOrder : item.Rank)
+                        </span>
+                        @if (!string.IsNullOrWhiteSpace(book.ImageUrl))
+                        {
+                            <img class="best-sellers-cover"
+                                 src="@book.ImageUrl"
+                                 alt=""
+                                 loading="lazy" />
+                        }
+                        else
+                        {
+                            <span class="best-sellers-cover-placeholder" aria-hidden="true">
+                                <i class="bi bi-book"></i>
+                            </span>
+                        }
+                        <span class="best-sellers-rank-copy">
+                            <span class="best-sellers-rank-label">
+                                @if (Model.IsCuratedView)
+                                {
+                                    @T["BestSellers.Priority", item.FeaturedOrder]
+                                }
+                                else
+                                {
+                                    @T["BestSellers.Top", item.Rank]
+                                }
+                            </span>
+                            <span class="best-sellers-book-title">@book.Title</span>
+                            @if (!string.IsNullOrWhiteSpace(book.Author))
+                            {
+                                <span class="best-sellers-book-author">@book.Author</span>
+                            }
+                            <span class="best-sellers-sold-count">@soldText</span>
+                        </span>
+                    </button>
+                }
+            </div>
+
+            <article class="best-sellers-book-detail" data-best-seller-detail aria-live="polite">
+                <div class="best-sellers-detail-cover">
+                    @if (!string.IsNullOrWhiteSpace(selectedBook.ImageUrl))
+                    {
+                        <img src="@selectedBook.ImageUrl"
+                             alt="@selectedBook.Title"
+                             data-detail-image />
+                        <span class="best-sellers-detail-cover-placeholder"
+                              data-detail-image-placeholder
+                              hidden>
+                            <i class="bi bi-book" aria-hidden="true"></i>
+                        </span>
+                    }
+                    else
+                    {
+                        <img alt=""
+                             data-detail-image
+                             hidden />
+                        <span class="best-sellers-detail-cover-placeholder"
+                              data-detail-image-placeholder>
+                            <i class="bi bi-book" aria-hidden="true"></i>
+                        </span>
+                    }
+                </div>
+
+                <div class="best-sellers-detail-content">
+                    <span class="best-sellers-detail-rank" data-detail-rank>
+                        @if (Model.IsCuratedView)
+                        {
+                            @T["BestSellers.Priority", selected.FeaturedOrder]
+                        }
+                        else
+                        {
+                            @T["BestSellers.Top", selected.Rank]
+                        }
+                    </span>
+                    <h3 data-detail-title>@selectedBook.Title</h3>
+                    <p class="best-sellers-detail-author">
+                        <span>@T["BestSellers.Author"]:</span>
+                        <strong data-detail-author>@selectedBook.Author</strong>
+                    </p>
+                    <p class="best-sellers-detail-publisher"
+                       data-detail-publisher-row
+                       hidden="@string.IsNullOrWhiteSpace(selectedBook.Publisher)">
+                        <span>@T["BestSellers.Publisher"]:</span>
+                        <strong data-detail-publisher>@selectedBook.Publisher</strong>
+                    </p>
+
+                    <div class="best-sellers-rating">
+                        <span class="best-sellers-rating-score" data-detail-rating>
+                            @selectedRatingText/5
+                        </span>
+                        <span class="best-sellers-stars" data-detail-stars aria-hidden="true">
+                            @(new string('★', (int)Math.Round(selected.AverageRating)))
+                            @(new string('☆', 5 - (int)Math.Round(selected.AverageRating)))
+                        </span>
+                        <span class="best-sellers-review-count" data-detail-review-count>
+                            @selectedReviewCountText
+                        </span>
+                    </div>
+
+                    <div class="best-sellers-price-row">
+                        <strong class="best-sellers-price" data-detail-price>
+                            @selectedPriceText
+                        </strong>
+                        <del class="best-sellers-original-price"
+                             data-detail-original-price
+                             hidden="@(!selectedHasDiscount)">@selectedOriginalPriceText</del>
+                        <span class="best-sellers-discount"
+                              data-detail-discount
+                              hidden="@(!selectedHasDiscount)">@selectedDiscountText</span>
+                    </div>
+                    <p class="best-sellers-detail-sold">
+                        <i class="bi bi-bag-check" aria-hidden="true"></i>
+                        <span data-detail-sold>@selectedSoldText</span>
+                    </p>
+
+                    <div class="best-sellers-description">
+                        <h4>@T["BestSellers.Description"]</h4>
+                        <p data-detail-description>@selectedBook.Description</p>
+                    </div>
+
+                    <div class="best-sellers-actions">
+                        <form asp-controller="Cart" asp-action="Add" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden"
+                                   name="bookId"
+                                   value="@selectedBook.Id"
+                                   data-cart-book-id />
+                            <input type="hidden" name="quantity" value="1" />
+                            <button class="best-sellers-add-to-cart"
+                                    type="submit"
+                                    data-cart-button
+                                    disabled="@(selectedBook.Stock <= 0)">
+                                <i class="bi bi-cart-plus" aria-hidden="true"></i>
+                                @T["BestSellers.AddToCart"]
+                            </button>
+                        </form>
+                        <a class="best-sellers-details-link"
+                           href="@selectedDetailsUrl"
+                           data-details-link>
+                            @T["BestSellers.ViewDetails"]
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    }
+</section>

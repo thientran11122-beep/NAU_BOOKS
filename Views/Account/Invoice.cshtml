@@ -1,0 +1,40 @@
+@model NAU_BOOKS.Web.ViewModels.InvoiceInformationViewModel
+@{
+    ViewData["Title"] = T["Account.Invoice"];
+    ViewBag.ActiveAccountSection = "Invoice";
+    Layout = "~/Views/Shared/_CustomerAccountLayout.cshtml";
+}
+
+<div class="nau-profile-card">
+    <div class="nau-profile-title">
+        <div><h3>@T["Account.InvoiceTitle"]</h3><p>@T["Account.InvoiceIntro"]</p></div>
+        <i class="bi bi-receipt"></i>
+    </div>
+    <form asp-action="Invoice" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">@T["Account.TaxName"]</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="TaxNumber" class="form-label">@T["Account.TaxNumber"]</label>
+            <input asp-for="TaxNumber" class="form-control" />
+            <span asp-validation-for="TaxNumber" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label">@T["Checkout.Address"]</label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">@T["Account.InvoiceEmail"]</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+        <button type="submit" class="btn btn-danger">@T["Account.SaveInvoice"]</button>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

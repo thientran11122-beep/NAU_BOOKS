@@ -1,0 +1,150 @@
+
+@{
+    ViewData["Title"] = "Tổng quan";
+
+    long totalBooks = ViewBag.TotalBooks ?? 0;
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Tổng quan</h1>
+        <p>Chào mừng bạn đến với hệ thống quản trị NAU BOOKS.</p>
+    </div>
+
+    <div class="heading-date">
+        <i class="bi bi-calendar3"></i>
+        @DateTime.Now.ToString("dd/MM/yyyy")
+    </div>
+</div>
+
+<div class="dashboard-cards">
+
+    <div class="stat-card">
+        <div class="stat-icon red">
+            <i class="bi bi-book-half"></i>
+        </div>
+
+        <div class="stat-content">
+            <span>Tổng số sách</span>
+            <strong>@totalBooks</strong>
+            <small>Sách trong hệ thống</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="bi bi-receipt"></i>
+        </div>
+
+        <div class="stat-content">
+            <span>Đơn hàng</span>
+            <strong>—</strong>
+            <small>Chưa tích hợp thống kê đơn hàng</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="bi bi-people"></i>
+        </div>
+
+        <div class="stat-content">
+            <span>Khách hàng</span>
+            <strong>—</strong>
+            <small>Chưa tích hợp thống kê khách hàng</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="bi bi-currency-dollar"></i>
+        </div>
+
+        <div class="stat-content">
+            <span>Doanh thu</span>
+            <strong>—</strong>
+            <small>Chưa tích hợp doanh thu</small>
+        </div>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="admin-card welcome-card">
+        <div class="card-heading">
+            <div>
+                <h5>Chào mừng đến với NAU BOOKS</h5>
+                <p>Quản lý hoạt động nhà sách của bạn tại đây.</p>
+            </div>
+
+            <i class="bi bi-shop"></i>
+        </div>
+
+        <div class="welcome-banner">
+            <div>
+                <span class="welcome-tag">NAU BOOKS ADMIN</span>
+                <h3>Quản lý nhà sách<br />dễ dàng và hiệu quả</h3>
+                <p>Quản lý kho sách, cập nhật sản phẩm và phát triển kinh doanh.</p>
+
+                <a asp-area="Admin"
+                   asp-controller="Books"
+                   asp-action="Index"
+                   class="btn btn-admin-primary">
+                    <i class="bi bi-book"></i>
+                    Quản lý sách ngay
+                </a>
+            </div>
+
+            <div class="welcome-illustration">
+                <i class="bi bi-journal-richtext"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-card quick-card">
+        <div class="card-heading">
+            <div>
+                <h5>Truy cập nhanh</h5>
+                <p>Các thao tác thường dùng</p>
+            </div>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Books"
+           asp-action="Index"
+           class="quick-link">
+            <span class="quick-icon">
+                <i class="bi bi-book"></i>
+            </span>
+            <span>
+                <strong>Quản lý sách</strong>
+                <small>Xem danh sách sách</small>
+            </span>
+            <i class="bi bi-chevron-right ms-auto"></i>
+        </a>
+
+        <div class="quick-link disabled">
+            <span class="quick-icon">
+                <i class="bi bi-tags"></i>
+            </span>
+            <span>
+                <strong>Danh mục sách</strong>
+                <small>Đang phát triển</small>
+            </span>
+            <i class="bi bi-lock ms-auto"></i>
+        </div>
+
+        <div class="quick-link disabled">
+            <span class="quick-icon">
+                <i class="bi bi-receipt"></i>
+            </span>
+            <span>
+                <strong>Đơn hàng</strong>
+                <small>Đang phát triển</small>
+            </span>
+            <i class="bi bi-lock ms-auto"></i>
+        </div>
+    </div>
+
+</div>

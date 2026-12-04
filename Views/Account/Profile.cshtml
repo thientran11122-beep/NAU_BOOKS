@@ -1,0 +1,81 @@
+@model NAU_BOOKS.Web.ViewModels.ProfileViewModel
+@{
+    ViewData["Title"] = T["Account.Profile"];
+    ViewBag.ActiveAccountSection = "Profile";
+    Layout = "~/Views/Shared/_CustomerAccountLayout.cshtml";
+}
+
+<div class="nau-profile-card">
+    <div class="nau-profile-title">
+        <div>
+            <h3>@T["Account.Profile"]</h3>
+            <p>@T["Account.ProfileManage"]</p>
+        </div>
+        <i class="bi bi-person-vcard"></i>
+    </div>
+
+    @if (TempData["ProfileSuccess"] != null)
+    {
+        <div class="alert alert-success">@TempData["ProfileSuccess"]</div>
+    }
+
+    <form asp-controller="Account" asp-action="Profile" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="nau-form-row">
+            <label asp-for="FullName">@T["Auth.FullName"] <b>*</b></label>
+            <div>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="nau-form-row">
+            <label asp-for="Email">@T["Auth.Email"]</label>
+            <div>
+                <input asp-for="Email" class="form-control" readonly />
+                <small>@T["Account.EmailReadOnly"]</small>
+            </div>
+        </div>
+        <div class="nau-form-row">
+            <label asp-for="Phone">@T["Auth.Phone"]</label>
+            <div>
+                <input asp-for="Phone" class="form-control" placeholder="@T["Auth.EnterPhone"]" />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="nau-form-row">
+            <label asp-for="Gender">@T["Account.Gender"]</label>
+            <div>
+                <select asp-for="Gender" class="form-select">
+                    <option value="">@T["Account.SelectGender"]</option>
+                    <option value="Nam">@T["Common.Male"]</option>
+                    <option value="Nữ">@T["Common.Female"]</option>
+                    <option value="Khác">@T["Common.Other"]</option>
+                </select>
+                <span asp-validation-for="Gender" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="nau-form-row">
+            <label asp-for="DateOfBirth">@T["Account.BirthDate"]</label>
+            <div>
+                <input asp-for="DateOfBirth" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}" />
+                <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="nau-form-row">
+            <label asp-for="AvatarFile">@T["Account.Avatar"]</label>
+            <div>
+                <input asp-for="AvatarFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+                <small>@T["Account.AvatarRules"]</small>
+                <span asp-validation-for="AvatarFile" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="nau-profile-actions">
+            <button type="submit"><i class="bi bi-save me-2"></i>@T["Account.SaveChanges"]</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

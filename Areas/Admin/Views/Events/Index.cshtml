@@ -1,0 +1,136 @@
+
+@model List<NAU_BOOKS.Web.Models.Event>
+
+@{
+    ViewData["Title"] = "Quản lý sự kiện";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Quản lý sự kiện</h3>
+            <p class="text-muted mb-0">Quản lý chương trình và sự kiện của NAU BOOKS</p>
+        </div>
+        <a asp-action="Create" class="btn btn-danger">
+            <i class="bi bi-plus-lg"></i> Thêm sự kiện
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Tên sự kiện</th>
+                            <th>Thời gian</th>
+                            <th>Đường dẫn</th>
+                            <th>Thứ tự</th>
+                            <th>Trạng thái</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model == null || !Model.Any())
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-5 text-muted">
+                                    Chưa có sự kiện nào.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="@item.ImageUrl"
+                                             alt="@item.Title"
+                                             style="width:90px;height:60px;object-fit:cover;border-radius:8px;" />
+                                    </td>
+                                    <td>
+                                        <strong>@item.Title</strong>
+                                        <div class="small text-muted">
+                                            @item.Description
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>@DateTime.SpecifyKind(item.StartDate, DateTimeKind.Utc).AddHours(7).ToString("dd/MM/yyyy HH:mm")</div>
+                                        <div class="text-muted small">
+                                            đến @DateTime.SpecifyKind(item.EndDate, DateTimeKind.Utc).AddHours(7).ToString("dd/MM/yyyy HH:mm")
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(item.Slug))
+                                        {
+                                            <a href="@Url.RouteUrl("PublicEventDetail", new { slug = item.Slug })"
+                                               target="_blank" rel="noopener">
+                                                /Events/@item.Slug
+                                            </a>
+                                        }
+                                    </td>
+                                    <td>@item.SortOrder</td>
+                                    <td>
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge bg-success">Đang hiển thị</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Đã ẩn</span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+
+                                        <form asp-action="ToggleStatus"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              class="d-inline">
+                                            <button class="btn btn-sm btn-outline-warning"
+                                                    title="Bật/tắt hiển thị">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </form>
+
+                                        <form asp-action="Delete"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Bạn có chắc chắn muốn xóa sự kiện này?');">
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,252 @@
+@model NAU_BOOKS.Web.ViewModels.BestSellerAdminPageViewModel
+@{
+    ViewData["Title"] = "Sách bán chạy";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">SÁCH BÁN CHẠY</h2>
+            <p class="text-muted mb-0">
+                Thứ hạng chỉ tính số lượng trong đơn hàng đã giao thành công.
+            </p>
+        </div>
+        <a href="/#sach-ban-chay" target="_blank" rel="noopener noreferrer"
+           class="btn btn-outline-danger">
+            <i class="bi bi-eye"></i> Xem trước trang chủ
+        </a>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <section class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Lọc dữ liệu bán hàng</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Index" method="get" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label" for="keyword">Tìm sách để ưu tiên</label>
+                    <input class="form-control" id="keyword" name="keyword"
+                           value="@Model.Keyword" placeholder="Tên sách, tác giả hoặc ISBN" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="categoryId">Danh mục</label>
+                    <select class="form-select" id="categoryId" name="categoryId">
+                        <option value="">Tất cả danh mục</option>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <option value="@category.Id"
+                                    selected="@(Model.CategoryId == category.Id)">
+                                @category.Name
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button class="btn btn-danger" type="submit">
+                        <i class="bi bi-search"></i> Lọc / Tìm
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">Xem trước thứ hạng hiện tại</h5>
+            <span class="badge text-bg-light">Dữ liệu đơn đã giao</span>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.Rankings.Count == 0)
+            {
+                <p class="text-muted p-3 mb-0">
+                    Chưa có sách hợp lệ trong các đơn hàng đã giao của bộ lọc này.
+                    Không sử dụng số liệu lượt bán giả.
+                </p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Hạng</th>
+                                <th>Sách</th>
+                                <th>Danh mục</th>
+                                <th class="text-end">Đã bán</th>
+                                <th class="text-center">Đề cử Admin</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Rankings)
+                            {
+                                <tr>
+                                    <td class="fw-bold text-danger">#@item.Rank</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            @if (!string.IsNullOrWhiteSpace(item.Book.ImageUrl))
+                                            {
+                                                <img src="@item.Book.ImageUrl" alt=""
+                                                     style="width:42px;height:56px;object-fit:contain" />
+                                            }
+                                            <div>
+                                                <div class="fw-semibold">@item.Book.Title</div>
+                                                <small class="text-muted">@item.Book.Author</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>@item.Book.CategoryName</td>
+                                    <td class="text-end fw-semibold">@item.SoldCount</td>
+                                    <td class="text-center">
+                                        @if (Model.FeatureCandidates.Any(candidate =>
+                                                 candidate.Book.Id == item.Book.Id &&
+                                                 candidate.IsFeatured))
+                                        {
+                                            <span class="badge text-bg-warning">Ưu tiên</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h5 class="mb-1 fw-bold">Sách ưu tiên hiển thị</h5>
+                <small class="text-muted">
+                    Thứ tự này chỉ sắp xếp tab “NAU BOOKS đề cử” hoặc dùng khi chưa có đơn giao thành công.
+                    Không thay đổi hạng bán thực tế.
+                </small>
+            </div>
+            <span class="badge text-bg-danger">@Model.FeaturedBookCount sách đang ưu tiên</span>
+        </div>
+        <div class="card-body">
+            <form asp-action="SaveConfiguration" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="CategoryId" value="@Model.CategoryId" />
+                <input type="hidden" name="Keyword" value="@Model.Keyword" />
+
+                <div class="row g-3 align-items-end mb-3">
+                    <div class="col-sm-4 col-md-3">
+                        <label class="form-label" for="ProductDisplayLimit">
+                            Số sách hiển thị trên trang chủ
+                        </label>
+                        <input class="form-control" type="number" min="1" max="24"
+                               id="ProductDisplayLimit" name="ProductDisplayLimit"
+                               value="@Model.ProductDisplayLimit" required />
+                    </div>
+                    <div class="col-sm-8 col-md-9 text-muted small">
+                        Chọn tối đa 100 sách ưu tiên. Thứ hạng tự động vẫn xếp theo số sách
+                        trong đơn đã giao, giảm dần.
+                    </div>
+                </div>
+
+                @if (Model.FeatureCandidates.Count == 0)
+                {
+                    <p class="text-muted">
+                        Không tìm thấy sách trong bộ lọc này. Hãy tìm theo tên, tác giả hoặc ISBN.
+                    </p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Ưu tiên</th>
+                                    <th>Sách</th>
+                                    <th>Tình trạng</th>
+                                    <th style="width:150px">Thứ tự ưu tiên</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var index = 0; index < Model.FeatureCandidates.Count; index++)
+                                {
+                                    var candidate = Model.FeatureCandidates[index];
+                                    var book = candidate.Book;
+                                    <tr>
+                                        <td>
+                                            <input type="hidden"
+                                                   name="FeaturedBooks[@index].BookId"
+                                                   value="@book.Id" />
+                                            <input class="form-check-input"
+                                                   type="checkbox"
+                                                   name="FeaturedBooks[@index].IsFeatured"
+                                                   value="true"
+                                                   checked="@candidate.IsFeatured"
+                                                   aria-label="Ưu tiên @book.Title" />
+                                            <input type="hidden"
+                                                   name="FeaturedBooks[@index].IsFeatured"
+                                                   value="false" />
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                @if (!string.IsNullOrWhiteSpace(book.ImageUrl))
+                                                {
+                                                    <img src="@book.ImageUrl" alt=""
+                                                         style="width:42px;height:56px;object-fit:contain" />
+                                                }
+                                                <div>
+                                                    <div class="fw-semibold">@book.Title</div>
+                                                    <small class="text-muted">
+                                                        @book.Author · @book.Price.ToString("N0") ₫
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @if (book.IsActive)
+                                            {
+                                                <span class="badge text-bg-success">
+                                                    Đang kinh doanh · Tồn @book.Stock
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge text-bg-secondary">
+                                                    Đã ngừng kinh doanh
+                                                </span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <input class="form-control form-control-sm"
+                                                   type="number"
+                                                   min="0"
+                                                   max="10000"
+                                                   name="FeaturedBooks[@index].SortOrder"
+                                                   value="@candidate.SortOrder"
+                                                   aria-label="Thứ tự ưu tiên của @book.Title" />
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                <button class="btn btn-danger" type="submit">
+                    <i class="bi bi-save"></i> Lưu cấu hình
+                </button>
+            </form>
+        </div>
+    </section>
+</div>

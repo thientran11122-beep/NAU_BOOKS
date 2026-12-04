@@ -1,0 +1,289 @@
+@model NAU_BOOKS.Web.ViewModels.ChristmasEventPageViewModel
+@using System.Globalization
+@{
+    var eventTitle = string.IsNullOrWhiteSpace(Model.Title)
+        ? T["ChristmasEvent.DefaultTitle"].Value
+        : Model.Title;
+    var eventDescription = !string.IsNullOrWhiteSpace(Model.Description)
+        ? Model.Description
+        : !string.IsNullOrWhiteSpace(Model.CampaignDescription)
+            ? Model.CampaignDescription
+            : T["ChristmasEvent.Intro"].Value;
+    ViewData["Title"] = eventTitle;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/christmas-event.css" asp-append-version="true" />
+}
+
+<main class="christmas-event-page" data-christmas-event>
+    <div class="christmas-event-snow" aria-hidden="true"></div>
+    <div class="container christmas-event-container">
+        <section class="christmas-event-hero" aria-labelledby="christmas-event-title">
+            @if (!string.IsNullOrWhiteSpace(Model.HeroImageUrl))
+            {
+                <div class="christmas-event-hero-image">
+                    <img src="@Model.HeroImageUrl" alt="@eventTitle" />
+                </div>
+            }
+            <div class="christmas-event-intro">
+                <div class="christmas-event-brand">
+                    <img class="christmas-event-logo"
+                         src="~/images/naubooks-logo.png"
+                         alt="NAU BOOKS" />
+                    <img class="christmas-event-mascot"
+                         src="~/images/logochat.png"
+                         alt="@T["Christmas.Mascot"]" />
+                </div>
+                <p class="christmas-event-eyebrow">@T["Christmas.Eyebrow"]</p>
+                <h1 id="christmas-event-title">@eventTitle</h1>
+                <p class="christmas-event-description">@eventDescription</p>
+                @if (Model.StartDateVietnam is not null || Model.EndDateVietnam is not null)
+                {
+                    <p class="christmas-event-period">
+                        <strong>@T["ChristmasEvent.EventPeriod"]:</strong>
+                        @if (Model.StartDateVietnam is not null)
+                        {
+                            <span>@Model.StartDateVietnam</span>
+                        }
+                        @if (Model.StartDateVietnam is not null && Model.EndDateVietnam is not null)
+                        {
+                            <span aria-hidden="true">–</span>
+                        }
+                        @if (Model.EndDateVietnam is not null)
+                        {
+                            <span>@Model.EndDateVietnam</span>
+                        }
+                    </p>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Location))
+                {
+                    <p class="christmas-event-location">
+                        <strong>@T["ChristmasEvent.Location"]:</strong> @Model.Location
+                    </p>
+                }
+            </div>
+        </section>
+
+        <section class="christmas-countdown-panel"
+                 aria-labelledby="christmas-countdown-title"
+                 data-christmas-countdown
+                 data-target-utc="@Model.CountdownTargetUtc">
+            <h2 id="christmas-countdown-title">@T["ChristmasEvent.CountdownTitle"]</h2>
+            <div class="christmas-countdown-units" aria-live="polite">
+                <div class="christmas-countdown-unit">
+                    <span data-countdown-days>--</span>
+                    <small>@T["ChristmasEvent.Days"]</small>
+                </div>
+                <div class="christmas-countdown-unit">
+                    <span data-countdown-hours>--</span>
+                    <small>@T["ChristmasEvent.Hours"]</small>
+                </div>
+                <div class="christmas-countdown-unit">
+                    <span data-countdown-minutes>--</span>
+                    <small>@T["ChristmasEvent.Minutes"]</small>
+                </div>
+                <div class="christmas-countdown-unit">
+                    <span data-countdown-seconds>--</span>
+                    <small>@T["ChristmasEvent.Seconds"]</small>
+                </div>
+            </div>
+            <p class="christmas-countdown-arrived" data-countdown-arrived hidden>
+                @T["ChristmasEvent.Arrived"]
+            </p>
+        </section>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Content))
+        {
+            <section class="christmas-event-section christmas-event-content"
+                     aria-label="@eventTitle">
+                <p>@Model.Content</p>
+            </section>
+        }
+
+        @if (Model.Categories.Count > 0)
+        {
+            <section class="christmas-event-section" aria-labelledby="christmas-categories-title">
+                <div class="christmas-event-section-heading">
+                    <p class="christmas-event-eyebrow">@T["Christmas.Popular"]</p>
+                    <h2 id="christmas-categories-title">@T["Christmas.Categories"]</h2>
+                </div>
+                <div class="christmas-category-grid">
+                    <button class="christmas-category-card"
+                            type="button"
+                            data-category-filter=""
+                            aria-pressed="true">
+                        <span class="christmas-category-icon" aria-hidden="true">
+                            <i class="bi bi-stars"></i>
+                        </span>
+                        <span>@T["Common.All"]</span>
+                    </button>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <button class="christmas-category-card"
+                                type="button"
+                                data-category-filter="@category.FilterId"
+                                aria-pressed="false">
+                            @if (!string.IsNullOrWhiteSpace(category.ImageUrl))
+                            {
+                                <img src="@category.ImageUrl" alt="" loading="lazy" />
+                            }
+                            else
+                            {
+                                <span class="christmas-category-icon" aria-hidden="true">
+                                    <i class="bi bi-gift"></i>
+                                </span>
+                            }
+                            <span>@category.Name</span>
+                        </button>
+                    }
+                </div>
+            </section>
+        }
+
+        @if (Model.GalleryImages.Count > 0)
+        {
+            <section class="christmas-event-section christmas-gallery-section"
+                     aria-labelledby="christmas-gallery-title">
+                <div class="christmas-event-section-heading">
+                    <p class="christmas-event-eyebrow">@T["Christmas.Eyebrow"]</p>
+                    <h2 id="christmas-gallery-title">@T["ChristmasEvent.Gallery"]</h2>
+                </div>
+                <div class="christmas-gallery-grid">
+                    @foreach (var image in Model.GalleryImages)
+                    {
+                        <figure class="christmas-gallery-item">
+                            <img src="@image" alt="@T["ChristmasEvent.Gallery"]" loading="lazy" />
+                        </figure>
+                    }
+                </div>
+            </section>
+        }
+
+        <section class="christmas-event-section christmas-products-section"
+                 id="event-products"
+                 aria-labelledby="christmas-products-title">
+            <div class="christmas-event-section-heading">
+                <p class="christmas-event-eyebrow">@T["Christmas.Popular"]</p>
+                <h2 id="christmas-products-title">@T["Christmas.BestSellers"]</h2>
+            </div>
+            @if (Model.Products.Count == 0)
+            {
+                <p class="christmas-empty-state">@T["ChristmasEvent.ProductsEmpty"]</p>
+            }
+            else
+            {
+                <div class="christmas-product-grid">
+                    @foreach (var item in Model.Products)
+                    {
+                        var book = item.Book;
+                        var discountAvailable = item.CompareAtPrice.HasValue &&
+                                                item.CompareAtPrice.Value > item.Price;
+                        <article class="christmas-product-card"
+                                 data-product-category="@item.CategoryFilterId">
+                            <a class="christmas-product-image"
+                               asp-controller="Books"
+                               asp-action="Details"
+                               asp-route-id="@book.Id"
+                               aria-label="@book.Title">
+                                @if (!string.IsNullOrWhiteSpace(book.ImageUrl))
+                                {
+                                    <img src="@book.ImageUrl" alt="@book.Title" loading="lazy" />
+                                }
+                                else
+                                {
+                                    <span class="christmas-product-placeholder" aria-hidden="true">
+                                        <i class="bi bi-book"></i>
+                                    </span>
+                                }
+                            </a>
+                            <div class="christmas-product-info">
+                                <h3>
+                                    <a asp-controller="Books"
+                                       asp-action="Details"
+                                       asp-route-id="@book.Id">@book.Title</a>
+                                </h3>
+                                @if (discountAvailable)
+                                {
+                                    <p class="christmas-product-price">
+                                        @item.Price.ToString("N0", CultureInfo.CurrentCulture)
+                                        <span>₫</span>
+                                        <del>
+                                            @item.CompareAtPrice!.Value.ToString("N0", CultureInfo.CurrentCulture)
+                                            ₫
+                                        </del>
+                                    </p>
+                                }
+                                else
+                                {
+                                    <p class="christmas-product-price">
+                                        @item.Price.ToString("N0", CultureInfo.CurrentCulture) <span>₫</span>
+                                    </p>
+                                }
+                                @if (book.Stock > 0)
+                                {
+                                    <p class="christmas-product-stock in-stock">
+                                        <i class="bi bi-check-circle" aria-hidden="true"></i>
+                                        @T["Christmas.InStock", book.Stock]
+                                    </p>
+                                }
+                                else
+                                {
+                                    <p class="christmas-product-stock out-of-stock">
+                                        <i class="bi bi-x-circle" aria-hidden="true"></i>
+                                        @T["Christmas.OutOfStock"]
+                                    </p>
+                                }
+                                <a class="christmas-product-link"
+                                   asp-controller="Books"
+                                   asp-action="Details"
+                                   asp-route-id="@book.Id">@T["Common.View"]</a>
+                            </div>
+                        </article>
+                    }
+                </div>
+                <p class="christmas-empty-state" data-products-empty hidden>
+                    @T["Christmas.NoProductsInCategory"]
+                </p>
+            }
+        </section>
+
+        @if (!string.IsNullOrWhiteSpace(Model.PromotionBannerUrl) ||
+             !string.IsNullOrWhiteSpace(Model.CampaignDescription) ||
+             !string.IsNullOrWhiteSpace(Model.RegistrationUrl))
+        {
+            <section class="christmas-promotion" aria-labelledby="christmas-promotion-title">
+                @if (!string.IsNullOrWhiteSpace(Model.PromotionBannerUrl))
+                {
+                    <img class="christmas-promotion-image"
+                         src="@Model.PromotionBannerUrl"
+                         alt="@T["Christmas.PromotionBanner"]"
+                         loading="lazy" />
+                }
+                <div class="christmas-promotion-copy">
+                    <p class="christmas-event-eyebrow">@T["Christmas.Eyebrow"]</p>
+                    <h2 id="christmas-promotion-title">@T["ChristmasEvent.PromotionTitle"]</h2>
+                    <p>
+                        @(string.IsNullOrWhiteSpace(Model.CampaignDescription)
+                            ? T["ChristmasEvent.PromotionText"].Value
+                            : Model.CampaignDescription)
+                    </p>
+                    @if (Model.RegistrationUrl is not null)
+                    {
+                        <a class="christmas-event-cta"
+                           href="@Model.RegistrationUrl"
+                           rel="noopener noreferrer">@T["Home.ExploreNow"]</a>
+                    }
+                    else
+                    {
+                        <a class="christmas-event-cta" href="#event-products">@T["Home.ExploreNow"]</a>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/christmas-event.js" asp-append-version="true" defer></script>
+}

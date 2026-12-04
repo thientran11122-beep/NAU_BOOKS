@@ -1,0 +1,261 @@
+
+@model NAU_BOOKS.Web.Models.Banner
+
+@{
+    ViewData["Title"] = "Chỉnh sửa banner";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Chỉnh sửa banner</h2>
+            <p class="text-muted mb-0">Cập nhật nội dung quảng cáo NAU BOOKS</p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <form asp-action="Edit"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger"></div>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label fw-semibold">
+                                Tiêu đề banner *
+                            </label>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-semibold">
+                                Mô tả
+                            </label>
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Thay đổi hình ảnh
+                            </label>
+
+                            <input type="file"
+                                   name="imageFile"
+                                   id="imageFile"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+
+                            <small class="text-muted">
+                                Để trống nếu muốn giữ ảnh hiện tại. Tối đa 5 MB.
+                            </small>
+
+                            <div id="imageError" class="text-danger small mt-2"></div>
+
+                            @Html.ValidationMessage("imageFile",
+                                new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Ảnh riêng cho điện thoại (không bắt buộc)
+                            </label>
+                            <input type="file"
+                                   name="mobileImageFile"
+                                   id="mobileImageFile"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+                            <small class="text-muted">Để trống để giữ ảnh hiện tại. Tối đa 5 MB.</small>
+                            <div id="mobileImageError" class="text-danger small mt-2"></div>
+                            @Html.ValidationMessage("mobileImageFile",
+                                new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="LinkUrl" class="form-label fw-semibold">
+                                Đường dẫn khi nhấn banner
+                            </label>
+                            <input asp-for="LinkUrl" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <label class="form-label fw-semibold">
+                            Xem trước hình ảnh
+                        </label>
+
+                        <div class="border rounded p-2 bg-light">
+                            <img id="imagePreview"
+                                 src="@Model.ImageUrl"
+                                 alt="@Model.Title"
+                                 onerror="this.style.display='none';document.getElementById('previewPlaceholder').style.display='block';"
+                                 style="width:100%;height:240px;object-fit:contain;" />
+
+                            <div id="previewPlaceholder"
+                                 class="text-center text-muted py-5"
+                                 style="display:@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "block" : "none")">
+                                <i class="bi bi-image fs-1"></i>
+                                <p class="mb-0 mt-2">Chưa có ảnh banner</p>
+                            </div>
+                        </div>
+
+                        <label class="form-label fw-semibold mt-3">
+                            Ảnh điện thoại hiện tại / xem trước
+                        </label>
+                        <div class="border rounded p-2 bg-light">
+                            <img id="mobileImagePreview"
+                                 src="@Model.MobileImageUrl"
+                                 alt="Ảnh banner trên điện thoại"
+                                 onerror="this.style.display='none';document.getElementById('mobilePreviewPlaceholder').style.display='block';"
+                                 style="width:100%;height:160px;object-fit:contain;display:@(string.IsNullOrWhiteSpace(Model.MobileImageUrl) ? "none" : "block");" />
+                            <div id="mobilePreviewPlaceholder"
+                                 class="text-center text-muted py-4"
+                                 style="display:@(string.IsNullOrWhiteSpace(Model.MobileImageUrl) ? "block" : "none")">
+                                <i class="bi bi-phone fs-2"></i>
+                                <p class="mb-0 mt-2">Dùng ảnh banner chính trên điện thoại</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label asp-for="Position" class="form-label fw-semibold">
+                                Vị trí hiển thị
+                            </label>
+                            <select asp-for="Position" class="form-select">
+                                <option value="hero">Hero - banner chính</option>
+                                <option value="promo">Promo - quảng cáo phụ</option>
+                                <option value="middle">Middle - giữa trang</option>
+                                <option value="footer">Footer - cuối trang</option>
+                                <option value="topbar">Top bar (cũ)</option>
+                                <option value="Home">Home (cũ)</option>
+                                <option value="Top">Top (cũ)</option>
+                                <option value="Middle">Middle (cũ)</option>
+                                <option value="Bottom">Bottom (cũ)</option>
+                                <option value="Promo">Promo (cũ)</option>
+                            </select>
+                        </div>
+
+                        <div class="mt-3">
+                            <label asp-for="SortOrder" class="form-label fw-semibold">
+                                Thứ tự hiển thị
+                            </label>
+                            <input asp-for="SortOrder"
+                                   type="number"
+                                   min="0"
+                                   class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <h5 class="fw-bold mb-3">Thời gian hiển thị</h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="StartDate" class="form-label fw-semibold">
+                            Ngày bắt đầu
+                        </label>
+                        <input asp-for="StartDate"
+                               type="datetime-local"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="EndDate" class="form-label fw-semibold">
+                            Ngày kết thúc
+                        </label>
+                        <input asp-for="EndDate"
+                               type="datetime-local"
+                               class="form-control" />
+                    </div>
+                </div>
+
+                <div class="form-check form-switch mt-4">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">
+                        Kích hoạt banner
+                    </label>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="bi bi-save"></i> Lưu thay đổi
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const previewInputs = [
+            {
+                input: document.getElementById("imageFile"),
+                preview: document.getElementById("imagePreview"),
+                placeholder: document.getElementById("previewPlaceholder"),
+                error: document.getElementById("imageError")
+            },
+            {
+                input: document.getElementById("mobileImageFile"),
+                preview: document.getElementById("mobileImagePreview"),
+                placeholder: document.getElementById("mobilePreviewPlaceholder"),
+                error: document.getElementById("mobileImageError")
+            }
+        ];
+
+        previewInputs.forEach(item => {
+            let currentPreviewUrl = null;
+
+            item.input.addEventListener("change", function () {
+                const file = this.files[0];
+                item.error.textContent = "";
+                if (!file) return;
+
+                const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+                if (!allowedTypes.includes(file.type)) {
+                    item.error.textContent = "Chỉ chấp nhận ảnh JPG, PNG hoặc WEBP.";
+                    this.value = "";
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    item.error.textContent = "Ảnh không được vượt quá 5 MB.";
+                    this.value = "";
+                    return;
+                }
+
+                if (currentPreviewUrl) {
+                    URL.revokeObjectURL(currentPreviewUrl);
+                }
+
+                currentPreviewUrl = URL.createObjectURL(file);
+                item.preview.src = currentPreviewUrl;
+                item.preview.style.display = "block";
+                item.placeholder.style.display = "none";
+            });
+        });
+    </script>
+}

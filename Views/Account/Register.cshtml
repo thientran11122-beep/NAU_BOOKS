@@ -1,0 +1,160 @@
+@model NAU_BOOKS.Web.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = T["Auth.Register"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="account-page">
+    <div class="account-card account-card-register">
+
+        <div class="account-tabs">
+            <a asp-controller="Account"
+               asp-action="Login">
+                @T["Auth.Login"]
+            </a>
+
+            <a asp-controller="Account"
+               asp-action="Register"
+               class="active">
+                @T["Auth.Register"]
+            </a>
+        </div>
+
+        <h2>@T["Auth.CreateAccount"]</h2>
+
+        <p class="account-description">
+            @T["Auth.JoinCommunity"]
+        </p>
+
+        <form asp-controller="Account"
+              asp-action="Register"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="account-validation"></div>
+
+            <div class="account-field">
+                <label asp-for="FullName">@T["Auth.FullName"]</label>
+                <input asp-for="FullName"
+                       class="form-control"
+                       placeholder="@T["Auth.EnterFullName"]"
+                       autocomplete="name" />
+                <span asp-validation-for="FullName"
+                      class="field-error"></span>
+            </div>
+
+            <div class="account-field">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="@T["Auth.EnterEmail"]"
+                       autocomplete="email" />
+                <span asp-validation-for="Email"
+                      class="field-error"></span>
+            </div>
+
+            <div class="account-field">
+                <label asp-for="Phone">@T["Auth.Phone"]</label>
+                <input asp-for="Phone"
+                       class="form-control"
+                       placeholder="@T["Auth.EnterPhone"]"
+                       autocomplete="tel" />
+                <span asp-validation-for="Phone"
+                      class="field-error"></span>
+            </div>
+
+            <div class="account-field">
+                <label asp-for="Password">@T["Auth.Password"]</label>
+
+                <div class="password-wrap">
+                    <input asp-for="Password"
+                           id="registerPassword"
+                           class="form-control"
+                           placeholder="@T["Auth.MinimumPassword"]"
+                           autocomplete="new-password" />
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle="registerPassword">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+
+                <span asp-validation-for="Password"
+                      class="field-error"></span>
+            </div>
+
+            <div class="account-field">
+                <label asp-for="ConfirmPassword">
+                    @T["Auth.ConfirmPassword"]
+                </label>
+
+                <div class="password-wrap">
+                    <input asp-for="ConfirmPassword"
+                           id="confirmPassword"
+                           class="form-control"
+                           placeholder="@T["Auth.ReenterPassword"]"
+                           autocomplete="new-password" />
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle="confirmPassword">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+
+                <span asp-validation-for="ConfirmPassword"
+                      class="field-error"></span>
+            </div>
+
+            <div class="terms-option">
+                <label>
+                    <input asp-for="AgreeToTerms" />
+                    @T["Auth.AgreeTerms"]
+                    <a href="#">@T["Auth.Terms"]</a>
+                    @T["Auth.And"]
+                    <a href="#">@T["Auth.Privacy"]</a>
+                </label>
+
+                <span asp-validation-for="AgreeToTerms"
+                      class="field-error"></span>
+            </div>
+
+            <button type="submit" class="account-submit">
+                <i class="bi bi-person-plus me-2"></i>
+                @T["Auth.RegisterAccount"]
+            </button>
+        </form>
+
+        <div class="account-switch">
+            @T["Auth.AlreadyHaveAccount"]
+            <a asp-controller="Account"
+               asp-action="Login">
+                @T["Auth.LoginNow"]
+            </a>
+        </div>
+
+        <div class="account-safe">
+            <i class="bi bi-shield-check"></i>
+            @T["Auth.SafeShopping"]
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="account-back">
+            <i class="bi bi-arrow-left"></i>
+            @T["Auth.BackHome"]
+        </a>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/account.js"
+            asp-append-version="true"></script>
+}

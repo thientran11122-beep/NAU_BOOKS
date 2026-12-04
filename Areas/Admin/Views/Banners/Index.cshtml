@@ -1,0 +1,256 @@
+
+@model List<NAU_BOOKS.Web.Models.Banner>
+
+@{
+    ViewData["Title"] = "Banner quảng cáo";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var banners = Model ?? new List<NAU_BOOKS.Web.Models.Banner>();
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Banner quảng cáo</h2>
+            <p class="text-muted mb-0">
+                Quản lý hình ảnh quảng cáo trên website NAU BOOKS
+            </p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Banners"
+           asp-action="Create"
+           class="btn btn-danger">
+            <i class="bi bi-plus-lg"></i> Thêm banner
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form method="get" asp-action="Index" class="card border-0 shadow-sm mb-4">
+        <div class="card-body row g-3 align-items-end">
+            <div class="col-lg-5">
+                <label for="keyword" class="form-label fw-semibold">Tìm theo tên banner</label>
+                <input id="keyword" name="keyword" value="@ViewBag.Keyword"
+                       class="form-control" placeholder="Nhập tiêu đề..." />
+            </div>
+            <div class="col-md-5 col-lg-3">
+                <label for="position" class="form-label fw-semibold">Vị trí</label>
+                <select id="position" name="position" class="form-select">
+                    <option value="">Tất cả vị trí</option>
+                    <option value="hero" selected="@(ViewBag.SelectedPosition as string == "hero")">Hero</option>
+                    <option value="promo" selected="@(ViewBag.SelectedPosition as string == "promo")">Promo</option>
+                    <option value="middle" selected="@(ViewBag.SelectedPosition as string == "middle")">Middle</option>
+                    <option value="footer" selected="@(ViewBag.SelectedPosition as string == "footer")">Footer</option>
+                    <option value="topbar" selected="@(ViewBag.SelectedPosition as string == "topbar")">Top bar (cũ)</option>
+                    <option value="Home" selected="@(ViewBag.SelectedPosition as string == "Home")">Home (cũ)</option>
+                    <option value="Top" selected="@(ViewBag.SelectedPosition as string == "Top")">Top (cũ)</option>
+                    <option value="Middle" selected="@(ViewBag.SelectedPosition as string == "Middle")">Middle (cũ)</option>
+                    <option value="Bottom" selected="@(ViewBag.SelectedPosition as string == "Bottom")">Bottom (cũ)</option>
+                    <option value="Promo" selected="@(ViewBag.SelectedPosition as string == "Promo")">Promo (cũ)</option>
+                </select>
+            </div>
+            <div class="col-md-4 col-lg-2">
+                <label for="status" class="form-label fw-semibold">Trạng thái</label>
+                <select id="status" name="status" class="form-select">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="active" selected="@(ViewBag.SelectedStatus as string == "active")">Đang bật</option>
+                    <option value="inactive" selected="@(ViewBag.SelectedStatus as string == "inactive")">Đang tắt</option>
+                </select>
+            </div>
+            <div class="col-md-3 col-lg-2 d-flex gap-2">
+                <button type="submit" class="btn btn-danger flex-grow-1">
+                    <i class="bi bi-search"></i> Lọc
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary" title="Xóa bộ lọc">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+            </div>
+        </div>
+    </form>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted">Tổng banner</div>
+                    <h3 class="fw-bold mb-0">@banners.Count</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted">Đang bật</div>
+                    <h3 class="fw-bold text-success mb-0">
+                        @banners.Count(x => x.IsActive)
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted">Đang tắt</div>
+                    <h3 class="fw-bold text-secondary mb-0">
+                        @banners.Count(x => !x.IsActive)
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-images text-danger"></i>
+                Danh sách banner
+            </h5>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width:190px">Hình ảnh</th>
+                        <th>Thông tin</th>
+                        <th>Vị trí</th>
+                        <th>Thứ tự</th>
+                        <th>Trạng thái</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (banners.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6"
+                                class="text-center py-5 text-muted">
+                                Chưa có banner nào.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var banner in banners)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(banner.ImageUrl))
+                                    {
+                                        <img src="@banner.ImageUrl"
+                                             alt="@banner.Title"
+                                             loading="lazy"
+                                             onerror="this.onerror=null;this.src='/assets/naubooks-logo.png';"
+                                             style="width:160px;height:80px;object-fit:cover;"
+                                             class="rounded border" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-light border rounded d-flex align-items-center justify-content-center"
+                                             style="width:160px;height:80px;">
+                                            <span class="text-muted small">
+                                                <i class="bi bi-image me-1"></i>Chưa có ảnh
+                                            </span>
+                                        </div>
+                                    }
+                                </td>
+
+                                <td>
+                                    <div class="fw-semibold">
+                                        @banner.Title
+                                    </div>
+                                    <small class="text-muted">
+                                        @banner.Description
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-light text-dark">
+                                        @banner.Position
+                                    </span>
+                                </td>
+
+                                <td>@banner.SortOrder</td>
+
+                                <td>
+                                    @if (banner.IsActive)
+                                    {
+                                        <span class="badge bg-success">
+                                            Đang bật
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Đang tắt
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <div class="d-flex justify-content-center gap-1">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@banner.Id"
+                                           class="btn btn-sm btn-outline-primary"
+                                           title="Chỉnh sửa">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+
+                                        <form asp-action="ToggleStatus"
+                                              method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@banner.Id" />
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-warning"
+                                                    title="Bật/tắt banner">
+                                                <i class="bi bi-power"></i>
+                                            </button>
+                                        </form>
+
+                                        <form asp-action="Delete"
+                                              method="post"
+                                              onsubmit="return confirm('Bạn có chắc chắn muốn xóa banner này?');">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@banner.Id" />
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    title="Xóa banner">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

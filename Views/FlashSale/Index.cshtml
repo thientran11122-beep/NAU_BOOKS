@@ -1,0 +1,110 @@
+@model NAU_BOOKS.Web.ViewModels.FlashSalePublicPageViewModel
+
+@{
+    ViewData["Title"] = T["FlashSale.Title"];
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/flash-sale.css" asp-append-version="true" />
+}
+
+<main class="flash-sale-page container"
+      data-flash-page
+      data-flash-carousel>
+    <header class="flash-sale-page-heading">
+        <div class="flash-sale-page-title">
+            <span class="flash-sale-page-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+            <div>
+                <h1>FLASH SALE</h1>
+                <p>@T["FlashSale.Description"]</p>
+            </div>
+        </div>
+        @if (Model.TimerCampaign is { } timerCampaign)
+        {
+            <div class="flash-sale-timer flash-sale-page-timer"
+                 data-flash-countdown
+                 data-start-at="@timerCampaign.StartsAtUtc.ToString("O")"
+                 data-end-at="@timerCampaign.EndsAtUtc.ToString("O")"
+                 data-server-now="@Model.ServerNowUtc.ToString("O")">
+                <span class="flash-sale-timer-label" data-countdown-label>
+                    @(timerCampaign.IsLive ? T["FlashSale.EndsIn"] : T["FlashSale.StartsIn"])
+                </span>
+                <strong class="flash-sale-timer-value" data-countdown-value>--:--:--</strong>
+            </div>
+        }
+    </header>
+
+    @if (ViewData["FlashSaleError"] is string error)
+    {
+        <div class="alert alert-warning" role="alert">@error</div>
+    }
+    else if (Model.TimerCampaign == null)
+    {
+        <div class="flash-sale-empty">
+            <i class="bi bi-lightning-charge"></i>
+            <h2>@T["FlashSale.NotAvailable"]</h2>
+            <p>@T["FlashSale.ComeBackLater"]</p>
+        </div>
+    }
+    else if (Model.TimerCampaign.EndsAtUtc <= Model.ServerNowUtc)
+    {
+        <div class="flash-sale-empty">
+            <i class="bi bi-clock-history"></i>
+            <h2>@T["FlashSale.Ended"]</h2>
+            <p>@T["FlashSale.EndedMessage"]</p>
+        </div>
+    }
+    else
+    {
+        <form asp-controller="FlashSale" asp-action="Index" method="get"
+              class="flash-sale-search">
+            <label class="visually-hidden" for="flashSaleSearch">@T["FlashSale.SearchLabel"]</label>
+            <input id="flashSaleSearch" name="q" value="@Model.Search"
+                   class="form-control" type="search" maxlength="100"
+                   placeholder="@T["FlashSale.SearchPlaceholder"]" />
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-search me-1"></i> @T["Common.Search"]
+            </button>
+        </form>
+
+        @if (Model.Products.Count == 0)
+        {
+            <div class="flash-sale-empty">
+                <h2>@T["FlashSale.NoResults"]</h2>
+                <p>@T["FlashSale.TryAnotherSearch"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="flash-sale-product-grid">
+                @foreach (var product in Model.Products)
+                {
+                    <partial name="_FlashSaleProductCard" model="product" />
+                }
+            </div>
+
+            @if (Model.TotalPages > 1)
+            {
+                <nav aria-label="@T["FlashSale.Pagination"]" class="flash-sale-pagination">
+                    @if (Model.Page > 1)
+                    {
+                        <a asp-action="Index" asp-route-q="@Model.Search"
+                           asp-route-page="@(Model.Page - 1)"
+                           class="btn btn-outline-danger">@T["Common.Previous"]</a>
+                    }
+                    <span>@T["Common.Page"] @Model.Page / @Model.TotalPages</span>
+                    @if (Model.Page < Model.TotalPages)
+                    {
+                        <a asp-action="Index" asp-route-q="@Model.Search"
+                           asp-route-page="@(Model.Page + 1)"
+                           class="btn btn-outline-danger">@T["Common.Next"]</a>
+                    }
+                </nav>
+            }
+        }
+    }
+</main>
+
+@section Scripts {
+    <script src="~/js/flash-sale.js" asp-append-version="true"></script>
+}

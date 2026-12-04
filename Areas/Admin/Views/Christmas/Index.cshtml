@@ -1,0 +1,130 @@
+@model IReadOnlyList<NAU_BOOKS.Web.Models.ChristmasCampaign>
+
+@{
+    ViewData["Title"] = "Không gian Giáng Sinh";
+}
+
+<div class="page-heading christmas-admin-heading">
+    <div>
+        <h1>Không gian Giáng Sinh</h1>
+        <p>Quản lý chiến dịch, danh mục và sách từ kho NAU BOOKS.</p>
+    </div>
+    <a asp-area="Admin" asp-controller="Christmas" asp-action="Create"
+       class="btn btn-danger">
+        <i class="bi bi-plus-lg me-1"></i> Tạo chiến dịch
+    </a>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<section class="admin-card christmas-admin-list">
+    @if (Model.Count == 0)
+    {
+        <div class="christmas-admin-empty">
+            <i class="bi bi-snow2" aria-hidden="true"></i>
+            <h2>Chưa có chiến dịch Giáng Sinh</h2>
+            <p>Tạo chiến dịch để chọn banner, danh mục và sách đang có trong kho.</p>
+            <a asp-area="Admin" asp-controller="Christmas" asp-action="Create"
+               class="btn btn-danger">Tạo chiến dịch đầu tiên</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle christmas-admin-table">
+                <thead>
+                    <tr>
+                        <th>Chiến dịch</th>
+                        <th>Thời gian</th>
+                        <th>Danh mục / Sách</th>
+                        <th>Ưu tiên</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var campaign in Model)
+                    {
+                        var isInWindow = campaign.StartsAtUtc <= DateTime.UtcNow &&
+                                         campaign.EndsAtUtc >= DateTime.UtcNow;
+                        var startsAtVietnam = new DateTimeOffset(
+                            DateTime.SpecifyKind(campaign.StartsAtUtc, DateTimeKind.Utc))
+                            .ToOffset(TimeSpan.FromHours(7)).DateTime;
+                        var endsAtVietnam = new DateTimeOffset(
+                            DateTime.SpecifyKind(campaign.EndsAtUtc, DateTimeKind.Utc))
+                            .ToOffset(TimeSpan.FromHours(7)).DateTime;
+                        <tr>
+                            <td>
+                                <strong>@campaign.DisplayTitle</strong>
+                                <small class="d-block text-muted">@campaign.Name</small>
+                            </td>
+                            <td>
+                                <span>@startsAtVietnam.ToString("dd/MM/yyyy HH:mm")</span>
+                                <small class="d-block text-muted">
+                                    đến @endsAtVietnam.ToString("dd/MM/yyyy HH:mm")
+                                </small>
+                            </td>
+                            <td>
+                                <span>@campaign.Categories.Count danh mục</span>
+                                <small class="d-block text-muted">@campaign.Products.Count sách đã chọn</small>
+                            </td>
+                            <td>@campaign.SortOrder</td>
+                            <td>
+                                @if (campaign.IsActive && isInWindow)
+                                {
+                                    <span class="badge text-bg-success">Đang hiển thị</span>
+                                }
+                                else if (campaign.IsActive)
+                                {
+                                    <span class="badge text-bg-warning">Đang bật · ngoài thời gian</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-secondary">Đang ẩn</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-end gap-2 flex-wrap">
+                                    <a asp-area="Admin" asp-controller="Christmas"
+                                       asp-action="Preview" asp-route-id="@campaign.Id"
+                                       class="btn btn-sm btn-outline-success">
+                                        Xem trước
+                                    </a>
+                                    <a asp-area="Admin" asp-controller="Christmas"
+                                       asp-action="Edit" asp-route-id="@campaign.Id"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Sửa
+                                    </a>
+                                    <form asp-area="Admin" asp-controller="Christmas"
+                                          asp-action="ToggleStatus" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@campaign.Id" />
+                                        <button class="btn btn-sm btn-outline-secondary" type="submit">
+                                            @(campaign.IsActive ? "Tắt" : "Bật")
+                                        </button>
+                                    </form>
+                                    <form asp-area="Admin" asp-controller="Christmas"
+                                          asp-action="Delete" method="post"
+                                          onsubmit="return confirm('Xóa chiến dịch này và các ảnh do chiến dịch quản lý?')">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@campaign.Id" />
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">
+                                            Xóa
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

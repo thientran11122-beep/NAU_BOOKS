@@ -1,0 +1,18 @@
+@model NAU_BOOKS.Web.Areas.Admin.Models.FlashSaleEditViewModel
+
+@{
+    ViewData["Title"] = "Sửa Flash Sale";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/admin-flash-sales.css"
+          asp-append-version="true" />
+}
+
+<partial name="_Form" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/admin-flash-sales.js" asp-append-version="true"></script>
+}

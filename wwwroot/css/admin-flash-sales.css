@@ -1,0 +1,247 @@
+.flash-admin-heading {
+    align-items: center;
+    gap: 16px;
+}
+
+.flash-admin-heading p,
+.flash-admin-card-heading p {
+    color: #707782;
+    margin: 4px 0 0;
+}
+
+.flash-admin-list,
+.flash-admin-card {
+    border: 0;
+    border-radius: 14px;
+    padding: 22px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(26, 34, 50, .06);
+}
+
+.flash-admin-list .table th {
+    color: #68717f;
+    font-size: .82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.flash-admin-status {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.flash-admin-status.is-live {
+    background: #e7f7ee;
+    color: #167547;
+}
+
+.flash-admin-status.is-upcoming {
+    background: #fff5dc;
+    color: #976400;
+}
+
+.flash-admin-status.is-inactive {
+    background: #f0f1f3;
+    color: #626873;
+}
+
+.flash-admin-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.flash-admin-actions form {
+    margin: 0;
+}
+
+.flash-admin-empty {
+    padding: 48px 16px;
+    text-align: center;
+}
+
+.flash-admin-empty > i {
+    color: #d7193f;
+    font-size: 2.5rem;
+}
+
+.flash-admin-empty h2 {
+    font-size: 1.15rem;
+    margin: 12px 0 5px;
+}
+
+.flash-admin-empty p {
+    color: #707782;
+    margin: 0;
+}
+
+.flash-admin-card {
+    margin-bottom: 18px;
+}
+
+.flash-admin-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.flash-admin-card-heading h2 {
+    font-size: 1.1rem;
+    font-weight: 750;
+    margin: 0;
+}
+
+.flash-admin-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.flash-selected-books {
+    display: grid;
+    gap: 12px;
+}
+
+.flash-selected-book {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(480px, 1.7fr);
+    align-items: center;
+    gap: 18px;
+    border: 1px solid #e8eaf0;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.flash-selected-book-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.flash-selected-book-info img {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 72px;
+    border-radius: 7px;
+    object-fit: cover;
+    background: #f4f4f5;
+}
+
+.flash-selected-book-info strong,
+.flash-selected-book-info span,
+.flash-selected-book-info small {
+    display: block;
+}
+
+.flash-selected-book-info strong {
+    overflow-wrap: anywhere;
+}
+
+.flash-selected-book-info span,
+.flash-selected-book-info small {
+    color: #707782;
+    margin-top: 3px;
+}
+
+.flash-selected-book-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(100px, 1fr)) auto;
+    align-items: end;
+    gap: 10px;
+}
+
+.flash-selected-book-fields .form-label {
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+.flash-selected-empty {
+    color: #707782;
+    text-align: center;
+    margin: 22px 0 4px;
+}
+
+.flash-admin-submit {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.flash-book-search-results {
+    display: grid;
+    gap: 8px;
+}
+
+.flash-book-search-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #eceef2;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.flash-book-search-result img {
+    width: 44px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #f4f4f5;
+}
+
+.flash-book-search-result-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.flash-book-search-result-copy strong,
+.flash-book-search-result-copy small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.flash-book-search-result-copy small {
+    color: #707782;
+}
+
+@media (max-width: 900px) {
+    .flash-selected-book {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .flash-admin-heading,
+    .flash-admin-card-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .flash-admin-heading .btn,
+    .flash-admin-card-heading > .btn {
+        width: 100%;
+    }
+
+    .flash-admin-list,
+    .flash-admin-card {
+        padding: 15px;
+    }
+
+    .flash-admin-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .flash-selected-book-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

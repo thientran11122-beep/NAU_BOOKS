@@ -1,0 +1,355 @@
+
+@model NAU_BOOKS.Web.Areas.Admin.Models.CreateBookViewModel
+
+@{
+    ViewData["Title"] = "Thêm sách mới";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Thêm sách mới</h1>
+        <p>Nhập thông tin sản phẩm để thêm vào kho sách NAU BOOKS.</p>
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="Books"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+        Quay lại
+    </a>
+</div>
+
+<form asp-area="Admin"
+      asp-controller="Books"
+      asp-action="Create"
+      method="post"
+      enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <strong>
+            <i class="bi bi-exclamation-circle me-2"></i>
+            Không thể lưu sách!
+        </strong>
+
+        <ul class="mt-2 mb-0">
+            @foreach (var state in ViewData.ModelState.Values)
+            {
+                @foreach (var error in state.Errors)
+                {
+                    <li>
+                        @error.ErrorMessage
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+}
+
+
+    <div class="row g-4">
+
+        <!-- CỘT THÔNG TIN SÁCH -->
+        <div class="col-lg-8">
+
+            <div class="admin-panel p-4 mb-4">
+
+                <div class="card-heading">
+                    <div>
+                        <h5>Thông tin cơ bản</h5>
+                        <p>Nhập thông tin nhận diện của sách.</p>
+                    </div>
+
+                    <i class="bi bi-book-half"></i>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label fw-semibold"></label>
+
+                    <input asp-for="Title"
+                           class="form-control"
+                           placeholder="Ví dụ: Đắc nhân tâm" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="Author"
+                               class="form-label fw-semibold"></label>
+
+                        <input asp-for="Author"
+                               class="form-control"
+                               placeholder="Tên tác giả" />
+
+                        <span asp-validation-for="Author"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Category"
+                               class="form-label fw-semibold"></label>
+
+                        <select asp-for="Category"
+                                asp-items="Model.Categories"
+                                class="form-select">
+                            <option value="">Chọn danh mục</option>
+                        </select>
+
+                        <span asp-validation-for="Category"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Publisher"
+                               class="form-label fw-semibold"></label>
+
+                        <input asp-for="Publisher"
+                               class="form-control"
+                               placeholder="Tên nhà xuất bản" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="ISBN"
+                               class="form-label fw-semibold"></label>
+
+                        <input asp-for="ISBN"
+                               class="form-control"
+                               placeholder="Mã ISBN (nếu có)" />
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <label asp-for="Description"
+                           class="form-label fw-semibold"></label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Nhập mô tả nội dung sách..."></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger small"></span>
+                </div>
+
+            </div>
+
+            <!-- GIÁ VÀ KHO -->
+            <div class="admin-panel p-4">
+
+                <div class="card-heading">
+                    <div>
+                        <h5>Giá bán và kho hàng</h5>
+                        <p>Thiết lập giá và số lượng sách.</p>
+                    </div>
+
+                    <i class="bi bi-currency-dollar"></i>
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="OriginalPrice"
+                               class="form-label fw-semibold"></label>
+
+                        <div class="input-group">
+                            <input asp-for="OriginalPrice"
+                                   type="number"
+                                   min="0"
+                                   step="1000"
+                                   class="form-control"
+                                   placeholder="0" />
+
+                            <span class="input-group-text">VNĐ</span>
+                        </div>
+
+                        <span asp-validation-for="OriginalPrice"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Price"
+                               class="form-label fw-semibold"></label>
+
+                        <div class="input-group">
+                            <input asp-for="Price"
+                                   type="number"
+                                   min="1"
+                                   step="1000"
+                                   class="form-control"
+                                   placeholder="0" />
+
+                            <span class="input-group-text">VNĐ</span>
+                        </div>
+
+                        <span asp-validation-for="Price"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Stock"
+                               class="form-label fw-semibold"></label>
+
+                        <input asp-for="Stock"
+                               type="number"
+                               min="0"
+                               class="form-control"
+                               placeholder="0" />
+
+                        <span asp-validation-for="Stock"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-center">
+                        <div class="form-check mt-4">
+                            <input asp-for="IsFeatured"
+                                   class="form-check-input" />
+
+                            <label asp-for="IsFeatured"
+                                   class="form-check-label fw-semibold">
+                                Đánh dấu sách nổi bật
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CỘT ẢNH BÌA -->
+        <div class="col-lg-4">
+
+            <div class="admin-panel p-4">
+
+                <div class="card-heading">
+                    <div>
+                        <h5>Ảnh bìa sách</h5>
+                        <p>Chọn ảnh từ máy tính của bạn.</p>
+                    </div>
+
+                    <i class="bi bi-image"></i>
+                </div>
+
+                <label for="ImageFile" class="image-upload-box">
+
+                    <div id="imagePlaceholder">
+                        <i class="bi bi-cloud-arrow-up"></i>
+
+                        <strong>Tải ảnh bìa lên</strong>
+
+                        <span>
+                            Nhấn để chọn ảnh từ máy tính
+                        </span>
+
+                        <small>JPG, PNG, WEBP – tối đa 5 MB</small>
+                    </div>
+
+                    <img id="imagePreview"
+                         src=""
+                         alt="Ảnh bìa xem trước"
+                         style="display:none;" />
+
+                </label>
+
+                <input asp-for="ImageFile"
+                       id="ImageFile"
+                       type="file"
+                       class="form-control mt-3"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+
+                <span asp-validation-for="ImageFile"
+                      class="text-danger small"></span>
+
+            </div>
+
+            <div class="admin-panel p-3 mt-3">
+                <div class="d-flex gap-2">
+                    <i class="bi bi-info-circle text-danger"></i>
+
+                    <small class="text-muted">
+                        Kiểm tra kỹ thông tin sách và ảnh bìa trước khi lưu.
+                    </small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NÚT LƯU -->
+    <div class="d-flex justify-content-end gap-2 mt-4">
+
+        <a asp-area="Admin"
+           asp-controller="Books"
+           asp-action="Index"
+           class="btn btn-light border px-4">
+            Hủy
+        </a>
+
+        <button type="submit" class="btn-admin-red px-4">
+            <i class="bi bi-check-lg"></i>
+            Lưu sách
+        </button>
+
+    </div>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const input = document.getElementById("ImageFile");
+            const preview = document.getElementById("imagePreview");
+            const placeholder = document.getElementById("imagePlaceholder");
+
+            input.addEventListener("change", function () {
+                const file = this.files[0];
+
+                if (!file) {
+                    preview.style.display = "none";
+                    placeholder.style.display = "block";
+                    preview.src = "";
+                    return;
+                }
+
+                const allowedTypes = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!allowedTypes.includes(file.type) ||
+                    file.size > 5 * 1024 * 1024) {
+                    alert("Vui lòng chọn ảnh JPG, PNG hoặc WEBP không quá 5 MB.");
+                    this.value = "";
+                    preview.style.display = "none";
+                    placeholder.style.display = "block";
+                    preview.src = "";
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = function (event) {
+                    preview.src = event.target.result;
+                    preview.style.display = "block";
+                    placeholder.style.display = "none";
+                };
+
+                reader.readAsDataURL(file);
+            });
+        });
+    </script>
+}

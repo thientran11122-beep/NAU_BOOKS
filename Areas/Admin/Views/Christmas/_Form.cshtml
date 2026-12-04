@@ -1,0 +1,408 @@
+@model NAU_BOOKS.Web.Areas.Admin.Models.ChristmasEditViewModel
+
+@{
+    var isEdit = !string.IsNullOrWhiteSpace(Model.Id);
+    var selectedBooks = Model.SelectedBooks
+        .Where(book => book.Id != null)
+        .GroupBy(book => book.Id!, StringComparer.Ordinal)
+        .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+    var categoryRows = Model.Categories ?? new List<NAU_BOOKS.Web.Areas.Admin.Models.ChristmasCategoryInputViewModel>();
+    var productRows = Model.Products ?? new List<NAU_BOOKS.Web.Areas.Admin.Models.ChristmasProductInputViewModel>();
+}
+
+<div class="page-heading christmas-admin-heading">
+    <div>
+        <h1>@(isEdit ? "Chỉnh sửa chiến dịch" : "Tạo chiến dịch Giáng Sinh")</h1>
+        <p>Các ảnh được kiểm tra định dạng, chữ ký và giới hạn 5 MB trước khi lưu.</p>
+    </div>
+    <a asp-area="Admin" asp-controller="Christmas" asp-action="Index"
+       class="btn btn-outline-secondary">Quay lại</a>
+</div>
+
+<form asp-area="Admin" asp-controller="Christmas"
+      asp-action="@(isEdit ? "Edit" : "Create")"
+      asp-route-id="@Model.Id"
+      method="post"
+      enctype="multipart/form-data"
+      id="christmasForm"
+      data-search-url="@Url.Action("SearchBooks", "Christmas", new { area = "Admin" })">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    @if (isEdit)
+    {
+        <input asp-for="ExpectedUpdatedAtTicks" type="hidden" />
+    }
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="alert alert-danger"></div>
+    }
+
+    <section class="admin-card christmas-admin-card">
+        <div class="christmas-admin-card-heading">
+            <div>
+                <h2>Thông tin chiến dịch</h2>
+                <p>Thời gian nhập theo giờ Việt Nam (UTC+7).</p>
+            </div>
+            <label class="form-check form-switch">
+                <input asp-for="IsActive" class="form-check-input" role="switch" />
+                <span class="form-check-label">Cho phép hiển thị trong thời gian hiệu lực</span>
+            </label>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <label asp-for="Name" class="form-label">Tên chiến dịch nội bộ</label>
+                <input asp-for="Name" class="form-control" maxlength="100" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="col-lg-6">
+                <label asp-for="DisplayTitle" class="form-label">Tiêu đề hiển thị</label>
+                <input asp-for="DisplayTitle" class="form-control" maxlength="140" />
+                <span asp-validation-for="DisplayTitle" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="ShortDescription" class="form-label">Mô tả ngắn</label>
+                <textarea asp-for="ShortDescription" class="form-control" rows="2"
+                          maxlength="600"></textarea>
+                <span asp-validation-for="ShortDescription" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <label asp-for="StartsAtLocal" class="form-label">Bắt đầu</label>
+                <input asp-for="StartsAtLocal" type="datetime-local" class="form-control" />
+                <span asp-validation-for="StartsAtLocal" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <label asp-for="EndsAtLocal" class="form-label">Kết thúc</label>
+                <input asp-for="EndsAtLocal" type="datetime-local" class="form-control" />
+                <span asp-validation-for="EndsAtLocal" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <label asp-for="SortOrder" class="form-label">Thứ tự ưu tiên</label>
+                <input asp-for="SortOrder" type="number" min="0" step="1" class="form-control" />
+                <span asp-validation-for="SortOrder" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <label asp-for="ProductDisplayLimit" class="form-label">Số sách hiển thị</label>
+                <input asp-for="ProductDisplayLimit" type="number" min="1" step="1"
+                       class="form-control" placeholder="Để trống để hiển thị tất cả" />
+                <span asp-validation-for="ProductDisplayLimit" class="text-danger"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-card christmas-admin-card">
+        <div class="christmas-admin-card-heading">
+            <div>
+                <h2>Banner và hình ảnh trang trí</h2>
+                <p>JPG, JPEG, PNG hoặc WEBP; tối đa 5 MB mỗi ảnh.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-12">
+                <label for="heroBannerFiles" class="form-label">Banner lớn (có thể chọn nhiều ảnh)</label>
+                <input id="heroBannerFiles" name="HeroBannerFiles" type="file"
+                       class="form-control" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                       multiple />
+                <span asp-validation-for="HeroBannerUrls" class="text-danger"></span>
+                <span asp-validation-for="HeroBannerFiles" class="text-danger"></span>
+                <div id="heroBannerPreviews" class="christmas-image-previews">
+                    @for (var index = 0; index < Model.HeroBannerUrls.Count; index++)
+                    {
+                        var url = Model.HeroBannerUrls[index];
+                        <div class="christmas-image-preview" data-hero-image>
+                            <img src="@url" alt="Banner hiện tại @(index + 1)" />
+                            <input type="hidden" name="HeroBannerUrls" value="@url" />
+                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                    data-remove-image aria-label="Bỏ banner hiện tại">
+                                Bỏ ảnh
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <label asp-for="DecorationImageFile" class="form-label">Ảnh nền hoặc ảnh trang trí</label>
+                <input asp-for="DecorationImageFile" type="file" class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                       data-image-preview-input="decorationPreview" />
+                <input asp-for="DecorationImageUrl" type="hidden" />
+                <div class="christmas-single-image-preview" id="decorationPreview">
+                    @if (!string.IsNullOrWhiteSpace(Model.DecorationImageUrl))
+                    {
+                        <img src="@Model.DecorationImageUrl" alt="Ảnh trang trí hiện tại" />
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.DecorationImageUrl))
+                {
+                    <label class="form-check mt-2">
+                        <input asp-for="RemoveDecorationImage" class="form-check-input" />
+                        <span class="form-check-label">Gỡ ảnh trang trí hiện tại</span>
+                    </label>
+                }
+            </div>
+            <div class="col-lg-6">
+                <label asp-for="PromotionBannerFile" class="form-label">Banner ưu đãi cuối khu vực</label>
+                <input asp-for="PromotionBannerFile" type="file" class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                       data-image-preview-input="promotionPreview" />
+                <input asp-for="PromotionBannerUrl" type="hidden" />
+                <div class="christmas-single-image-preview" id="promotionPreview">
+                    @if (!string.IsNullOrWhiteSpace(Model.PromotionBannerUrl))
+                    {
+                        <img src="@Model.PromotionBannerUrl" alt="Banner ưu đãi hiện tại" />
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.PromotionBannerUrl))
+                {
+                    <label class="form-check mt-2">
+                        <input asp-for="RemovePromotionBanner" class="form-check-input" />
+                        <span class="form-check-label">Gỡ banner ưu đãi hiện tại</span>
+                    </label>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-card christmas-admin-card">
+        <div class="christmas-admin-card-heading">
+            <div>
+                <h2>Danh mục Giáng Sinh</h2>
+                <p>Tạo nhóm tùy ý; có thể liên kết tới danh mục sách hiện có.</p>
+            </div>
+            <button type="button" class="btn btn-outline-danger" id="addChristmasCategory">
+                <i class="bi bi-plus-lg me-1"></i> Thêm danh mục
+            </button>
+        </div>
+        <span asp-validation-for="Categories" class="text-danger d-block mb-2"></span>
+        <div id="christmasCategories" data-next-index="@categoryRows.Count">
+            @for (var index = 0; index < categoryRows.Count; index++)
+            {
+                var category = categoryRows[index];
+                <article class="christmas-category-row" data-christmas-category
+                         data-category-id="@category.Id">
+                    <input asp-for="Categories[index].Id" type="hidden" />
+                    <input asp-for="Categories[index].ImageUrl" type="hidden" />
+                    <div class="row g-3 align-items-start">
+                        <div class="col-md-6 col-xl-3">
+                            <label asp-for="Categories[index].Name" class="form-label">Tên danh mục</label>
+                            <input asp-for="Categories[index].Name" class="form-control" maxlength="60" />
+                            <span asp-validation-for="Categories[index].Name" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 col-xl-3">
+                            <label asp-for="Categories[index].BookCategoryId" class="form-label">Danh mục sách liên kết</label>
+                            <select asp-for="Categories[index].BookCategoryId" class="form-select">
+                                <option value="">Chỉ lọc sách đã chọn</option>
+                                @foreach (var bookCategory in Model.BookCategories)
+                                {
+                                    <option value="@bookCategory.Id">@bookCategory.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Categories[index].BookCategoryId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 col-xl-3">
+                            <label asp-for="Categories[index].ImageFile" class="form-label">Ảnh đại diện</label>
+                            <input asp-for="Categories[index].ImageFile" type="file" class="form-control"
+                                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                   data-category-image-input />
+                            <div class="christmas-category-image-preview" data-category-preview>
+                                @if (!string.IsNullOrWhiteSpace(category.ImageUrl))
+                                {
+                                    <img src="@category.ImageUrl" alt="Ảnh danh mục hiện tại" />
+                                }
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(category.ImageUrl))
+                            {
+                                <label class="form-check mt-2">
+                                    <input asp-for="Categories[index].RemoveImage" class="form-check-input" />
+                                    <span class="form-check-label">Gỡ ảnh</span>
+                                </label>
+                            }
+                        </div>
+                        <div class="col-md-6 col-xl-3">
+                            <label asp-for="Categories[index].SortOrder" class="form-label">Thứ tự</label>
+                            <input asp-for="Categories[index].SortOrder" type="number" min="0" step="1"
+                                   class="form-control" />
+                            <span asp-validation-for="Categories[index].SortOrder" class="text-danger"></span>
+                            <label class="form-check form-switch mt-2">
+                                <input asp-for="Categories[index].IsActive" class="form-check-input" />
+                                <span class="form-check-label">Hiển thị danh mục</span>
+                            </label>
+                        </div>
+                        <div class="col-12 d-flex justify-content-between align-items-center">
+                            <span class="small text-muted">Mã danh mục: @category.Id</span>
+                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                    data-remove-category>Bỏ danh mục</button>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section class="admin-card christmas-admin-card">
+        <div class="christmas-admin-card-heading">
+            <div>
+                <h2>Sách trong chiến dịch</h2>
+                <p>Chọn sách đang hoạt động từ kho MongoDB; số lượng sách chọn không bị giới hạn.</p>
+            </div>
+            <button type="button" class="btn btn-danger"
+                    data-bs-toggle="modal" data-bs-target="#christmasBookPicker">
+                <i class="bi bi-plus-lg me-1"></i> Chọn sách
+            </button>
+        </div>
+        <span asp-validation-for="Products" class="text-danger d-block mb-2"></span>
+        <div id="christmasSelectedProducts" data-next-index="@productRows.Count">
+            @for (var index = 0; index < productRows.Count; index++)
+            {
+                var product = productRows[index];
+                selectedBooks.TryGetValue(product.BookId, out var book);
+                <article class="christmas-selected-product" data-selected-product="@product.BookId">
+                    <div class="christmas-selected-product-info">
+                        @if (!string.IsNullOrWhiteSpace(book?.ImageUrl))
+                        {
+                            <img src="@book.ImageUrl" alt="" loading="lazy" />
+                        }
+                        <div>
+                            <strong>@(book?.Title ?? "Không tìm thấy sách")</strong>
+                            <small>@(book?.Author ?? "")</small>
+                            @if (book != null)
+                            {
+                                <small>Giá: @book.Price.ToString("N0") đ · Tồn: @book.Stock</small>
+                            }
+                        </div>
+                    </div>
+                    <div class="christmas-selected-product-fields">
+                        <input asp-for="Products[index].BookId" type="hidden" />
+                        <div>
+                            <label asp-for="Products[index].ChristmasCategoryId" class="form-label">Danh mục</label>
+                            <select asp-for="Products[index].ChristmasCategoryId"
+                                    class="form-select" data-product-category>
+                                <option value="">Sản phẩm nổi bật chung</option>
+                                @foreach (var category in categoryRows)
+                                {
+                                    <option value="@category.Id">@category.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Products[index].ChristmasCategoryId" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <label asp-for="Products[index].SortOrder" class="form-label">Thứ tự</label>
+                            <input asp-for="Products[index].SortOrder" type="number" min="0" step="1"
+                                   class="form-control" />
+                            <span asp-validation-for="Products[index].SortOrder" class="text-danger"></span>
+                        </div>
+                        <label class="form-check mt-4">
+                            <input asp-for="Products[index].IsFeatured" class="form-check-input" />
+                            <span class="form-check-label">Nổi bật</span>
+                        </label>
+                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                data-remove-product>Bỏ chọn</button>
+                    </div>
+                </article>
+            }
+        </div>
+        <p id="christmasProductsEmpty" class="text-muted"
+           @(productRows.Count > 0 ? "hidden" : null)>
+            Chưa chọn sản phẩm nào.
+        </p>
+    </section>
+
+    <div class="christmas-admin-submit">
+        <a asp-area="Admin" asp-controller="Christmas" asp-action="Index"
+           class="btn btn-outline-secondary">Hủy</a>
+        <button type="submit" class="btn btn-danger px-4">
+            @(isEdit ? "Lưu thay đổi" : "Tạo chiến dịch")
+        </button>
+    </div>
+</form>
+
+<template id="christmasCategoryTemplate">
+    <article class="christmas-category-row" data-christmas-category data-category-id="__ID__">
+        <input type="hidden" name="Categories[__INDEX__].Id" value="__ID__" />
+        <input type="hidden" name="Categories[__INDEX__].ImageUrl" value="" />
+        <div class="row g-3 align-items-start">
+            <div class="col-md-6 col-xl-3">
+                <label class="form-label" for="christmas-category-name-__INDEX__">Tên danh mục</label>
+                <input id="christmas-category-name-__INDEX__" name="Categories[__INDEX__].Name"
+                       class="form-control" maxlength="60" required />
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <label class="form-label" for="christmas-category-book-__INDEX__">Danh mục sách liên kết</label>
+                <select id="christmas-category-book-__INDEX__"
+                        name="Categories[__INDEX__].BookCategoryId" class="form-select">
+                    <option value="">Chỉ lọc sách đã chọn</option>
+                    @foreach (var bookCategory in Model.BookCategories)
+                    {
+                        <option value="@bookCategory.Id">@bookCategory.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <label class="form-label" for="christmas-category-image-__INDEX__">Ảnh đại diện</label>
+                <input id="christmas-category-image-__INDEX__"
+                       name="Categories[__INDEX__].ImageFile" type="file" class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                       data-category-image-input />
+                <div class="christmas-category-image-preview" data-category-preview></div>
+                <input type="hidden" name="Categories[__INDEX__].RemoveImage" value="false" />
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <label class="form-label" for="christmas-category-order-__INDEX__">Thứ tự</label>
+                <input id="christmas-category-order-__INDEX__"
+                       name="Categories[__INDEX__].SortOrder" type="number" min="0" step="1"
+                       class="form-control" value="__INDEX__" />
+                <label class="form-check form-switch mt-2">
+                    <input name="Categories[__INDEX__].IsActive" type="checkbox"
+                           class="form-check-input" value="true" checked />
+                    <input type="hidden" name="Categories[__INDEX__].IsActive" value="false" />
+                    <span class="form-check-label">Hiển thị danh mục</span>
+                </label>
+            </div>
+            <div class="col-12 d-flex justify-content-end">
+                <button type="button" class="btn btn-sm btn-outline-danger"
+                        data-remove-category>Bỏ danh mục</button>
+            </div>
+        </div>
+    </article>
+</template>
+
+<div class="modal fade" id="christmasBookPicker" tabindex="-1"
+     aria-labelledby="christmasBookPickerTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title fs-5" id="christmasBookPickerTitle">Chọn sách từ kho</h2>
+                    <p class="small text-muted mb-0">Chỉ sách đang kinh doanh và còn hàng được đưa vào kết quả tìm kiếm.</p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-7">
+                        <input id="christmasBookQuery" type="search" maxlength="100"
+                               class="form-control" placeholder="Tìm tên sách, tác giả hoặc ISBN" />
+                    </div>
+                    <div class="col-md-5">
+                        <select id="christmasBookCategory" class="form-select">
+                            <option value="">Tất cả danh mục sách</option>
+                            @foreach (var bookCategory in Model.BookCategories)
+                            {
+                                <option value="@bookCategory.Id">@bookCategory.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <button type="button" id="christmasBookSearchButton"
+                                class="btn btn-outline-danger">
+                            <i class="bi bi-search me-1"></i> Tìm sách
+                        </button>
+                    </div>
+                </div>
+                <div id="christmasBookSearchMessage" class="small text-muted mb-2" role="status"></div>
+                <div id="christmasBookSearchResults" class="christmas-book-search-results"></div>
+            </div>
+        </div>
+    </div>
+</div>

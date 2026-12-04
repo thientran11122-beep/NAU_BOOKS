@@ -1,0 +1,18 @@
+@model NAU_BOOKS.Web.Areas.Admin.Models.ChristmasEditViewModel
+
+@{
+    ViewData["Title"] = "Tạo chiến dịch Giáng Sinh";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/admin-christmas.css"
+          asp-append-version="true" />
+}
+
+<partial name="_Form" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/admin-christmas.js" asp-append-version="true"></script>
+}

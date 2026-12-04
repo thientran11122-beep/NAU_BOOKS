@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Maintenance.Title" xml:space="preserve"><value>系统维护中</value></data>
+  <data name="Maintenance.Message" xml:space="preserve"><value>我们正在升级系统，请稍后再来。</value></data>
+  <data name="Language.Current" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Language.Select" xml:space="preserve"><value>选择语言</value></data>
+  <data name="Language.Vietnamese" xml:space="preserve"><value>Tiếng Việt</value></data>
+  <data name="Language.English" xml:space="preserve"><value>English</value></data>
+  <data name="Language.Chinese" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Language.Korean" xml:space="preserve"><value>한국어</value></data>
+  <data name="Header.CategoryMenu" xml:space="preserve"><value>图书分类</value></data>
+  <data name="Header.SearchPlaceholder" xml:space="preserve"><value>搜索书名或作者...</value></data>
+  <data name="Header.SearchBooks" xml:space="preserve"><value>搜索图书</value></data>
+  <data name="Header.Notifications" xml:space="preserve"><value>通知</value></data>
+  <data name="Header.NotificationCount" xml:space="preserve"><value>通知（{0}）</value></data>
+  <data name="Header.MarkAllRead" xml:space="preserve"><value>标记为已读</value></data>
+  <data name="Header.NoNotifications" xml:space="preserve"><value>您没有新的通知。</value></data>
+  <data name="Header.ViewAllNotifications" xml:space="preserve"><value>查看所有通知</value></data>
+  <data name="Header.Cart" xml:space="preserve"><value>购物车</value></data>
+  <data name="Header.CartAccessible" xml:space="preserve"><value>购物车，{0} 件商品</value></data>
+  <data name="Header.Account" xml:space="preserve"><value>账户</value></data>
+  <data name="Header.Profile" xml:space="preserve"><value>个人资料</value></data>
+  <data name="Header.AddressBook" xml:space="preserve"><value>地址簿</value></data>
+  <data name="Header.MyOrders" xml:space="preserve"><value>我的订单</value></data>
+  <data name="Header.Favorites" xml:space="preserve"><value>收藏图书</value></data>
+  <data name="Header.Vouchers" xml:space="preserve"><value>优惠券包</value></data>
+  <data name="Header.ChangePassword" xml:space="preserve"><value>修改密码</value></data>
+  <data name="Header.Invoice" xml:space="preserve"><value>发票信息</value></data>
+  <data name="Header.Logout" xml:space="preserve"><value>退出登录</value></data>
+  <data name="Header.Member" xml:space="preserve"><value>NAU BOOKS 会员</value></data>
+  <data name="Header.Login" xml:space="preserve"><value>登录</value></data>
+  <data name="Header.Register" xml:space="preserve"><value>注册</value></data>
+  <data name="Sidebar.AllCategories" xml:space="preserve"><value>所有分类</value></data>
+  <data name="Sidebar.Literature" xml:space="preserve"><value>文学</value></data>
+  <data name="Sidebar.Business" xml:space="preserve"><value>经济与商业</value></data>
+  <data name="Sidebar.LifeSkills" xml:space="preserve"><value>个人成长</value></data>
+  <data name="Sidebar.Children" xml:space="preserve"><value>儿童图书</value></data>
+  <data name="Sidebar.Technology" xml:space="preserve"><value>科技与计算机</value></data>
+  <data name="Sidebar.Education" xml:space="preserve"><value>教育</value></data>
+  <data name="Sidebar.NewBooks" xml:space="preserve"><value>新书上架</value></data>
+  <data name="Sidebar.BestSellers" xml:space="preserve"><value>畅销书</value></data>
+  <data name="Auth.SafeShopping" xml:space="preserve"><value>在 NAU BOOKS 安心购物</value></data>
+  <data name="Auth.WelcomeBack" xml:space="preserve"><value>欢迎回来！</value></data>
+  <data name="Auth.LoginIntro" xml:space="preserve"><value>登录 NAU BOOKS，探索精彩的图书世界。</value></data>
+  <data name="Auth.EmailOrPhone" xml:space="preserve"><value>手机号 / 邮箱</value></data>
+  <data name="Auth.EnterEmailOrPhone" xml:space="preserve"><value>请输入手机号或邮箱</value></data>
+  <data name="Auth.Password" xml:space="preserve"><value>密码</value></data>
+  <data name="Auth.EnterPassword" xml:space="preserve"><value>请输入密码</value></data>
+  <data name="Auth.RememberMe" xml:space="preserve"><value>记住我</value></data>
+  <data name="Auth.ForgotPassword" xml:space="preserve"><value>忘记密码？</value></data>
+  <data name="Auth.NoAccount" xml:space="preserve"><value>还没有账户？</value></data>
+  <data name="Auth.RegisterNow" xml:space="preserve"><value>立即注册</value></data>
+  <data name="Auth.LoginNow" xml:space="preserve"><value>立即登录</value></data>
+  <data name="Auth.CreateAccount" xml:space="preserve"><value>创建新账户</value></data>
+  <data name="Auth.JoinCommunity" xml:space="preserve"><value>加入 NAU BOOKS 阅读社区。</value></data>
+  <data name="Auth.FullName" xml:space="preserve"><value>姓名</value></data>
+  <data name="Auth.EnterFullName" xml:space="preserve"><value>请输入姓名</value></data>
+  <data name="Auth.Email" xml:space="preserve"><value>邮箱</value></data>
+  <data name="Auth.EnterEmail" xml:space="preserve"><value>请输入邮箱地址</value></data>
+  <data name="Auth.Phone" xml:space="preserve"><value>手机号</value></data>
+  <data name="Auth.EnterPhone" xml:space="preserve"><value>请输入手机号</value></data>
+  <data name="Auth.MinimumPassword" xml:space="preserve"><value>至少 8 个字符</value></data>
+  <data name="Auth.ConfirmPassword" xml:space="preserve"><value>确认密码</value></data>
+  <data name="Auth.ReenterPassword" xml:space="preserve"><value>请再次输入密码</value></data>
+  <data name="Auth.AgreeTerms" xml:space="preserve"><value>我同意</value></data>
+  <data name="Auth.And" xml:space="preserve"><value>和</value></data>
+  <data name="Auth.Terms" xml:space="preserve"><value>使用条款</value></data>
+  <data name="Auth.Privacy" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="Auth.AlreadyHaveAccount" xml:space="preserve"><value>已有账户？</value></data>
+  <data name="Auth.RegisterAccount" xml:space="preserve"><value>注册账户</value></data>
+  <data name="Auth.BackHome" xml:space="preserve"><value>返回首页</value></data>
+  <data name="Auth.ForgotInstructions" xml:space="preserve"><value>请输入注册时使用的邮箱，我们将指导您重置密码。</value></data>
+  <data name="Auth.EmailAddress" xml:space="preserve"><value>邮箱地址</value></data>
+  <data name="Auth.SendResetInstructions" xml:space="preserve"><value>发送密码重置说明</value></data>
+  <data name="Auth.RememberPassword" xml:space="preserve"><value>想起密码了？</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>首页</value></data>
+  <data name="Home.Categories" xml:space="preserve"><value>图书分类</value></data>
+  <data name="Home.ViewAll" xml:space="preserve"><value>查看全部</value></data>
+  <data name="Home.QuickCategories" xml:space="preserve"><value>快捷分类</value></data>
+  <data name="Home.HolidayFest" xml:space="preserve"><value>Fahasa Holiday Fest</value></data>
+  <data name="Home.CheckInRewards" xml:space="preserve"><value>签到赢奖励</value></data>
+  <data name="Home.Computers" xml:space="preserve"><value>电脑</value></data>
+  <data name="Home.GiftCards" xml:space="preserve"><value>礼品卡</value></data>
+  <data name="Home.Discounts" xml:space="preserve"><value>优惠券</value></data>
+  <data name="Home.Deli" xml:space="preserve"><value>Deli</value></data>
+  <data name="Home.NewProducts" xml:space="preserve"><value>新品</value></data>
+  <data name="Home.Toys" xml:space="preserve"><value>玩具</value></data>
+  <data name="Home.ForeignBooks" xml:space="preserve"><value>外文图书</value></data>
+  <data name="Home.Manga" xml:space="preserve"><value>漫画</value></data>
+  <data name="Home.BannerNumber" xml:space="preserve"><value>横幅 {0}</value></data>
+  <data name="Home.SideBannerGroup" xml:space="preserve"><value>侧边横幅组 {0}</value></data>
+  <data name="Home.PreviousBanner" xml:space="preserve"><value>上一张横幅</value></data>
+  <data name="Home.NextBanner" xml:space="preserve"><value>下一张横幅</value></data>
+  <data name="Home.PreviousSideBanner" xml:space="preserve"><value>上一张侧边横幅</value></data>
+  <data name="Home.NextSideBanner" xml:space="preserve"><value>下一张侧边横幅</value></data>
+  <data name="Home.SideBanners" xml:space="preserve"><value>侧边横幅</value></data>
+  <data name="Home.SideBannerNumber" xml:space="preserve"><value>侧边横幅 {0}</value></data>
+  <data name="Home.BestSellers" xml:space="preserve"><value>畅销书</value></data>
+  <data name="Home.NewBooks" xml:space="preserve"><value>新书</value></data>
+  <data name="Home.FeaturedBooks" xml:space="preserve"><value>精选图书</value></data>
+  <data name="Home.Promotions" xml:space="preserve"><value>优惠活动</value></data>
+  <data name="Home.NoCategories" xml:space="preserve"><value>暂无图书分类。</value></data>
+  <data name="Home.NoBestSellers" xml:space="preserve"><value>暂无畅销书数据。</value></data>
+  <data name="Home.NoNewBooks" xml:space="preserve"><value>暂无标记的新书。</value></data>
+  <data name="Home.NoFeaturedBooks" xml:space="preserve"><value>暂无精选图书。</value></data>
+  <data name="Home.MangaWorld" xml:space="preserve"><value>漫画世界</value></data>
+  <data name="Home.ExploreNow" xml:space="preserve"><value>立即探索</value></data>
+  <data name="Home.PromotionProgram" xml:space="preserve"><value>优惠活动</value></data>
+  <data name="Home.ReadEveryDay" xml:space="preserve"><value>每天阅读</value></data>
+  <data name="Home.GetOffers" xml:space="preserve"><value>享受多重优惠</value></data>
+  <data name="Home.ShareKnowledge" xml:space="preserve"><value>与 NAU BOOKS 一起分享知识。</value></data>
+  <data name="Home.CatalogUnavailable" xml:space="preserve"><value>暂时无法加载商品，请稍后重试。</value></data>
+  <data name="Books.Title" xml:space="preserve"><value>NAU BOOKS 图书</value></data>
+  <data name="Books.ProductCount" xml:space="preserve"><value>{0} 件商品</value></data>
+  <data name="Books.Keyword" xml:space="preserve"><value>关键词</value></data>
+  <data name="Books.SearchPlaceholder" xml:space="preserve"><value>按书名、作者或分类搜索</value></data>
+  <data name="Books.Category" xml:space="preserve"><value>分类</value></data>
+  <data name="Books.AllCategories" xml:space="preserve"><value>所有分类</value></data>
+  <data name="Books.Search" xml:space="preserve"><value>搜索图书</value></data>
+  <data name="Books.NoResults" xml:space="preserve"><value>没有找到符合条件的图书。</value></data>
+  <data name="BookDetails.Breadcrumb" xml:space="preserve"><value>面包屑导航</value></data>
+  <data name="BookDetails.ZoomCover" xml:space="preserve"><value>放大封面图片</value></data>
+  <data name="BookDetails.ClickToZoom" xml:space="preserve"><value>点击放大</value></data>
+  <data name="BookDetails.ViewBookImage" xml:space="preserve"><value>查看图书图片</value></data>
+  <data name="BookDetails.Author" xml:space="preserve"><value>作者：</value></data>
+  <data name="BookDetails.Publisher" xml:space="preserve"><value>出版社：</value></data>
+  <data name="BookDetails.ReviewsCount" xml:space="preserve"><value>{0} 条评价</value></data>
+  <data name="BookDetails.NoReviewsYet" xml:space="preserve"><value>暂无评价</value></data>
+  <data name="BookDetails.InStock" xml:space="preserve"><value>有货（{0}）</value></data>
+  <data name="BookDetails.OutOfStock" xml:space="preserve"><value>暂时缺货</value></data>
+  <data name="BookDetails.DeliveryNote" xml:space="preserve"><value>请在结账时填写收货信息。商品页面暂不估算运费。</value></data>
+  <data name="BookDetails.Quantity" xml:space="preserve"><value>数量</value></data>
+  <data name="BookDetails.AddToCart" xml:space="preserve"><value>加入购物车</value></data>
+  <data name="BookDetails.BuyNow" xml:space="preserve"><value>立即购买</value></data>
+  <data name="BookDetails.OutOfStockMessage" xml:space="preserve"><value>该商品目前缺货</value></data>
+  <data name="BookDetails.Information" xml:space="preserve"><value>图书信息</value></data>
+  <data name="BookDetails.Code" xml:space="preserve"><value>图书编号</value></data>
+  <data name="BookDetails.Category" xml:space="preserve"><value>分类</value></data>
+  <data name="BookDetails.Description" xml:space="preserve"><value>商品简介</value></data>
+  <data name="BookDetails.ShowMore" xml:space="preserve"><value>展开</value></data>
+  <data name="BookDetails.ShowLess" xml:space="preserve"><value>收起</value></data>
+  <data name="BookDetails.NoDescription" xml:space="preserve"><value>暂无图书简介。</value></data>
+  <data name="BookDetails.Reviews" xml:space="preserve"><value>图书评价</value></data>
+  <data name="BookDetails.ReviewCount" xml:space="preserve"><value>{0} 条评价</value></data>
+  <data name="BookDetails.AverageRating" xml:space="preserve"><value>平均 {0}/5</value></data>
+  <data name="BookDetails.WriteReview" xml:space="preserve"><value>撰写评价</value></data>
+  <data name="BookDetails.UpdateReview" xml:space="preserve"><value>修改您的评价</value></data>
+  <data name="BookDetails.Rating" xml:space="preserve"><value>评分</value></data>
+  <data name="BookDetails.VeryGood" xml:space="preserve"><value>非常好</value></data>
+  <data name="BookDetails.Good" xml:space="preserve"><value>好</value></data>
+  <data name="BookDetails.Average" xml:space="preserve"><value>一般</value></data>
+  <data name="BookDetails.NotGood" xml:space="preserve"><value>不太好</value></data>
+  <data name="BookDetails.Dissatisfied" xml:space="preserve"><value>不满意</value></data>
+  <data name="BookDetails.Comment" xml:space="preserve"><value>评价内容</value></data>
+  <data name="BookDetails.ReviewPlaceholder" xml:space="preserve"><value>分享您的真实阅读体验</value></data>
+  <data name="BookDetails.SubmitReview" xml:space="preserve"><value>提交评价</value></data>
+  <data name="BookDetails.NoReviewsForBook" xml:space="preserve"><value>这本书还没有评价。</value></data>
+  <data name="BookDetails.RelatedBooks" xml:space="preserve"><value>同类图书</value></data>
+  <data name="Cart.Title" xml:space="preserve"><value>购物车</value></data>
+  <data name="Cart.YourCart" xml:space="preserve"><value>您的购物车</value></data>
+  <data name="Cart.QuantityInCart" xml:space="preserve"><value>购物车中有 {0} 件商品</value></data>
+  <data name="Cart.ContinueShopping" xml:space="preserve"><value>继续购物</value></data>
+  <data name="Cart.Empty" xml:space="preserve"><value>购物车为空</value></data>
+  <data name="Cart.EmptyPrompt" xml:space="preserve"><value>来 NAU BOOKS 探索精彩图书吧。</value></data>
+  <data name="Cart.ExploreBooks" xml:space="preserve"><value>立即浏览图书</value></data>
+  <data name="Cart.RemainingOffers" xml:space="preserve"><value>优惠名额剩余 {0}</value></data>
+  <data name="Cart.UpdateQuantity" xml:space="preserve"><value>更新数量</value></data>
+  <data name="Cart.CopiesInStock" xml:space="preserve"><value>库存 {0} 本</value></data>
+  <data name="Cart.Remove" xml:space="preserve"><value>删除</value></data>
+  <data name="Cart.ConfirmRemove" xml:space="preserve"><value>确定从购物车中删除这本书吗？</value></data>
+  <data name="Cart.ClearCart" xml:space="preserve"><value>清空购物车</value></data>
+  <data name="Cart.ConfirmClear" xml:space="preserve"><value>确定清空整个购物车吗？</value></data>
+  <data name="Cart.OrderSummary" xml:space="preserve"><value>订单摘要</value></data>
+  <data name="Cart.TotalQuantity" xml:space="preserve"><value>商品总数</value></data>
+  <data name="Cart.Items" xml:space="preserve"><value>{0} 件商品</value></data>
+  <data name="Cart.Subtotal" xml:space="preserve"><value>小计</value></data>
+  <data name="Cart.Total" xml:space="preserve"><value>合计</value></data>
+  <data name="Cart.Checkout" xml:space="preserve"><value>前往结账</value></data>
+  <data name="Checkout.Title" xml:space="preserve"><value>结账</value></data>
+  <data name="Checkout.OrderTitle" xml:space="preserve"><value>订单结账</value></data>
+  <data name="Checkout.ShippingInfo" xml:space="preserve"><value>收货信息</value></data>
+  <data name="Checkout.Recipient" xml:space="preserve"><value>收件人姓名</value></data>
+  <data name="Checkout.Phone" xml:space="preserve"><value>手机号</value></data>
+  <data name="Checkout.Email" xml:space="preserve"><value>邮箱</value></data>
+  <data name="Checkout.Province" xml:space="preserve"><value>省 / 市</value></data>
+  <data name="Checkout.ProvincePlaceholder" xml:space="preserve"><value>例如：义安省</value></data>
+  <data name="Checkout.Ward" xml:space="preserve"><value>坊 / 社</value></data>
+  <data name="Checkout.EnterWard" xml:space="preserve"><value>请输入坊 / 社</value></data>
+  <data name="Checkout.Address" xml:space="preserve"><value>详细地址</value></data>
+  <data name="Checkout.AddressPlaceholder" xml:space="preserve"><value>门牌号、街道、村庄...</value></data>
+  <data name="Checkout.Note" xml:space="preserve"><value>订单备注</value></data>
+  <data name="Checkout.NotePlaceholder" xml:space="preserve"><value>给配送员的备注...</value></data>
+  <data name="Checkout.PaymentMethod" xml:space="preserve"><value>付款方式</value></data>
+  <data name="Checkout.COD" xml:space="preserve"><value>货到付款（COD）</value></data>
+  <data name="Checkout.BankTransfer" xml:space="preserve"><value>银行转账</value></data>
+  <data name="Checkout.TransferNotice" xml:space="preserve"><value>目前仅记录转账付款方式，尚未接入在线支付网关。</value></data>
+  <data name="Checkout.YourOrder" xml:space="preserve"><value>您的订单</value></data>
+  <data name="Checkout.Quantity" xml:space="preserve"><value>数量：{0}</value></data>
+  <data name="Checkout.PayableTotal" xml:space="preserve"><value>应付总额</value></data>
+  <data name="Checkout.PlaceOrder" xml:space="preserve"><value>确认下单</value></data>
+  <data name="Checkout.BackToCart" xml:space="preserve"><value>返回购物车</value></data>
+  <data name="Order.SuccessTitle" xml:space="preserve"><value>下单成功！</value></data>
+  <data name="Order.ThankYou" xml:space="preserve"><value>感谢您在 NAU BOOKS 购物。</value></data>
+  <data name="Order.Code" xml:space="preserve"><value>订单编号：</value></data>
+  <data name="Order.Recipient" xml:space="preserve"><value>收件人：</value></data>
+  <data name="Order.Payment" xml:space="preserve"><value>付款方式：</value></data>
+  <data name="Order.Status" xml:space="preserve"><value>状态：</value></data>
+  <data name="Order.Total" xml:space="preserve"><value>订单总额</value></data>
+  <data name="Order.ContinueShopping" xml:space="preserve"><value>继续购物</value></data>
+  <data name="Order.MyAccount" xml:space="preserve"><value>我的账户</value></data>
+  <data name="Payment.COD" xml:space="preserve"><value>货到付款</value></data>
+  <data name="Payment.BankTransfer" xml:space="preserve"><value>银行转账</value></data>
+  <data name="Account.MyAccount" xml:space="preserve"><value>我的账户</value></data>
+  <data name="Account.Manage" xml:space="preserve"><value>管理您的 NAU BOOKS 账户和活动</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>欢迎回来！</value></data>
+  <data name="Account.Information" xml:space="preserve"><value>账户信息</value></data>
+  <data name="Account.PurchaseActivity" xml:space="preserve"><value>购物活动</value></data>
+  <data name="Account.Greeting" xml:space="preserve"><value>您好，{0}！</value></data>
+  <data name="Account.Thanks" xml:space="preserve"><value>分享知识，感谢您一路相伴。</value></data>
+  <data name="Account.Profile" xml:space="preserve"><value>个人资料</value></data>
+  <data name="Account.ProfileManage" xml:space="preserve"><value>管理您的个人信息</value></data>
+  <data name="Account.EmailReadOnly" xml:space="preserve"><value>网站支持邮箱验证后，您才可以更改邮箱。</value></data>
+  <data name="Account.Gender" xml:space="preserve"><value>性别</value></data>
+  <data name="Account.SelectGender" xml:space="preserve"><value>选择性别</value></data>
+  <data name="Account.BirthDate" xml:space="preserve"><value>出生日期</value></data>
+  <data name="Account.Avatar" xml:space="preserve"><value>头像</value></data>
+  <data name="Account.AvatarRules" xml:space="preserve"><value>JPG、PNG 或 WEBP，最大 5 MB。</value></data>
+  <data name="Account.SaveChanges" xml:space="preserve"><value>保存更改</value></data>
+  <data name="Account.AddressBook" xml:space="preserve"><value>地址簿</value></data>
+  <data name="Account.ManageAddresses" xml:space="preserve"><value>管理您的收货地址</value></data>
+  <data name="Account.NoAddresses" xml:space="preserve"><value>您尚未保存收货地址。</value></data>
+  <data name="Account.Default" xml:space="preserve"><value>默认</value></data>
+  <data name="Account.Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Account.SetDefault" xml:space="preserve"><value>设为默认</value></data>
+  <data name="Account.Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Account.ConfirmDeleteAddress" xml:space="preserve"><value>确定删除此地址吗？</value></data>
+  <data name="Account.AddAddress" xml:space="preserve"><value>添加地址</value></data>
+  <data name="Account.UpdateAddress" xml:space="preserve"><value>更新地址</value></data>
+  <data name="Account.Recipient" xml:space="preserve"><value>收件人</value></data>
+  <data name="Account.Province" xml:space="preserve"><value>省 / 市</value></data>
+  <data name="Account.District" xml:space="preserve"><value>区 / 县</value></data>
+  <data name="Account.Ward" xml:space="preserve"><value>坊 / 社</value></data>
+  <data name="Account.StreetAddress" xml:space="preserve"><value>详细地址</value></data>
+  <data name="Account.MakeDefault" xml:space="preserve"><value>设为默认收货地址</value></data>
+  <data name="Account.SaveAddress" xml:space="preserve"><value>保存地址</value></data>
+  <data name="Account.CancelEdit" xml:space="preserve"><value>取消编辑</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>修改密码</value></data>
+  <data name="Account.Favorites" xml:space="preserve"><value>收藏图书</value></data>
+  <data name="Account.Vouchers" xml:space="preserve"><value>我的优惠券</value></data>
+  <data name="Orders.Title" xml:space="preserve"><value>我的订单</value></data>
+  <data name="Orders.Empty" xml:space="preserve"><value>您还没有订单。</value></data>
+  <data name="Orders.ViewDetails" xml:space="preserve"><value>查看详情</value></data>
+  <data name="Notifications.Title" xml:space="preserve"><value>通知</value></data>
+  <data name="Notifications.Empty" xml:space="preserve"><value>您没有通知。</value></data>
+  <data name="Notifications.MarkRead" xml:space="preserve"><value>标记为已读</value></data>
+  <data name="Notifications.MarkAllRead" xml:space="preserve"><value>全部标记为已读</value></data>
+  <data name="FlashSale.Title" xml:space="preserve"><value>限时特惠</value></data>
+  <data name="FlashSale.Description" xml:space="preserve"><value>好书优惠价，活动限时开放。</value></data>
+  <data name="FlashSale.EndsIn" xml:space="preserve"><value>结束倒计时</value></data>
+  <data name="FlashSale.StartsIn" xml:space="preserve"><value>开始倒计时</value></data>
+  <data name="FlashSale.Empty" xml:space="preserve"><value>当前暂无限时特惠</value></data>
+  <data name="FlashSale.EmptyPrompt" xml:space="preserve"><value>请稍后再来查看图书优惠。</value></data>
+  <data name="FlashSale.Ended" xml:space="preserve"><value>限时特惠已结束</value></data>
+  <data name="FlashSale.EndedPrompt" xml:space="preserve"><value>最近的活动已结束，欢迎稍后查看新优惠。</value></data>
+  <data name="FlashSale.SearchLabel" xml:space="preserve"><value>搜索特惠图书</value></data>
+  <data name="FlashSale.SearchPlaceholder" xml:space="preserve"><value>按书名、作者或 ISBN 搜索</value></data>
+  <data name="FlashSale.Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="FlashSale.NoResults" xml:space="preserve"><value>没有找到符合条件的商品</value></data>
+  <data name="FlashSale.TryAnotherSearch" xml:space="preserve"><value>请尝试其他关键词或清除搜索内容。</value></data>
+  <data name="FlashSale.Previous" xml:space="preserve"><value>上一页</value></data>
+  <data name="FlashSale.Next" xml:space="preserve"><value>下一页</value></data>
+  <data name="FlashSale.ViewAll" xml:space="preserve"><value>查看全部</value></data>
+  <data name="FlashSale.ViewBook" xml:space="preserve"><value>查看图书</value></data>
+  <data name="FlashSale.SoldOut" xml:space="preserve"><value>名额已用完</value></data>
+  <data name="FlashSale.Remaining" xml:space="preserve"><value>剩余 {0} 个名额</value></data>
+  <data name="FlashSale.Sold" xml:space="preserve"><value>已售 {0}/{1}</value></data>
+  <data name="Christmas.Title" xml:space="preserve"><value>圣诞主题空间</value></data>
+  <data name="Christmas.Categories" xml:space="preserve"><value>圣诞分类</value></data>
+  <data name="Christmas.Products" xml:space="preserve"><value>节日畅销书</value></data>
+  <data name="Christmas.AddToCart" xml:space="preserve"><value>加入购物车</value></data>
+  <data name="Christmas.OutOfStock" xml:space="preserve"><value>暂时缺货</value></data>
+  <data name="Christmas.InStock" xml:space="preserve"><value>有货（{0}）</value></data>
+  <data name="Common.Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Common.Back" xml:space="preserve"><value>返回</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common.Error" xml:space="preserve"><value>发生错误，请重试。</value></data>
+  <data name="Footer.Tagline" xml:space="preserve"><value>陪伴您探索精彩的图书世界。</value></data>
+  <data name="Footer.About" xml:space="preserve"><value>关于 NAU BOOKS</value></data>
+  <data name="Footer.Introduction" xml:space="preserve"><value>关于我们</value></data>
+  <data name="Footer.Contact" xml:space="preserve"><value>联系我们</value></data>
+  <data name="Footer.News" xml:space="preserve"><value>新闻</value></data>
+  <data name="Footer.CustomerSupport" xml:space="preserve"><value>客户服务</value></data>
+  <data name="Footer.PurchaseGuide" xml:space="preserve"><value>购物指南</value></data>
+  <data name="Footer.ShippingPolicy" xml:space="preserve"><value>配送政策</value></data>
+  <data name="Footer.ReturnPolicy" xml:space="preserve"><value>退换货政策</value></data>
+  <data name="Footer.PrivacyPolicy" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="Footer.Connect" xml:space="preserve"><value>关注我们</value></data>
+  <data name="Footer.Email" xml:space="preserve"><value>邮箱</value></data>
+  <data name="Footer.Hotline" xml:space="preserve"><value>服务热线</value></data>
+  <data name="Footer.Address" xml:space="preserve"><value>地址</value></data>
+  <data name="Footer.WorkingHours" xml:space="preserve"><value>营业时间</value></data>
+  <data name="Footer.Copyright" xml:space="preserve"><value>© {0} NAU BOOKS。保留所有权利。</value></data>
+  <data name="Account.FavoritesEmpty" xml:space="preserve"><value>收藏列表为空。</value></data>
+  <data name="Account.FavoritesIntro" xml:space="preserve"><value>您收藏的图书</value></data>
+  <data name="Account.Invoice" xml:space="preserve"><value>发票信息</value></data>
+  <data name="Account.Member" xml:space="preserve"><value>NAU BOOKS 会员</value></data>
+  <data name="Account.RemoveFavorite" xml:space="preserve"><value>取消收藏</value></data>
+  <data name="Auth.BackToLogin" xml:space="preserve"><value>返回登录</value></data>
+  <data name="Auth.ConfirmPasswordChange" xml:space="preserve"><value>确认修改密码</value></data>
+  <data name="Auth.EnterNewPassword" xml:space="preserve"><value>请输入新密码</value></data>
+  <data name="Auth.Login" xml:space="preserve"><value>登录</value></data>
+  <data name="Auth.NewPassword" xml:space="preserve"><value>新密码</value></data>
+  <data name="Auth.Register" xml:space="preserve"><value>注册</value></data>
+  <data name="Auth.ResetPassword" xml:space="preserve"><value>重置密码</value></data>
+  <data name="Auth.ResetPasswordInstructions" xml:space="preserve"><value>请为您的 NAU BOOKS 账户输入新密码。</value></data>
+  <data name="Auth.TogglePassword" xml:space="preserve"><value>显示或隐藏密码</value></data>
+  <data name="BookDetails.Images" xml:space="preserve"><value>图书图片</value></data>
+  <data name="BookDetails.NoReviews" xml:space="preserve"><value>暂无评价</value></data>
+  <data name="BookDetails.RatingAndCount" xml:space="preserve"><value>{0}（{1} 条评价）</value></data>
+  <data name="BookDetails.RatingOutOfFive" xml:space="preserve"><value>满分 5 星，评分 {0}</value></data>
+  <data name="BookDetails.StarRating" xml:space="preserve"><value>{0} 星</value></data>
+  <data name="BookDetails.ViewImage" xml:space="preserve"><value>查看图书图片</value></data>
+  <data name="BookDetails.ZoomHint" xml:space="preserve"><value>点击放大</value></data>
+  <data name="Books.StoreTitle" xml:space="preserve"><value>NAU BOOKS 图书</value></data>
+  <data name="Cart.Clear" xml:space="preserve"><value>清空整个购物车</value></data>
+  <data name="Cart.EmptyMessage" xml:space="preserve"><value>来 NAU BOOKS 探索精彩好书吧。</value></data>
+  <data name="Cart.PaymentNote" xml:space="preserve"><value>订单管理完善后将接入结账功能。</value></data>
+  <data name="Cart.Stock" xml:space="preserve"><value>库存 {0} 本</value></data>
+  <data name="Checkout.BankTransferNote" xml:space="preserve"><value>目前仅记录转账付款方式，尚未接入在线支付网关。</value></data>
+  <data name="Checkout.CashOnDelivery" xml:space="preserve"><value>货到付款（COD）</value></data>
+  <data name="Checkout.ConfirmOrder" xml:space="preserve"><value>确认下单</value></data>
+  <data name="Checkout.DeliveryInformation" xml:space="preserve"><value>收货信息</value></data>
+  <data name="Checkout.Heading" xml:space="preserve"><value>订单结账</value></data>
+  <data name="Checkout.OrderCode" xml:space="preserve"><value>订单编号</value></data>
+  <data name="Checkout.RecipientName" xml:space="preserve"><value>收件人姓名</value></data>
+  <data name="Checkout.Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Checkout.SuccessHeading" xml:space="preserve"><value>下单成功！</value></data>
+  <data name="Checkout.SuccessTitle" xml:space="preserve"><value>下单成功</value></data>
+  <data name="Checkout.ThankYou" xml:space="preserve"><value>感谢您在 NAU BOOKS 购物。</value></data>
+  <data name="Checkout.TotalPayment" xml:space="preserve"><value>应付总额</value></data>
+  <data name="Checkout.WardPlaceholder" xml:space="preserve"><value>请输入坊 / 社</value></data>
+  <data name="Christmas.BestSellers" xml:space="preserve"><value>节日畅销书</value></data>
+  <data name="Christmas.Explore" xml:space="preserve"><value>探索</value></data>
+  <data name="Christmas.Eyebrow" xml:space="preserve"><value>节日阅读季</value></data>
+  <data name="Christmas.HeroCaption" xml:space="preserve"><value>分享知识，传递温暖</value></data>
+  <data name="Christmas.ImageNumber" xml:space="preserve"><value>圣诞图片 {0}</value></data>
+  <data name="Christmas.Mascot" xml:space="preserve"><value>NAU BOOKS 圣诞图书吉祥物</value></data>
+  <data name="Christmas.NextImage" xml:space="preserve"><value>下一张圣诞图片</value></data>
+  <data name="Christmas.NoProductsInCategory" xml:space="preserve"><value>此分类暂无商品。</value></data>
+  <data name="Christmas.Popular" xml:space="preserve"><value>人气精选</value></data>
+  <data name="Christmas.PreviewNotice" xml:space="preserve"><value>管理员预览 — 此活动尚未公开。</value></data>
+  <data name="Christmas.PreviousImage" xml:space="preserve"><value>上一张圣诞图片</value></data>
+  <data name="Christmas.PromotionBanner" xml:space="preserve"><value>NAU BOOKS 圣诞特别优惠</value></data>
+  <data name="Christmas.SectionTitle" xml:space="preserve"><value>圣诞主题空间</value></data>
+  <data name="ChristmasEvent.DefaultTitle" xml:space="preserve"><value>平安圣诞 – 与 NAU BOOKS 共度佳节</value></data>
+  <data name="ChristmasEvent.Intro" xml:space="preserve"><value>与 NAU BOOKS 一起迎接温馨佳节，分享知识与暖心好礼。</value></data>
+  <data name="ChristmasEvent.CountdownTitle" xml:space="preserve"><value>圣诞倒计时</value></data>
+  <data name="ChristmasEvent.Days" xml:space="preserve"><value>天</value></data>
+  <data name="ChristmasEvent.Hours" xml:space="preserve"><value>小时</value></data>
+  <data name="ChristmasEvent.Minutes" xml:space="preserve"><value>分钟</value></data>
+  <data name="ChristmasEvent.Seconds" xml:space="preserve"><value>秒</value></data>
+  <data name="ChristmasEvent.Arrived" xml:space="preserve"><value>圣诞节到了！祝您度过一个平安温馨的节日。</value></data>
+  <data name="ChristmasEvent.Gallery" xml:space="preserve"><value>圣诞时光</value></data>
+  <data name="ChristmasEvent.PromotionTitle" xml:space="preserve"><value>圣诞优惠</value></data>
+  <data name="ChristmasEvent.PromotionText" xml:space="preserve"><value>发现为节日精选的图书与礼物。</value></data>
+  <data name="ChristmasEvent.ProductsEmpty" xml:space="preserve"><value>暂无适合展示的图书。</value></data>
+  <data name="ChristmasEvent.CategoriesEmpty" xml:space="preserve"><value>圣诞分类即将更新。</value></data>
+  <data name="ChristmasEvent.EventPeriod" xml:space="preserve"><value>活动时间</value></data>
+  <data name="ChristmasEvent.Location" xml:space="preserve"><value>地点</value></data>
+  <data name="BestSellers.Title" xml:space="preserve"><value>畅销书榜</value></data>
+  <data name="BestSellers.CategoryNavigation" xml:space="preserve"><value>图书分类</value></data>
+  <data name="BestSellers.FeaturedTab" xml:space="preserve"><value>NAU BOOKS 推荐</value></data>
+  <data name="BestSellers.FeaturedFallback" xml:space="preserve"><value>目前还没有已送达的订单，以下展示管理员推荐的图书。</value></data>
+  <data name="BestSellers.NoFeatured" xml:space="preserve"><value>暂未选择优先展示的图书。</value></data>
+  <data name="BestSellers.NoCategorySales" xml:space="preserve"><value>此分类暂无已售图书。</value></data>
+  <data name="BestSellers.NoProducts" xml:space="preserve"><value>暂无符合条件的图书可供排名。</value></data>
+  <data name="BestSellers.Sold" xml:space="preserve"><value>已售 {0} 本</value></data>
+  <data name="BestSellers.Top" xml:space="preserve"><value>TOP {0}</value></data>
+  <data name="BestSellers.Priority" xml:space="preserve"><value>推荐 {0}</value></data>
+  <data name="BestSellers.Author" xml:space="preserve"><value>作者</value></data>
+  <data name="BestSellers.Publisher" xml:space="preserve"><value>出版社</value></data>
+  <data name="BestSellers.ReviewCount" xml:space="preserve"><value>{0} 条评价</value></data>
+  <data name="BestSellers.NoReviews" xml:space="preserve"><value>暂无评价</value></data>
+  <data name="BestSellers.Description" xml:space="preserve"><value>图书简介</value></data>
+  <data name="BestSellers.EmptyDescription" xml:space="preserve"><value>暂无图书简介。</value></data>
+  <data name="BestSellers.Discount" xml:space="preserve"><value>-{0}%</value></data>
+  <data name="BestSellers.AddToCart" xml:space="preserve"><value>加入购物车</value></data>
+  <data name="BestSellers.ViewDetails" xml:space="preserve"><value>查看详情</value></data>
+  <data name="BestSellers.Ranking" xml:space="preserve"><value>畅销图书排名</value></data>
+  <data name="Common.All" xml:space="preserve"><value>全部</value></data>
+  <data name="Common.Customer" xml:space="preserve"><value>顾客</value></data>
+  <data name="Common.Featured" xml:space="preserve"><value>精选</value></data>
+  <data name="Common.Female" xml:space="preserve"><value>女</value></data>
+  <data name="Common.Keyword" xml:space="preserve"><value>关键词</value></data>
+  <data name="Common.Male" xml:space="preserve"><value>男</value></data>
+  <data name="Common.New" xml:space="preserve"><value>新</value></data>
+  <data name="Common.Next" xml:space="preserve"><value>下一步</value></data>
+  <data name="Common.Other" xml:space="preserve"><value>其他</value></data>
+  <data name="Common.Page" xml:space="preserve"><value>页</value></data>
+  <data name="Common.Previous" xml:space="preserve"><value>上一步</value></data>
+  <data name="Common.ProductCount" xml:space="preserve"><value>{0} 件商品</value></data>
+  <data name="Common.ProductPagination" xml:space="preserve"><value>商品分页</value></data>
+  <data name="Common.Products" xml:space="preserve"><value>件商品</value></data>
+  <data name="Common.Quantity" xml:space="preserve"><value>数量</value></data>
+  <data name="Common.Remove" xml:space="preserve"><value>删除</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="Common.Tagline" xml:space="preserve"><value>传播知识，连接未来</value></data>
+  <data name="Common.View" xml:space="preserve"><value>查看</value></data>
+  <data name="FlashSale.ComeBackLater" xml:space="preserve"><value>欢迎稍后回来查看图书优惠。</value></data>
+  <data name="FlashSale.EndedMessage" xml:space="preserve"><value>限时特惠已结束，欢迎回来查看新优惠。</value></data>
+  <data name="FlashSale.NextProduct" xml:space="preserve"><value>下一个限时特惠商品</value></data>
+  <data name="FlashSale.NotAvailable" xml:space="preserve"><value>当前暂无限时特惠活动</value></data>
+  <data name="FlashSale.Pagination" xml:space="preserve"><value>限时特惠分页</value></data>
+  <data name="FlashSale.PreviousProduct" xml:space="preserve"><value>上一个限时特惠商品</value></data>
+  <data name="FlashSale.RemainingUnknown" xml:space="preserve"><value>数量有限</value></data>
+  <data name="Notifications.UnreadCount" xml:space="preserve"><value>{0} 条未读通知</value></data>
+  <data name="Orders.AllOrders" xml:space="preserve"><value>全部订单</value></data>
+  <data name="Orders.BackToList" xml:space="preserve"><value>订单列表</value></data>
+  <data name="Orders.CancelledMessage" xml:space="preserve"><value>此订单已取消。</value></data>
+  <data name="Orders.CancelOrder" xml:space="preserve"><value>取消订单</value></data>
+  <data name="Orders.ConfirmCancel" xml:space="preserve"><value>确定要取消此订单吗？</value></data>
+  <data name="Orders.CurrentStatus" xml:space="preserve"><value>当前状态</value></data>
+  <data name="Orders.Details" xml:space="preserve"><value>详情</value></data>
+  <data name="Orders.DetailTitle" xml:space="preserve"><value>订单详情</value></data>
+  <data name="Orders.Filter" xml:space="preserve"><value>筛选订单</value></data>
+  <data name="Orders.FilterByStatus" xml:space="preserve"><value>按状态筛选</value></data>
+  <data name="Orders.ItemsSubtotal" xml:space="preserve"><value>商品金额</value></data>
+  <data name="Orders.NoAddress" xml:space="preserve"><value>暂无地址信息</value></data>
+  <data name="Orders.NoNote" xml:space="preserve"><value>无备注</value></data>
+  <data name="Orders.NoProducts" xml:space="preserve"><value>订单中没有商品。</value></data>
+  <data name="Orders.NoStatusUpdates" xml:space="preserve"><value>暂无其他状态更新。</value></data>
+  <data name="Orders.NotProvided" xml:space="preserve"><value>未提供</value></data>
+  <data name="Orders.OrderDate" xml:space="preserve"><value>下单日期</value></data>
+  <data name="Orders.PaymentStatus" xml:space="preserve"><value>付款状态</value></data>
+  <data name="Orders.ProductsOrdered" xml:space="preserve"><value>已订购商品</value></data>
+  <data name="Orders.Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Orders.Status.Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="Orders.Status.Confirmed" xml:space="preserve"><value>已确认</value></data>
+  <data name="Orders.Status.Delivered" xml:space="preserve"><value>已送达</value></data>
+  <data name="Orders.Status.Pending" xml:space="preserve"><value>待确认</value></data>
+  <data name="Orders.Status.Shipping" xml:space="preserve"><value>配送中</value></data>
+  <data name="Orders.StatusHistory" xml:space="preserve"><value>状态记录</value></data>
+  <data name="Orders.Step.Confirmed" xml:space="preserve"><value>订单已确认</value></data>
+  <data name="Orders.Step.Delivered" xml:space="preserve"><value>已成功送达</value></data>
+  <data name="Orders.Step.Placed" xml:space="preserve"><value>已下单</value></data>
+  <data name="Orders.Step.Review" xml:space="preserve"><value>评价</value></data>
+  <data name="Orders.Step.Shipping" xml:space="preserve"><value>交给承运商</value></data>
+  <data name="Orders.TotalOrders" xml:space="preserve"><value>共 {0} 个订单</value></data>
+  <data name="Orders.TrackOrders" xml:space="preserve"><value>跟踪订单和配送状态。</value></data>
+  <data name="Product.AddToCart" xml:space="preserve"><value>加入购物车</value></data>
+  <data name="Product.Author" xml:space="preserve"><value>作者</value></data>
+  <data name="Product.BookCover" xml:space="preserve"><value>{0} 的封面</value></data>
+  <data name="Product.BuyNow" xml:space="preserve"><value>立即购买</value></data>
+  <data name="Product.InStock" xml:space="preserve"><value>有货（{0}）</value></data>
+  <data name="Product.OutOfStock" xml:space="preserve"><value>暂时缺货</value></data>
+  <data name="Product.ViewBook" xml:space="preserve"><value>查看 {0}</value></data>
+  <data name="Product.ViewBookAction" xml:space="preserve"><value>查看图书</value></data>
+  <data name="Product.ViewDetails" xml:space="preserve"><value>查看详情</value></data>
+  <data name="Voucher.Available" xml:space="preserve"><value>有效</value></data>
+  <data name="Voucher.CartTotal" xml:space="preserve"><value>当前购物车金额</value></data>
+  <data name="Voucher.DiscountAmount" xml:space="preserve"><value>立减 {0}</value></data>
+  <data name="Voucher.DiscountPercent" xml:space="preserve"><value>优惠 {0}%</value></data>
+  <data name="Voucher.Empty" xml:space="preserve"><value>您还没有可用优惠券。</value></data>
+  <data name="Voucher.EmptyHint" xml:space="preserve"><value>与您账户关联的优惠券会显示在这里。</value></data>
+  <data name="Voucher.Expired" xml:space="preserve"><value>已过期 / 无效</value></data>
+  <data name="Voucher.ExpiresOn" xml:space="preserve"><value>有效期至</value></data>
+  <data name="Voucher.MinimumOrder" xml:space="preserve"><value>最低订单金额 {0}</value></data>
+  <data name="Voucher.NoItems" xml:space="preserve"><value>此分组中没有优惠券。</value></data>
+  <data name="Voucher.Used" xml:space="preserve"><value>已使用</value></data>
+  <data name="Account.InvoiceEmail" xml:space="preserve"><value>发票接收邮箱</value></data>
+  <data name="Account.InvoiceIntro" xml:space="preserve"><value>保存信息以便日后开具发票。</value></data>
+  <data name="Account.InvoiceTitle" xml:space="preserve"><value>增值税发票信息</value></data>
+  <data name="Account.SaveInvoice" xml:space="preserve"><value>保存发票信息</value></data>
+  <data name="Account.TaxName" xml:space="preserve"><value>个人 / 企业名称</value></data>
+  <data name="Account.TaxNumber" xml:space="preserve"><value>税号</value></data>
+  <data name="Account.UpdatePassword" xml:space="preserve"><value>更新密码</value></data>
+  <data name="Auth.ConfirmNewPassword" xml:space="preserve"><value>确认新密码</value></data>
+  <data name="Auth.CurrentPassword" xml:space="preserve"><value>当前密码</value></data>
+  <data name="Books.BackToList" xml:space="preserve"><value>返回图书列表</value></data>
+  <data name="Books.NotFound" xml:space="preserve"><value>未找到图书</value></data>
+  <data name="Books.NotFoundMessage" xml:space="preserve"><value>此书可能已下架，或链接已失效。</value></data>
+  <data name="Home.PrivacyText" xml:space="preserve"><value>NAU BOOKS 尊重并保护客户的个人信息。我们仅使用提供和改进服务所需的数据。</value></data>
+  <data name="Home.PrivacyTitle" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>请填写此项。</value></data>
+  <data name="Validation.InvalidEmail" xml:space="preserve"><value>请输入有效的电子邮箱。</value></data>
+  <data name="Validation.InvalidPhone" xml:space="preserve"><value>请输入有效的电话号码。</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>密码至少需要 8 个字符。</value></data>
+  <data name="Validation.PasswordMismatch" xml:space="preserve"><value>两次输入的密码不一致。</value></data>
+  <data name="Validation.InvalidRating" xml:space="preserve"><value>请选择 1 至 5 星评分。</value></data>
+  <data name="Validation.ReviewLength" xml:space="preserve"><value>评价内容须为 10 至 2,000 个字符。</value></data>
+  <data name="Validation.InvalidTaxNumber" xml:space="preserve"><value>请输入有效的税号。</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>邮箱、手机号或密码不正确。</value></data>
+  <data name="Account.TermsRequired" xml:space="preserve"><value>您必须同意使用条款。</value></data>
+  <data name="Account.EmailAlreadyUsed" xml:space="preserve"><value>此邮箱已被使用。</value></data>
+  <data name="Account.RegisterSuccess" xml:space="preserve"><value>账户注册成功，请登录。</value></data>
+  <data name="Account.ForgotPasswordNotice" xml:space="preserve"><value>如果该邮箱存在于系统中，重置密码说明将发送至该邮箱。</value></data>
+  <data name="Account.ResetLinkInvalid" xml:space="preserve"><value>密码重置链接无效。</value></data>
+  <data name="Account.ResetLinkExpired" xml:space="preserve"><value>链接已过期或无效，请重新申请。</value></data>
+  <data name="Account.ResetPasswordSuccess" xml:space="preserve"><value>密码已修改，您现在可以使用新密码登录。</value></data>
+  <data name="Account.InvalidGender" xml:space="preserve"><value>所选性别无效。</value></data>
+  <data name="Account.BirthDateInFuture" xml:space="preserve"><value>出生日期不能晚于今天。</value></data>
+  <data name="Account.InvalidAvatar" xml:space="preserve"><value>头像必须为 JPG、PNG 或 WEBP，且不超过 5 MB。</value></data>
+  <data name="Account.ProfileSaveFailed" xml:space="preserve"><value>暂时无法保存资料，请稍后重试。</value></data>
+  <data name="Account.ProfileSaveSuccess" xml:space="preserve"><value>个人资料已更新。</value></data>
+  <data name="Account.AddressInvalid" xml:space="preserve"><value>地址信息无效。</value></data>
+  <data name="Account.AddressIdInvalid" xml:space="preserve"><value>地址编号无效。</value></data>
+  <data name="Account.AddressSaveFailed" xml:space="preserve"><value>无法保存地址，请重新加载页面后重试。</value></data>
+  <data name="Account.AddressSaveSuccess" xml:space="preserve"><value>收货地址已保存。</value></data>
+  <data name="Account.AddressDefaultSuccess" xml:space="preserve"><value>默认地址已更新。</value></data>
+  <data name="Account.AddressNotFound" xml:space="preserve"><value>未找到属于您账户的地址。</value></data>
+  <data name="Account.AddressDeleteSuccess" xml:space="preserve"><value>地址已删除。</value></data>
+  <data name="Account.PasswordChangeFailed" xml:space="preserve"><value>无法修改密码，请检查当前密码后重试。</value></data>
+  <data name="Account.PasswordChangeSuccess" xml:space="preserve"><value>密码已修改。</value></data>
+  <data name="Account.InvoiceSaveSuccess" xml:space="preserve"><value>发票信息已保存。</value></data>
+  <data name="Account.InvoiceSaveFailed" xml:space="preserve"><value>无法保存信息，请重试。</value></data>
+  <data name="Chat.Assistant" xml:space="preserve"><value>NAU BOOKS 助理</value></data>
+  <data name="Chat.ConnectionError" xml:space="preserve"><value>无法连接在线客服。</value></data>
+  <data name="Chat.EmailOptional" xml:space="preserve"><value>邮箱（选填）</value></data>
+  <data name="Chat.Greeting" xml:space="preserve"><value>您好！</value></data>
+  <data name="Chat.HelpPrompt" xml:space="preserve"><value>需要查找图书、下单或咨询商品吗？</value></data>
+  <data name="Chat.HistoryError" xml:space="preserve"><value>无法加载聊天记录。</value></data>
+  <data name="Chat.MessagePlaceholder" xml:space="preserve"><value>请输入消息...</value></data>
+  <data name="Chat.Minimize" xml:space="preserve"><value>最小化聊天窗口</value></data>
+  <data name="Chat.Name" xml:space="preserve"><value>您的姓名</value></data>
+  <data name="Chat.Open" xml:space="preserve"><value>打开在线客服</value></data>
+  <data name="Chat.Panel" xml:space="preserve"><value>联系 NAU BOOKS</value></data>
+  <data name="Chat.PhoneOptional" xml:space="preserve"><value>手机号（选填）</value></data>
+  <data name="Chat.RequiredName" xml:space="preserve"><value>请输入您的姓名。</value></data>
+  <data name="Chat.Send" xml:space="preserve"><value>发送消息</value></data>
+  <data name="Chat.SendError" xml:space="preserve"><value>无法发送消息，请重试。</value></data>
+  <data name="Chat.SignalRError" xml:space="preserve"><value>无法加载聊天连接。</value></data>
+  <data name="Chat.Start" xml:space="preserve"><value>开始聊天</value></data>
+  <data name="Chat.StartError" xml:space="preserve"><value>无法开始聊天。</value></data>
+  <data name="Chat.Tagline" xml:space="preserve"><value>NAU BOOKS — 与知识同行</value></data>
+  <data name="Chat.Welcome" xml:space="preserve"><value>欢迎来到 NAU BOOKS。</value></data>
+  <data name="Error.DevelopmentMode" xml:space="preserve"><value>开发模式</value></data>
+  <data name="Error.DevelopmentWarning" xml:space="preserve"><value>部署的网站不应启用开发模式，否则可能泄露异常中的敏感信息。如需本地调试，请将 ASPNETCORE_ENVIRONMENT 设置为 Development 并重启应用。</value></data>
+  <data name="Error.Heading" xml:space="preserve"><value>处理请求时发生错误。</value></data>
+  <data name="Error.RequestId" xml:space="preserve"><value>请求编号</value></data>
+  <data name="Error.Title" xml:space="preserve"><value>错误</value></data>
+  <data name="Home.FooterBanners" xml:space="preserve"><value>页尾横幅</value></data>
+  <data name="Home.PromoBanners" xml:space="preserve"><value>促销横幅</value></data>
+  <data name="Cart.Error.InvalidAccount" xml:space="preserve"><value>账户无效。</value></data>
+  <data name="Cart.Error.InvalidBookId" xml:space="preserve"><value>图书编号无效。</value></data>
+  <data name="Cart.Error.InvalidQuantity" xml:space="preserve"><value>图书数量无效。</value></data>
+  <data name="Cart.Error.BookUnavailable" xml:space="preserve"><value>图书不存在或已停止销售。</value></data>
+  <data name="Cart.Error.StockLimit" xml:space="preserve"><value>此书库存仅剩 {0} 本。</value></data>
+  <data name="Cart.Error.InvalidProduct" xml:space="preserve"><value>商品无效。</value></data>
+  <data name="Cart.Error.PositiveQuantity" xml:space="preserve"><value>数量必须大于零。</value></data>
+  <data name="Cart.Error.ProductUnavailable" xml:space="preserve"><value>此商品已停止销售。</value></data>
+  <data name="Cart.Error.QuantityStockLimit" xml:space="preserve"><value>数量超过库存，目前仅剩 {0} 本。</value></data>
+  <data name="Cart.Error.ProductNotInCart" xml:space="preserve"><value>购物车中未找到此商品。</value></data>
+  <data name="Cart.Error.RemoveFailed" xml:space="preserve"><value>无法删除商品。</value></data>
+  <data name="Cart.Error.Empty" xml:space="preserve"><value>购物车为空。</value></data>
+  <data name="Cart.Error.NoLongerAvailable" xml:space="preserve"><value>购物车中的商品已停止销售。</value></data>
+  <data name="Cart.Success.Added" xml:space="preserve"><value>图书已加入购物车。</value></data>
+  <data name="Cart.Success.QuantityUpdated" xml:space="preserve"><value>商品数量已更新。</value></data>
+  <data name="Cart.Success.Removed" xml:space="preserve"><value>商品已从购物车中删除。</value></data>
+  <data name="Cart.Success.Cleared" xml:space="preserve"><value>购物车已清空。</value></data>
+  <data name="Order.Error.InvalidAccount" xml:space="preserve"><value>账户无效。</value></data>
+  <data name="Order.Error.InvalidRequest" xml:space="preserve"><value>订单信息无效。</value></data>
+  <data name="Order.Error.PrepareUnavailable" xml:space="preserve"><value>暂时无法验证订单，购物车未更改，请重试。</value></data>
+  <data name="Order.Error.DeliveryRequired" xml:space="preserve"><value>请填写完整的收货信息。</value></data>
+  <data name="Order.Error.InvalidPaymentMethod" xml:space="preserve"><value>付款方式无效。</value></data>
+  <data name="Order.Error.InvalidCartItem" xml:space="preserve"><value>购物车中的商品信息无效。</value></data>
+  <data name="Order.Error.BookUnavailable" xml:space="preserve"><value>购物车中的商品已停止销售。</value></data>
+  <data name="Order.Error.StockLimit" xml:space="preserve"><value>'{0}' 库存仅剩 {1} 本。</value></data>
+  <data name="Order.Error.FlashSaleSoldOut" xml:space="preserve"><value>'{0}' 的限时优惠名额已用完，请刷新购物车。</value></data>
+  <data name="Order.Error.FlashSaleLimit" xml:space="preserve"><value>'{0}' 的限时优惠仅剩 {1} 个名额。</value></data>
+  <data name="Order.Error.ReservationRollbackFailed" xml:space="preserve"><value>订单未能完成，库存或优惠名额未能完全恢复。客服已收到通知以便核对。</value></data>
+  <data name="Order.Error.BookChanged" xml:space="preserve"><value>'{0}' 的价格或库存已变化，请刷新购物车后重试。</value></data>
+  <data name="Order.Error.FlashSaleEnded" xml:space="preserve"><value>'{0}' 的限时优惠刚刚结束或名额已用完，请重试。</value></data>
+  <data name="Order.Success" xml:space="preserve"><value>下单成功！订单编号：{0}</value></data>
+  <data name="Order.Error.UncertainState" xml:space="preserve"><value>无法确认订单状态。再次尝试前请联系客户支持。</value></data>
+  <data name="Order.Error.CodeRetriesExhausted" xml:space="preserve"><value>多次尝试后仍无法生成唯一订单编号。购物车未更改，请稍后重试或联系客服。</value></data>
+  <data name="Order.Error.CreateFailed" xml:space="preserve"><value>订单未完成。购物车未更改，请稍后重试或联系客服。</value></data>
+  <data name="Order.Error.InvalidOrder" xml:space="preserve"><value>订单无效。</value></data>
+  <data name="Order.Error.NotFound" xml:space="preserve"><value>未找到订单。</value></data>
+  <data name="Order.Error.CancelPendingOnly" xml:space="preserve"><value>此处只能取消待确认订单。如需帮助，请联系客服。</value></data>
+  <data name="Order.Error.AlreadyPaid" xml:space="preserve"><value>订单已付款，请联系客服了解处理方式。</value></data>
+  <data name="Order.Error.StatusChanged" xml:space="preserve"><value>订单状态已更改，请刷新页面。</value></data>
+  <data name="Order.Error.CancelledStockReview" xml:space="preserve"><value>订单已取消，但库存未能完全更新。客服已收到通知以便核对。</value></data>
+  <data name="Order.Success.Cancelled" xml:space="preserve"><value>订单已取消，库存已恢复。</value></data>
+  <data name="Books.CatalogError" xml:space="preserve"><value>暂时无法加载图书列表。</value></data>
+  <data name="Books.DetailsError" xml:space="preserve"><value>暂时无法加载图书信息。</value></data>
+  <data name="BookDetails.ReviewSaveError" xml:space="preserve"><value>无法保存评价，请稍后重试。</value></data>
+</root>

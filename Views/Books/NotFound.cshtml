@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = T["Books.NotFound"];
+}
+
+<section class="container py-5 text-center">
+    <div class="book-not-found">
+        <i class="bi bi-book-half"></i>
+        <h1 class="h3 mt-3">@T["Books.NotFound"]</h1>
+        <p class="text-muted">@T["Books.NotFoundMessage"]</p>
+        <a asp-controller="Books" asp-action="Index" class="btn btn-danger">
+            @T["Books.BackToList"]
+        </a>
+    </div>
+</section>

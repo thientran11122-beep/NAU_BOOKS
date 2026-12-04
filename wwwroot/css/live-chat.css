@@ -1,0 +1,244 @@
+
+/* ===================================
+   NAU BOOKS LIVE CHAT
+=================================== */
+
+.nau-chat-widget {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+}
+
+.nau-chat-toggle {
+    width: 76px;
+    height: 76px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    padding: 5px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.2);
+    cursor: pointer;
+    transition: .25s;
+}
+
+.nau-chat-toggle:hover {
+    transform: scale(1.08);
+}
+
+.nau-chat-toggle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.nau-chat-panel {
+    position: absolute;
+    right: 0;
+    bottom: 90px;
+    width: 360px;
+    height: 510px;
+    max-height: calc(100vh - 120px);
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(0,0,0,.2);
+    display: none;
+    flex-direction: column;
+}
+
+.nau-chat-panel.open {
+    display: flex;
+    animation: nauChatShow .25s ease;
+}
+
+@keyframes nauChatShow {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.nau-chat-header {
+    background: #c8192e;
+    color: #fff;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nau-chat-avatar {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+}
+
+.nau-chat-header-info {
+    flex: 1;
+}
+
+.nau-chat-header-info strong {
+    display: block;
+    font-size: 17px;
+}
+
+.nau-chat-header-info small {
+    opacity: .9;
+}
+
+.nau-chat-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nau-chat-minimize,
+.nau-chat-close {
+    color: white;
+    background: transparent;
+    border: 0;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.nau-chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    background: #f7f7f8;
+}
+
+.nau-chat-welcome {
+    background: white;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.nau-chat-message {
+    max-width: 82%;
+    width: fit-content;
+    padding: 10px 13px;
+    border-radius: 13px;
+    margin: 9px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.nau-chat-message.customer {
+    margin-left: auto;
+    color: white;
+    background: #c8192e;
+    border-bottom-right-radius: 3px;
+}
+
+.nau-chat-message.admin {
+    margin-right: auto;
+    color: #333;
+    background: white;
+    border-bottom-left-radius: 3px;
+}
+
+.nau-chat-form {
+    padding: 12px;
+    border-top: 1px solid #eee;
+    background: white;
+}
+
+.nau-chat-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.nau-chat-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    padding: 11px 15px;
+    outline: none;
+}
+
+.nau-chat-input:focus {
+    border-color: #c8192e;
+}
+
+.nau-chat-send {
+    width: 43px;
+    height: 43px;
+    border: 0;
+    border-radius: 50%;
+    color: white;
+    background: #c8192e;
+    cursor: pointer;
+}
+
+.nau-chat-send:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.nau-chat-form small {
+    display: block;
+    color: #888;
+    text-align: center;
+    margin-top: 7px;
+}
+
+.nau-chat-start {
+    padding: 16px;
+    background: #fff;
+    border-top: 1px solid #eee;
+}
+
+.nau-chat-start input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    margin-bottom: 9px;
+    outline: none;
+}
+
+.nau-chat-start button {
+    width: 100%;
+    border: 0;
+    border-radius: 22px;
+    padding: 11px;
+    color: white;
+    background: #c8192e;
+    font-weight: 600;
+}
+
+.nau-chat-hidden {
+    display: none !important;
+}
+
+@media(max-width:480px) {
+    .nau-chat-widget {
+        right: 14px;
+        bottom: 16px;
+    }
+
+    .nau-chat-panel {
+        position: fixed;
+        width: auto;
+        height: min(600px, calc(100dvh - 30px));
+        max-height: none;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        border-radius: 16px;
+    }
+
+    .nau-chat-toggle {
+        width: 65px;
+        height: 65px;
+    }
+}

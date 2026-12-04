@@ -1,0 +1,72 @@
+@model NAU_BOOKS.Web.ViewModels.VoucherWalletViewModel
+@{
+    ViewData["Title"] = T["Account.Vouchers"];
+    ViewBag.ActiveAccountSection = "Vouchers";
+    Layout = "~/Views/Shared/_CustomerAccountLayout.cshtml";
+}
+
+<div class="nau-profile-card">
+    <div class="nau-profile-title">
+        <div>
+            <h3>@T["Account.Vouchers"]</h3>
+            <p>@T["Voucher.CartTotal"]: <strong>@Model.CartTotal.ToString("N0") đ</strong></p>
+        </div>
+        <i class="bi bi-ticket-perforated"></i>
+    </div>
+
+    @if (Model.Vouchers.Count == 0)
+    {
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-ticket display-5"></i>
+            <p class="mt-3 mb-1">@T["Voucher.Empty"]</p>
+            <small>@T["Voucher.EmptyHint"]</small>
+        </div>
+    }
+    else
+    {
+        @foreach (var category in new[] {
+            (Key: "available", Title: T["Voucher.Available"].Value),
+            (Key: "used", Title: T["Voucher.Used"].Value),
+            (Key: "expired", Title: T["Voucher.Expired"].Value)
+        })
+        {
+            var vouchers = Model.Vouchers.Where(x => x.Category == category.Key).ToList();
+            <h4 class="h6 fw-bold mt-4 mb-3">@category.Title (@vouchers.Count)</h4>
+            @if (vouchers.Count == 0)
+            {
+                <p class="text-muted small">@T["Voucher.NoItems"]</p>
+            }
+            @foreach (var entry in vouchers)
+            {
+                <article class="account-list-card">
+                    <div class="flex-grow-1">
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <strong>@entry.Voucher.Title</strong>
+                            <span class="badge @(entry.CanApplyToCart ? "text-bg-success" : "text-bg-secondary")">@entry.Voucher.Code</span>
+                            @if (entry.Voucher.DiscountType == "Percent")
+                            {
+                                <span>@T["Voucher.DiscountPercent", entry.Voucher.DiscountValue.ToString("0.##")]</span>
+                            }
+                            else
+                            {
+                                <span>@T["Voucher.DiscountAmount", entry.Voucher.DiscountValue.ToString("N0")] đ</span>
+                            }
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(entry.Voucher.Description))
+                        {
+                            <p class="mb-1 mt-2">@entry.Voucher.Description</p>
+                        }
+                        <small class="d-block text-muted">
+                            @T["Voucher.MinimumOrder", entry.Voucher.MinimumOrderAmount.ToString("N0")] đ
+                            @if (entry.Voucher.ExpiresAt.HasValue)
+                            {
+                                <span> · @T["Voucher.ExpiresOn"] @entry.Voucher.ExpiresAt.Value.ToLocalTime().ToString("d")</span>
+                            }
+                        </small>
+                        <small class="d-block mt-2 @(entry.CanApplyToCart ? "text-success" : "text-muted")">@entry.EligibilityMessage</small>
+                    </div>
+                </article>
+            }
+        }
+    }
+</div>

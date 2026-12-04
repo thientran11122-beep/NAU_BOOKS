@@ -1,0 +1,3505 @@
+
+/* ==========================================
+   NAU BOOKS - STORE DESIGN
+   Inspired by the user's Fahasa-style mockup
+   ========================================== */
+
+:root {
+    --red: #c90016;
+    --red-dark: #ad0012;
+    --bg: #f0f0f0;
+    --white: #fff;
+    --text: #333;
+    --muted: #888;
+    --border: #e7e7e7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Roboto", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* TOP ADVERTISEMENT */
+
+.top-ad-banner {
+    width: 100%;
+    height: 85px;
+    background: var(--red);
+    overflow: hidden;
+}
+
+.top-ad-banner a,
+.top-ad-banner img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.top-ad-banner img {
+    object-fit: cover;
+    object-position: center;
+}
+
+/* HEADER */
+
+.store-header {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid #ddd;
+}
+
+.store-header-inner {
+    width: min(1280px, calc(100% - 40px));
+    min-height: 100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* LOGO */
+
+.store-logo {
+    width: 190px;
+    min-width: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.store-logo img {
+    width: 175px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo-fallback {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    color: #0086d5;
+    font-size: 24px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logo-fallback i {
+    font-size: 35px;
+}
+
+/* MENU */
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 25px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+/* SEARCH */
+
+.store-search {
+    height: 42px;
+    display: flex;
+    flex: 1;
+    max-width: 510px;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.store-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 13px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.store-search input::placeholder {
+    color: #777;
+}
+
+.store-search button {
+    width: 65px;
+    background: var(--red);
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.store-search button:hover {
+    background: var(--red-dark);
+}
+
+/* HEADER ACTIONS */
+
+.store-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.store-action {
+    position: relative;
+    min-width: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    color: #555;
+}
+
+.store-action i {
+    font-size: 24px;
+}
+
+.store-action:hover {
+    color: var(--red);
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: 5px;
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    min-width: 16px;
+    height: 16px;
+    text-align: center;
+    font-size: 10px;
+}
+
+.language-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    padding: 5px 8px;
+    color: #444;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.language-button:hover,
+.language-button:focus-visible {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.language-short {
+    line-height: 1;
+}
+
+.language-menu {
+    min-width: 190px;
+    padding: 6px;
+    border-color: #eee;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.language-menu .dropdown-item {
+    border-radius: 7px;
+    padding: 9px 10px;
+    font-size: 13px;
+}
+
+.language-menu .dropdown-item.active {
+    background: #fff1f3;
+    color: var(--red);
+}
+
+/* SIDEBAR */
+
+.sidebar-category {
+    display: block;
+    padding: 13px 5px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.sidebar-category:hover {
+    color: var(--red);
+}
+
+/* PAGE */
+
+.store-main {
+    min-height: 500px;
+}
+
+.homepage {
+    padding-bottom: 40px;
+}
+
+/* HERO */
+
+.home-hero {
+    width: min(1255px, calc(100% - 40px));
+    margin: 24px auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 2.08fr 1fr;
+    gap: 8px;
+}
+
+/* MAIN SLIDER */
+
+.main-slider {
+    height: 380px;
+    overflow: hidden;
+    border-radius: 11px;
+    background: #e8e8e8;
+}
+
+.main-slider .carousel-inner,
+.main-slider .carousel-item {
+    height: 100%;
+}
+
+.main-slider .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.main-slider .carousel-control-prev,
+.main-slider .carousel-control-next {
+    width: 45px;
+    height: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 1;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+}
+
+.main-slider .carousel-control-prev {
+    left: 12px;
+}
+
+.main-slider .carousel-control-next {
+    right: 12px;
+}
+
+.main-slider .carousel-control-prev-icon,
+.main-slider .carousel-control-next-icon {
+    filter: invert(1);
+    width: 17px;
+}
+
+.main-slider .carousel-indicators {
+    margin-bottom: 12px;
+}
+
+.main-slider .carousel-indicators button {
+    width: 27px;
+    height: 4px;
+    border: none;
+}
+
+/* SIDE BANNERS */
+
+.side-banners {
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.side-banner {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.side-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s;
+}
+
+.side-banner:hover img {
+    transform: scale(1.035);
+}
+
+/* QUICK ACCESS */
+
+.quick-access {
+    width: min(1255px, calc(100% - 40px));
+    margin: 22px auto;
+    padding: 12px;
+    background: white;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.quick-item {
+    display: flex;
+    min-width: 0;
+    min-height: 78px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 2px 3px;
+    color: #333;
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    scroll-snap-align: start;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.quick-icon-badge {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    border-radius: 11px;
+    transition: transform .2s ease;
+}
+
+.quick-icon-badge i {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.quick-icon-holiday {
+    background: #e8f5e9;
+    color: #20834b;
+}
+
+.quick-icon-reward {
+    background: #fff0df;
+    color: #e88424;
+}
+
+.quick-icon-computer {
+    background: #e5f1ff;
+    color: #1673d1;
+}
+
+.quick-icon-gift-card {
+    background: #ffe8e8;
+    color: #e33e4b;
+}
+
+.quick-icon-discount {
+    background: #e5f5ff;
+    color: #268bd2;
+}
+
+.quick-icon-deli {
+    background: #ffe9eb;
+    color: #cf2944;
+}
+
+.quick-icon-new {
+    background: #fff0e5;
+    color: #f06b27;
+}
+
+.quick-icon-toys {
+    background: #fff5d8;
+    color: #d78a12;
+}
+
+.quick-icon-foreign {
+    background: #e6f4fb;
+    color: #2381a4;
+}
+
+.quick-icon-manga {
+    background: #f0eafa;
+    color: #7951a8;
+}
+
+.quick-item:hover,
+.quick-item:focus-visible {
+    color: var(--red);
+}
+
+.quick-item:hover .quick-icon-badge,
+.quick-item:focus-visible .quick-icon-badge {
+    transform: scale(1.05);
+}
+
+.quick-item:focus-visible {
+    border-radius: 8px;
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* SECTIONS */
+
+.store-section {
+    width: min(1255px, calc(100% - 40px));
+    margin: 25px auto;
+    padding: 22px;
+    background: white;
+    border-radius: 8px;
+}
+
+.store-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.store-section-heading h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.store-section-heading h2 i {
+    color: var(--red);
+}
+
+.store-section-heading > a {
+    color: var(--red);
+    font-size: 13px;
+}
+
+/* CATEGORY */
+
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.category-item {
+    background: #fafafa;
+    padding: 22px 10px;
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: .2s;
+}
+
+.category-item i {
+    font-size: 30px;
+    color: var(--red);
+}
+
+.category-item span {
+    font-weight: 500;
+}
+
+.category-item:hover {
+    background: #fff0f0;
+    color: var(--red);
+    transform: translateY(-3px);
+}
+
+/* PRODUCT GRID */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.book-card {
+    position: relative;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 12px;
+    min-width: 0;
+    transition: .25s;
+}
+
+.book-card:hover {
+    box-shadow: 0 5px 17px rgba(0,0,0,.1);
+    transform: translateY(-3px);
+}
+
+.book-cover {
+    display: block;
+    height: 210px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.book-discount,
+.book-new {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    padding: 4px 8px;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 3px;
+}
+
+.book-discount {
+    background: var(--red);
+}
+
+.book-new {
+    background: #15944d;
+}
+
+.book-category {
+    color: #999;
+    font-size: 11px;
+}
+
+.book-info h3 {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    height: 42px;
+    overflow: hidden;
+    margin: 5px 0;
+}
+
+.book-info h3 a:hover {
+    color: var(--red);
+}
+
+.book-rating {
+    color: #f3a623;
+    font-size: 12px;
+    margin: 6px 0;
+}
+
+.book-rating span {
+    color: #999;
+}
+
+.book-price {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.book-price strong {
+    color: var(--red);
+    font-size: 16px;
+}
+
+.book-price del {
+    font-size: 11px;
+    color: #999;
+}
+
+.book-add-cart {
+    margin-top: 12px;
+    width: 100%;
+    background: white;
+    border: 1px solid var(--red);
+    color: var(--red);
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.book-add-cart:hover {
+    background: var(--red);
+    color: white;
+}
+
+/* PROMOTION */
+
+.promotion-area {
+    width: min(1255px, calc(100% - 40px));
+    min-height: 220px;
+    margin: 25px auto;
+    padding: 35px;
+    border-radius: 9px;
+    background: linear-gradient(120deg, #b90012, #f04419);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.promotion-area span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.promotion-area h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.promotion-area p {
+    margin-bottom: 15px;
+}
+
+.promotion-area a {
+    display: inline-block;
+    background: white;
+    color: var(--red);
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-weight: 700;
+}
+
+.promotion-area > i {
+    font-size: 110px;
+    color: rgba(255,255,255,.35);
+    margin-right: 50px;
+}
+
+/* FOOTER */
+
+.store-footer {
+    background: #292929;
+    color: #ddd;
+    padding: 40px 0 0;
+}
+
+.footer-logo {
+    width: 248px;
+    max-width: 100%;
+    margin: 0 0 16px;
+    padding: 4px;
+    border-radius: 6px;
+    background: #fff;
+    line-height: 0;
+}
+
+.footer-logo img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4.3 / 1;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 575.98px) {
+    .footer-logo {
+        width: 228px;
+    }
+}
+
+.store-footer h5 {
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.store-footer p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.store-footer .col-md-2 a,
+.store-footer .col-md-3 > a {
+    display: block;
+    color: #bbb;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.store-footer a:hover {
+    color: #ff4757;
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.footer-social a {
+    font-size: 23px;
+}
+
+.footer-copyright {
+    border-top: 1px solid #444;
+    text-align: center;
+    padding: 18px 0;
+    margin-top: 30px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 991px) {
+
+    .store-header-inner {
+        gap: 12px;
+    }
+
+    .store-logo {
+        width: 135px;
+        min-width: 110px;
+    }
+
+    .store-logo img {
+        width: 130px;
+    }
+
+    .store-actions {
+        gap: 12px;
+    }
+
+    .home-hero {
+        grid-template-columns: 1.8fr 1fr;
+    }
+
+    .main-slider,
+    .side-banners {
+        height: 290px;
+    }
+
+    .category-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 767px) {
+
+    .top-ad-banner {
+        height: 55px;
+    }
+
+    .top-ad-banner img {
+        object-fit: cover;
+    }
+
+    .store-header-inner {
+        width: calc(100% - 20px);
+        padding: 12px 0;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .store-logo {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .store-logo img {
+        width: 135px;
+        height: 48px;
+    }
+
+    .menu-toggle {
+        order: 2;
+    }
+
+    .store-actions {
+        order: 3;
+        gap: 12px;
+    }
+
+    .store-action {
+        min-width: 35px;
+        font-size: 10px;
+    }
+
+    .store-action i {
+        font-size: 21px;
+    }
+
+    .language-button {
+        min-height: 34px;
+        padding: 4px 6px;
+        font-size: 10px;
+    }
+
+    .store-search {
+        order: 4;
+        flex-basis: 100%;
+        max-width: 100%;
+        margin: 0;
+        height: 40px;
+    }
+
+    .home-hero {
+        width: calc(100% - 20px);
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin: 12px auto;
+    }
+
+    .main-slider {
+        height: auto;
+        aspect-ratio: 1.95 / 1;
+    }
+
+    .side-banners {
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .side-banner {
+        aspect-ratio: 1.8 / 1;
+    }
+
+    .quick-access {
+        width: calc(100% - 20px);
+        margin: 12px auto;
+        padding: 10px;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 2px;
+    }
+
+    .quick-item {
+        min-height: 72px;
+        gap: 4px;
+        padding: 2px 1px;
+        font-size: 11px;
+    }
+
+    .quick-icon-badge {
+        width: 43px;
+        height: 43px;
+        flex-basis: 43px;
+        border-radius: 10px;
+    }
+
+    .quick-icon-badge i {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .quick-access {
+        grid-template-columns: repeat(10, minmax(78px, 1fr));
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .quick-access::-webkit-scrollbar {
+        display: none;
+    }
+
+    .store-section,
+    .promotion-area {
+        width: calc(100% - 20px);
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .store-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .category-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .category-item {
+        padding: 14px 5px;
+        font-size: 11px;
+    }
+
+    .category-item i {
+        font-size: 24px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .book-card {
+        padding: 8px;
+    }
+
+    .book-cover {
+        height: 155px;
+    }
+
+    .book-info h3 {
+        font-size: 12px;
+    }
+
+    .book-price strong {
+        font-size: 14px;
+    }
+
+    .promotion-area {
+        padding: 22px;
+    }
+
+    .promotion-area h2 {
+        font-size: 23px;
+    }
+
+    .promotion-area > i {
+        font-size: 60px;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .store-actions {
+        gap: 7px;
+    }
+
+    .store-action {
+        font-size: 9px;
+    }
+}
+
+/* ==========================================
+   NAU BOOKS - BANNER SIZE LIKE FAHASA
+========================================== */
+
+/* Khu vực banner */
+.home-hero.container {
+    width: calc(100% - 32px);
+    max-width: 1270px;
+    padding-left: 0;
+    padding-right: 0;
+    margin: 20px auto 20px;
+    display: grid;
+    grid-template-columns: 2.12fr 1fr;
+    gap: 8px;
+    align-items: stretch;
+}
+
+/* Banner chính */
+.main-slider {
+    width: 100%;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 9px;
+    position: relative;
+}
+
+/* Kích thước slide */
+.main-slider .carousel-inner,
+.main-slider .carousel-item {
+    width: 100%;
+    height: 100%;
+}
+
+/* Link ảnh */
+.main-slider .carousel-item a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Ảnh banner chính */
+.main-slider .carousel-item img.banner-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Hai banner bên phải */
+.side-banners {
+    width: 100%;
+    height: 330px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Khung banner phụ */
+.side-banner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+/* Ảnh banner phụ */
+.side-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .3s ease;
+}
+
+/* Hover */
+.side-banner:hover img {
+    transform: scale(1.02);
+}
+
+/* Nút chuyển banner */
+.main-slider .carousel-control-prev,
+.main-slider .carousel-control-next {
+    width: 42px;
+    height: 42px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,.9);
+    border-radius: 50%;
+    opacity: .9;
+    margin: 0 12px;
+}
+
+.main-slider .carousel-control-prev-icon,
+.main-slider .carousel-control-next-icon {
+    filter: invert(1);
+    width: 18px;
+    height: 18px;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .home-hero.container {
+        grid-template-columns: 1fr;
+    }
+
+    .main-slider {
+        height: auto;
+        aspect-ratio: 2.6 / 1;
+    }
+
+    .side-banners {
+        height: auto;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .side-banner {
+        aspect-ratio: 2.5 / 1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .home-hero.container {
+        width: calc(100% - 20px);
+        margin-top: 10px;
+        gap: 7px;
+    }
+
+    .side-banners {
+        gap: 7px;
+    }
+
+    .main-slider {
+        aspect-ratio: 2.62 / 1;
+    }
+
+    .side-banner {
+        aspect-ratio: 1.8 / 1;
+    }
+}
+
+/* Database-managed campaign banners */
+.main-slider picture,
+.main-slider .carousel-item > picture,
+.main-slider .carousel-item > a > picture,
+.side-banner picture,
+.side-banner > a,
+.promo-extra-banner picture,
+.promo-extra-banner > a,
+.middle-banner picture,
+.middle-banner > a,
+.footer-banner picture,
+.footer-banner > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.side-banner > a {
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.side-banners.has-single {
+    grid-template-rows: 1fr;
+}
+
+.side-banners.has-single .side-banner {
+    min-height: 0;
+}
+
+.promo-extra-banners,
+.middle-banner-grid,
+.footer-banner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.promo-extra-banners {
+    margin-top: 16px;
+}
+
+.promo-extra-banner,
+.middle-banner,
+.footer-banner {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #f3f3f3;
+}
+
+.promo-extra-banner {
+    aspect-ratio: 16 / 6;
+}
+
+.middle-banner-grid {
+    margin-top: 16px;
+}
+
+.middle-banner {
+    aspect-ratio: 16 / 6;
+}
+
+.footer-banner-grid {
+    margin-top: 22px;
+}
+
+.footer-banner {
+    aspect-ratio: 16 / 6;
+}
+
+.home-secondary-banners.container {
+    width: calc(100% - 32px);
+    max-width: 1270px;
+    margin: 0 auto 16px;
+    padding: 0;
+}
+
+.home-secondary-banner-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.home-secondary-banner {
+    display: block;
+    min-width: 0;
+    aspect-ratio: 300 / 203;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.home-secondary-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .3s ease;
+}
+
+.home-secondary-banner:hover img {
+    transform: scale(1.03);
+}
+
+.promo-extra-banner img,
+.middle-banner img,
+.footer-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 991.98px) {
+    .home-secondary-banner-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .home-secondary-banners.container {
+        width: calc(100% - 20px);
+        margin-bottom: 12px;
+    }
+
+    .home-secondary-banner-grid {
+        gap: 8px;
+    }
+
+    .side-banners.has-single {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-extra-banners,
+    .middle-banner-grid,
+    .footer-banner-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .promo-extra-banner,
+    .middle-banner,
+    .footer-banner {
+        aspect-ratio: 16 / 7;
+    }
+}
+
+/* =========================================
+   TOP BANNER - NAU BOOKS
+========================================= */
+
+.top-promotion-banner {
+    display: block;
+    width: 100%;
+    height: max(45px, 7.1vw);
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    background: #b90016;
+    line-height: normal;
+}
+
+.top-promotion-banner a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.top-promotion-banner img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+    object-position: center 43.5%;
+}
+
+
+/* =====================================
+   LOGO NAU BOOKS - FAHASA STYLE
+===================================== */
+
+.store-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 270px;
+    width: 270px;
+    height: 70px;
+    overflow: visible;
+}
+
+.store-logo a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+}
+
+.store-logo img {
+    display: block !important;
+    width: 245px !important;
+    max-width: 100% !important;
+    height: 60px !important;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.store-logo span {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0786d1;
+    white-space: nowrap;
+}
+
+/* CĂN CHỈNH HEADER */
+.store-header-inner {
+    display: flex;
+    align-items: center;
+}
+
+.menu-toggle {
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .store-logo {
+        flex: 0 0 180px;
+        width: 180px;
+        height: 55px;
+    }
+
+    .store-logo img {
+        width: 170px !important;
+        height: 48px !important;
+    }
+
+    .store-logo span {
+        font-size: 20px;
+    }
+}
+
+
+
+/* =====================================
+   HEADER RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .store-logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .store-logo span {
+        font-size: 19px;
+    }
+
+    .store-header-inner {
+        flex-wrap: wrap;
+    }
+
+    .store-search {
+        order: 5;
+        width: 100%;
+    }
+
+}
+
+/* =====================================
+   STICKY HEADER - CỐ ĐỊNH KHI CUỘN
+===================================== */
+
+.store-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Giữ nội dung header luôn thẳng hàng */
+.store-header-inner {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+}
+
+/* Đảm bảo logo không bị co */
+.store-logo {
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .store-header {
+        width: 100%;
+    }
+}
+
+
+/* =====================================================
+   NAU BOOKS - ACCOUNT DROPDOWN
+   Thiết kế menu tài khoản giống Fahasa
+===================================================== */
+
+/* Khung tài khoản */
+.account-dropdown {
+    position: relative !important;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Nút tài khoản */
+.account-trigger {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: color .2s ease;
+}
+
+.account-trigger:hover,
+.account-dropdown:hover > .account-trigger {
+    color: #c8102e;
+}
+
+/* Hộp dropdown */
+.account-dropdown > .account-menu {
+    position: absolute !important;
+
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: auto !important;
+
+    width: 350px !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 24px) !important;
+
+    margin: 0 !important;
+    padding: 22px !important;
+
+    transform: none !important;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .14);
+
+    z-index: 2000;
+}
+
+/* Không cho nội dung tràn */
+.account-menu,
+.account-menu * {
+    box-sizing: border-box;
+}
+
+/* Phần chào mừng */
+.account-menu-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.account-menu-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #fff0f2;
+
+    color: #c8102e;
+    font-size: 27px;
+}
+
+.account-menu-welcome {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.account-menu-welcome strong {
+    color: #252525;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.account-menu-welcome small {
+    color: #888888;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Khu vực nút */
+.account-menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding-top: 20px;
+}
+
+/* Nút đăng nhập và đăng ký */
+.account-login-btn,
+.account-register-btn {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 10px 15px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all .2s ease;
+}
+
+/* Đăng nhập */
+.account-login-btn {
+    background: #c8102e;
+    border: 1px solid #c8102e;
+    color: #ffffff;
+}
+
+.account-login-btn:hover {
+    background: #a80b25;
+    border-color: #a80b25;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Đăng ký */
+.account-register-btn {
+    background: #ffffff;
+    border: 1px solid #c8102e;
+    color: #c8102e;
+}
+
+.account-register-btn:hover {
+    background: #fff0f2;
+    border-color: #a80b25;
+    color: #a80b25;
+}
+
+/* Chân dropdown */
+.account-menu-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+
+    border-top: 1px solid #eeeeee;
+
+    text-align: center;
+    color: #888888;
+    font-size: 11px;
+}
+
+.account-menu-footer i {
+    color: #198754;
+    margin-right: 4px;
+}
+
+/* Hiển thị khi rê chuột trên máy tính */
+@media (min-width: 992px) {
+    .account-dropdown:hover > .account-menu {
+        display: block;
+    }
+}
+
+/* Điện thoại và máy tính bảng */
+@media (max-width: 991.98px) {
+    .account-dropdown > .account-menu {
+        width: min(350px, calc(100vw - 24px)) !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+}
+
+/* NÚT TÀI KHOẢN TRÊN HEADER */
+.store-actions .account-trigger {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+}
+
+.store-actions .account-trigger:hover {
+    color: #c8102e;
+}
+
+.store-actions .account-trigger:focus-visible {
+    outline: 2px solid #c8102e;
+    outline-offset: 4px;
+}
+
+/* =====================================
+   NAU BOOKS - ACCOUNT PROFILE DROPDOWN
+===================================== */
+
+.account-profile {
+    position: relative;
+    margin-left: 12px;
+}
+
+.account-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+
+    color: #333;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.account-profile-btn:hover,
+.account-profile.show .account-profile-btn {
+    background: #fff5f6;
+    border-color: #f5d5dc;
+}
+
+.account-avatar {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0f2;
+    color: #c8102e;
+
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.account-profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 90px;
+    max-width: 135px;
+}
+
+.account-profile-info strong {
+    color: #c8102e;
+    font-size: 14px;
+    font-weight: 700;
+
+    max-width: 135px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.account-profile-info small {
+    color: #888;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.account-chevron {
+    color: #888;
+    font-size: 11px;
+    transition: transform .2s ease;
+}
+
+.account-profile.show .account-chevron {
+    transform: rotate(180deg);
+}
+
+/* Dropdown menu */
+.account-dropdown {
+    min-width: 255px;
+    margin-top: 12px !important;
+
+    padding: 8px;
+    border: 1px solid #eee;
+    border-radius: 13px;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,.13);
+}
+
+.account-dropdown-heading {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+}
+
+.account-dropdown-heading strong {
+    color: #c8102e;
+    font-size: 15px;
+}
+
+.account-dropdown-heading small {
+    color: #888;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.account-dropdown .dropdown-item {
+    padding: 11px 12px;
+    border-radius: 7px;
+    color: #444;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.account-dropdown .dropdown-item:hover {
+    background: #fff0f2;
+    color: #c8102e;
+}
+
+.account-logout-btn {
+    width: 100%;
+    padding: 10px;
+
+    border: 1px solid #f1c5cd;
+    border-radius: 8px;
+
+    background: #fff5f6;
+    color: #c8102e;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+.account-logout-btn:hover {
+    background: #c8102e;
+    color: #fff;
+    border-color: #c8102e;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .account-profile-info {
+        display: none;
+    }
+
+    .account-profile-btn {
+        padding: 5px;
+        gap: 4px;
+    }
+
+    .account-avatar {
+        width: 39px;
+        height: 39px;
+    }
+}
+
+/* ==========================================
+   FIX NAU BOOKS ACCOUNT DROPDOWN
+========================================== */
+
+/* Khu vực tài khoản */
+.store-actions .account-profile {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 8px !important;
+}
+
+/* Nút tài khoản */
+.store-actions .account-profile-btn {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 7px 10px !important;
+
+    white-space: nowrap !important;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+}
+
+/* Avatar */
+.store-actions .account-avatar {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+}
+
+/* Tên và mô tả */
+.store-actions .account-profile-info {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+
+    width: auto !important;
+    min-width: 100px !important;
+    max-width: 145px !important;
+}
+
+/* Menu dropdown: không chiếm diện tích Header */
+.store-actions .account-profile .account-dropdown {
+    position: absolute !important;
+
+    top: calc(100% + 8px) !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+
+    display: none;
+    width: 270px !important;
+    min-width: 270px !important;
+    max-width: 300px !important;
+
+    margin: 0 !important;
+    padding: 8px !important;
+
+    background: #fff !important;
+    border: 1px solid #eee !important;
+    border-radius: 12px !important;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,.14) !important;
+    z-index: 1100 !important;
+}
+
+/* Chỉ hiện menu khi nhấn nút */
+.store-actions .account-profile.show > .account-dropdown {
+    display: block !important;
+}
+
+/* Không cho nội dung menu bị xuống dòng bất thường */
+.account-dropdown-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    white-space: normal !important;
+}
+
+.account-dropdown .dropdown-item {
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .store-actions .account-profile-info {
+        display: none !important;
+    }
+
+    .store-actions .account-profile-btn {
+        padding: 5px !important;
+    }
+}
+
+/* NAU BOOKS - PROFILE PAGE */
+
+.profile-page {
+    min-height: 600px;
+}
+
+.profile-page .card {
+    overflow: hidden;
+}
+
+.profile-avatar {
+    width: 95px;
+    height: 95px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #fff0f2;
+    color: #c8102e;
+
+    font-size: 52px;
+}
+
+.profile-page .list-group-item {
+    padding: 14px 18px;
+    border-color: #f1f1f1;
+    color: #555;
+    font-size: 14px;
+}
+
+.profile-page .list-group-item:hover {
+    background: #fff5f6;
+    color: #c8102e;
+}
+
+.profile-page .list-group-item.active {
+    background: #fff5f6;
+    color: #c8102e;
+    border-color: #f1d5da;
+    border-left: 3px solid #c8102e;
+    font-weight: 600;
+}
+
+.profile-page .form-control,
+.profile-page .form-select {
+    min-height: 44px;
+    border-radius: 7px;
+}
+
+.profile-page .form-control:focus,
+.profile-page .form-select:focus {
+    border-color: #c8102e;
+    box-shadow: 0 0 0 .15rem rgba(200,16,46,.12);
+}
+
+/* ==========================================
+   NAU BOOKS - FAHASA STYLE ACCOUNT PAGE
+========================================== */
+
+.nau-account-page {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 20px 55px;
+    color: #333;
+}
+
+.nau-account-heading {
+    margin-bottom: 25px;
+}
+
+.nau-account-heading h2 {
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.nau-account-heading p {
+    color: #777;
+    margin: 0;
+    font-size: 14px;
+}
+
+.nau-account-layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* SIDEBAR */
+
+.nau-account-sidebar {
+    background: #fff;
+    border: 1px solid #e9e9e9;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.nau-member-card {
+    text-align: center;
+    padding: 25px 15px 22px;
+}
+
+.nau-avatar {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 13px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    border: 5px solid #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #999;
+    font-size: 55px;
+}
+
+.nau-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nau-member-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.nau-member-badge {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 20px;
+    background: #f0f0f0;
+    color: #666;
+    font-size: 11px;
+}
+
+.nau-member-card p {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #888;
+}
+
+/* SIDEBAR MENU */
+
+.nau-account-menu {
+    border-top: 1px solid #eee;
+    padding-bottom: 12px;
+}
+
+.nau-menu-title {
+    padding: 15px 17px 9px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #444;
+}
+
+.nau-menu-title i {
+    margin-right: 8px;
+}
+
+.nau-account-menu > a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px 11px 24px;
+    text-decoration: none;
+    color: #666;
+    font-size: 13px;
+    border-left: 3px solid transparent;
+    transition: .2s;
+}
+
+.nau-account-menu > a:hover,
+.nau-account-menu > a.active {
+    background: #fff4f5;
+    color: #c8102e;
+    border-left-color: #c8102e;
+    font-weight: 600;
+}
+
+/* MAIN CONTENT */
+
+.nau-account-content {
+    min-width: 0;
+}
+
+.nau-welcome-banner {
+    min-height: 150px;
+    padding: 27px 32px;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #8f001b, #c8102e 65%, #e34a60);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    margin-bottom: 17px;
+}
+
+.nau-welcome-banner span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: .8;
+}
+
+.nau-welcome-banner h2 {
+    font-size: 25px;
+    font-weight: 750;
+    margin: 10px 0 7px;
+}
+
+.nau-welcome-banner p {
+    font-size: 13px;
+    margin: 0;
+    opacity: .9;
+}
+
+.nau-welcome-banner > i {
+    font-size: 75px;
+    opacity: .2;
+    margin-right: 25px;
+}
+
+/* STATISTICS */
+
+.nau-account-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.nau-stat-card {
+    background: #fff;
+    border: 1px solid #e9e9e9;
+    border-radius: 9px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.nau-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 9px;
+    background: #fff0f2;
+    color: #c8102e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.nau-stat-card span {
+    display: block;
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.nau-stat-card strong {
+    font-size: 14px;
+    color: #333;
+}
+
+/* PROFILE FORM */
+
+.nau-profile-card {
+    background: #fff;
+    border: 1px solid #e9e9e9;
+    border-radius: 9px;
+    padding: 27px 30px;
+}
+
+.nau-profile-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.nau-profile-title h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.nau-profile-title p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+.nau-profile-title > i {
+    color: #c8102e;
+    font-size: 30px;
+}
+
+.nau-form-row {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.nau-form-row > label {
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+}
+
+.nau-form-row label b {
+    color: #c8102e;
+}
+
+.nau-form-row .form-control,
+.nau-form-row .form-select {
+    height: 42px;
+    border-radius: 5px;
+    font-size: 13px;
+    border-color: #ddd;
+}
+
+.nau-form-row .form-control:focus,
+.nau-form-row .form-select:focus {
+    border-color: #c8102e;
+    box-shadow: 0 0 0 3px rgba(200,16,46,.08);
+}
+
+.nau-form-row small {
+    display: block;
+    color: #999;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.nau-profile-actions {
+    padding-left: 160px;
+    margin-top: 24px;
+}
+
+.nau-profile-actions button {
+    background: #c8102e;
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 11px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.nau-profile-actions button:hover {
+    background: #a90020;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .nau-account-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .nau-profile-card {
+        padding: 22px 18px;
+    }
+
+    .nau-form-row {
+        grid-template-columns: 115px minmax(0, 1fr);
+    }
+
+    .nau-profile-actions {
+        padding-left: 130px;
+    }
+}
+
+@media (max-width: 650px) {
+    .nau-account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .nau-account-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .nau-form-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .nau-profile-actions {
+        padding-left: 0;
+    }
+
+    .nau-welcome-banner {
+        padding: 22px;
+    }
+
+    .nau-welcome-banner h2 {
+        font-size: 20px;
+    }
+
+    .nau-welcome-banner > i {
+        font-size: 45px;
+        margin-right: 0;
+    }
+}
+
+/* =====================================
+   NAU BOOKS - FAHASA STYLE HEADER ACCOUNT
+===================================== */
+
+.nau-header-account {
+    position: relative !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 8px !important;
+}
+
+/* Nút tài khoản */
+.nau-header-account-btn {
+    width: 76px;
+    min-height: 68px;
+    padding: 5px 3px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    border: none;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+
+    transition: color .2s ease;
+}
+
+.nau-header-account-btn:hover,
+.nau-header-account.show .nau-header-account-btn {
+    color: #c8102e;
+}
+
+/* Biểu tượng người dùng */
+.nau-header-account-icon {
+    font-size: 24px;
+    line-height: 1.2;
+    color: #777;
+}
+
+.nau-header-account-btn:hover .nau-header-account-icon {
+    color: #c8102e;
+}
+
+/* Tên khách hàng */
+.nau-header-account-name {
+    display: block;
+    max-width: 100px;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Menu thả xuống */
+.nau-header-account-menu {
+    position: absolute !important;
+    top: calc(100% + 5px) !important;
+    right: 0 !important;
+    left: auto !important;
+
+    width: 260px;
+    padding: 8px;
+
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fff;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.13);
+    z-index: 1100;
+}
+
+.nau-account-menu-user {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+}
+
+.nau-account-menu-user strong {
+    color: #333;
+    font-size: 14px;
+}
+
+.nau-account-menu-user small {
+    color: #888;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.nau-header-account-menu .dropdown-item {
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #555;
+}
+
+.nau-header-account-menu .dropdown-item:hover {
+    background: #fff2f4;
+    color: #c8102e;
+}
+
+.account-list-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.account-list-card:last-child {
+    border-bottom: 0;
+}
+
+.account-notification-unread {
+    background: #fff8f8;
+    padding-left: 12px;
+    padding-right: 12px;
+    border-radius: 7px;
+}
+
+.favorite-book-card {
+    display: flex;
+    gap: 14px;
+    height: 100%;
+    padding: 14px;
+    border: 1px solid #e9e9e9;
+    border-radius: 8px;
+}
+
+.favorite-book-image {
+    flex: 0 0 95px;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f7f7;
+}
+
+.favorite-book-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.favorite-book-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.favorite-book-title {
+    color: #333;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.favorite-book-title:hover {
+    color: #c8102e;
+}
+
+@media (max-width: 650px) {
+    .account-list-card {
+        flex-direction: column;
+    }
+
+    .account-list-card > .d-flex {
+        width: 100%;
+    }
+
+    .favorite-book-card {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .favorite-book-image {
+        flex-basis: 78px;
+        height: 112px;
+    }
+}
+
+/* Nút đăng xuất */
+.nau-header-logout {
+    width: 100%;
+    padding: 9px;
+
+    border: 1px solid #e8c5cc;
+    border-radius: 6px;
+
+    background: #fff5f6;
+    color: #c8102e;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nau-header-logout:hover {
+    background: #c8102e;
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nau-header-account {
+        margin: 0 3px !important;
+    }
+
+    .nau-header-account-btn {
+        width: 58px;
+    }
+
+    .nau-header-account-name {
+        max-width: 65px;
+        font-size: 10px;
+    }
+}
+
+/* =====================================
+   NAU BOOKS - NOTIFICATION DROPDOWN
+===================================== */
+
+.nau-notification {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nau-notification-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.nau-notification-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nau-notification-icon > i {
+    font-size: 23px;
+    color: #555;
+}
+
+.nau-notification-icon small {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    background: #c8102e;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.nau-notification-menu {
+    width: 380px;
+    max-width: calc(100vw - 24px);
+    padding: 0;
+    margin-top: 14px !important;
+    border: 1px solid #eee;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .16);
+}
+
+/* HEADER */
+
+.nau-notification-header {
+    min-height: 58px;
+    padding: 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+}
+
+.nau-notification-header > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #222;
+    font-size: 15px;
+}
+
+.nau-notification-header > div i {
+    color: #c8102e;
+}
+
+.nau-notification-mark {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #1683d8;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.nau-notification-mark:hover {
+    text-decoration: underline;
+}
+
+/* LIST */
+
+.nau-notification-list {
+    max-height: 370px;
+    overflow-y: auto;
+}
+
+.nau-notification-item {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #f1f1f1;
+    transition: background .2s;
+}
+
+.nau-notification-item:hover {
+    background: #f8f9fa;
+    color: #333;
+}
+
+.nau-notification-item.unread {
+    background: #fff9fa;
+}
+
+.nau-notification-avatar {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e9e5ff;
+    color: #6652cc;
+    font-size: 17px;
+}
+
+.nau-notification-avatar.promotion {
+    background: #fff0d9;
+    color: #e99a20;
+}
+
+.nau-notification-avatar.order {
+    background: #e1f1ff;
+    color: #2385c9;
+}
+
+.nau-notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.nau-notification-title {
+    margin-bottom: 4px;
+    color: #222;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.nau-notification-content p {
+    margin: 0 0 6px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.nau-notification-content small {
+    color: #999;
+    font-size: 11px;
+}
+
+.nau-notification-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #c8102e;
+}
+
+.nau-notification-item:not(.unread) .nau-notification-dot {
+    display: none;
+}
+
+/* FOOTER */
+
+.nau-notification-footer {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #fff;
+    color: #1683d8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nau-notification-footer:hover {
+    background: #f8f9fa;
+    color: #c8102e;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 575px) {
+    .nau-notification-menu {
+        position: fixed !important;
+        top: 75px !important;
+        right: 10px !important;
+        left: auto !important;
+        width: calc(100vw - 20px);
+        transform: none !important;
+        margin: 0 !important;
+    }
+}
+
+/* Independent right-side hero carousel and custom slide indicators */
+
+.main-slider .carousel-indicators,
+.side-banner-carousel .carousel-indicators {
+    align-items: center;
+    gap: 5px;
+}
+
+.main-slider .carousel-indicators button {
+    width: 8px;
+    height: 8px;
+    margin: 0 2px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    opacity: .9;
+    transition: width .25s ease, border-radius .25s ease, background-color .25s ease;
+}
+
+.main-slider .carousel-indicators button.active {
+    width: 28px;
+    border-radius: 999px;
+    background: var(--red);
+    opacity: 1;
+}
+
+.side-banner-carousel {
+    position: relative;
+    width: 100%;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #e8e8e8;
+}
+
+.side-banner-carousel .carousel-inner,
+.side-banner-carousel .carousel-item,
+.side-banner-stack {
+    width: 100%;
+    height: 100%;
+}
+
+.side-banner-stack {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.side-banner-carousel .side-banner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #e8e8e8;
+}
+
+.side-banner-carousel .side-banner > a,
+.side-banner-carousel .side-banner picture,
+.side-banner-carousel .side-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.side-banner-carousel .side-banner img {
+    object-fit: cover;
+    object-position: center;
+}
+
+.side-banner-carousel .carousel-control-prev,
+.side-banner-carousel .carousel-control-next {
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    margin: 0 8px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
+    opacity: .95;
+}
+
+.side-banner-carousel .carousel-control-prev-icon,
+.side-banner-carousel .carousel-control-next-icon {
+    width: 13px;
+    height: 13px;
+    filter: invert(1);
+}
+
+.side-banner-carousel .carousel-indicators {
+    margin-bottom: 5px;
+}
+
+.side-banner-carousel .carousel-indicators button {
+    width: 7px;
+    height: 7px;
+    margin: 0 2px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    opacity: .9;
+    transition: width .25s ease, border-radius .25s ease, background-color .25s ease;
+}
+
+.side-banner-carousel .carousel-indicators button.active {
+    width: 21px;
+    border-radius: 999px;
+    background: var(--red);
+    opacity: 1;
+}
+
+@media (max-width: 992px) {
+    .side-banner-carousel {
+        height: auto;
+        aspect-ratio: 1.31 / 1;
+    }
+}
+
+@media (max-width: 576px) {
+    .side-banner-stack {
+        gap: 7px;
+    }
+
+    .main-slider .carousel-indicators {
+        margin-bottom: 7px;
+    }
+}
+
+/* BOOK DETAILS */
+
+.book-detail-page {
+    max-width: 1240px;
+    padding-top: 18px;
+    padding-bottom: 48px;
+}
+
+.book-detail-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+.book-detail-breadcrumb a:hover,
+.book-detail-category,
+.book-rating-link:hover {
+    color: var(--red);
+}
+
+.book-detail-breadcrumb i {
+    color: #aaa;
+    font-size: 10px;
+}
+
+.book-gallery-card,
+.book-purchase-card,
+.book-detail-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(34, 34, 34, .045);
+}
+
+.book-gallery-card {
+    padding: 18px;
+}
+
+.book-main-image {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 360px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 9px;
+    background: #fff;
+    cursor: zoom-in;
+}
+
+.book-main-image img {
+    display: block;
+    width: 100%;
+    max-height: 540px;
+    object-fit: contain;
+}
+
+.book-main-image > span {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .9);
+    color: #555;
+    font-size: 12px;
+}
+
+.book-image-thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.book-detail-thumb {
+    width: 62px;
+    height: 74px;
+    padding: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.book-detail-thumb:hover,
+.book-detail-thumb:focus-visible {
+    border-color: var(--red);
+}
+
+.book-detail-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.book-purchase-card {
+    padding: 26px;
+}
+
+.book-detail-category {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.book-detail-title {
+    margin: 0 0 15px;
+    color: #292929;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.book-detail-meta {
+    display: grid;
+    gap: 7px;
+    color: #555;
+    font-size: 14px;
+}
+
+.book-detail-meta strong {
+    color: #333;
+}
+
+.book-rating-link {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+    color: #555;
+    font-size: 13px;
+}
+
+.book-rating-stars {
+    color: #f0a000;
+    white-space: nowrap;
+}
+
+.book-detail-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 20px;
+}
+
+.book-detail-price strong {
+    color: var(--red);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.book-detail-price del {
+    color: #999;
+    font-size: 15px;
+}
+
+.book-detail-discount {
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: #fff0f2;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.book-stock-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.book-stock-status.in-stock {
+    color: #198754;
+}
+
+.book-stock-status.out-of-stock {
+    color: #777;
+}
+
+.book-delivery-note {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 7px;
+    background: #f8f8f8;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.book-delivery-note i {
+    color: var(--red);
+    font-size: 17px;
+}
+
+.book-purchase-actions {
+    display: grid;
+    grid-template-columns: 90px 1fr 1fr;
+    align-items: end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.book-purchase-actions label {
+    grid-column: 1;
+    align-self: end;
+    margin-bottom: -2px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.book-quantity {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 44px;
+}
+
+.book-add-button,
+.book-buy-button {
+    grid-row: 2;
+    min-height: 44px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.book-detail-panel {
+    padding: 22px;
+}
+
+.book-detail-panel h2 {
+    margin: 0 0 17px;
+    color: #2e2e2e;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.book-spec-table th,
+.book-spec-table td {
+    padding: 11px 12px;
+    border-color: #eee;
+    font-size: 13px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.book-spec-table th {
+    width: 38%;
+    background: #fafafa;
+    color: #555;
+    font-weight: 600;
+}
+
+.book-description-panel {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 24px 0 0;
+    padding: 26px;
+}
+
+.book-description-title {
+    margin: 0 0 14px;
+    color: #333;
+    font-size: clamp(17px, 1.8vw, 21px);
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.book-description-content {
+    max-width: 100%;
+    color: #4a4a4a;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    transition: max-height .32s ease;
+}
+
+.book-description-content p {
+    margin: 0 0 14px;
+}
+
+.book-description-content p:last-child {
+    margin-bottom: 0;
+}
+
+.book-description-content.is-collapsed {
+    max-height: 9.5em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), transparent);
+}
+
+.book-description-content.is-expanded {
+    overflow: visible;
+}
+
+.book-description-toggle {
+    display: block;
+    min-height: 44px;
+    margin: 16px auto 0;
+    padding: 8px 18px;
+    border: 1px solid rgba(201, 28, 44, .24);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--red);
+    font-weight: 700;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.book-description-toggle:hover,
+.book-description-toggle:focus-visible {
+    border-color: var(--red);
+    background: var(--red);
+    color: #fff;
+}
+
+.book-description-toggle[hidden] {
+    display: none;
+}
+
+.book-related-section {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 24px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-description-content,
+    .book-description-toggle {
+        transition: none;
+    }
+}
+
+.book-reviews-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.book-reviews-heading h2 {
+    margin-bottom: 5px;
+}
+
+.book-reviews-heading > i {
+    color: var(--red);
+    font-size: 24px;
+}
+
+.book-rating-distribution {
+    display: grid;
+    gap: 7px;
+    margin: 18px 0;
+}
+
+.book-rating-row {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 9px;
+    color: #666;
+    font-size: 12px;
+}
+
+.book-rating-row > span i {
+    color: #f0a000;
+}
+
+.book-rating-row .progress {
+    height: 8px;
+    background: #eee;
+}
+
+.book-rating-row .progress-bar {
+    background: #f0a000;
+}
+
+.book-review-list {
+    max-height: 440px;
+    overflow-y: auto;
+}
+
+.book-review-item {
+    padding: 13px 0;
+    border-top: 1px solid #eee;
+}
+
+.book-review-item .book-rating-stars {
+    margin: 5px 0;
+    font-size: 12px;
+}
+
+.book-review-item p {
+    color: #555;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.book-review-empty {
+    padding: 22px 10px;
+    color: #888;
+    text-align: center;
+}
+
+.book-review-empty i {
+    color: #c9c9c9;
+    font-size: 28px;
+}
+
+.book-review-empty p {
+    margin: 8px 0 0;
+}
+
+.book-image-modal .modal-content {
+    border: 0;
+    border-radius: 12px;
+}
+
+.book-image-modal .modal-body {
+    text-align: center;
+}
+
+.book-image-modal img {
+    max-height: 78vh;
+    object-fit: contain;
+}
+
+.book-not-found {
+    max-width: 520px;
+    margin: auto;
+    padding: 38px 24px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+}
+
+.book-not-found > i {
+    color: var(--red);
+    font-size: 54px;
+}
+
+@media (max-width: 767.98px) {
+    .book-detail-page {
+        padding-top: 12px;
+    }
+
+    .book-gallery-card {
+        padding: 12px;
+    }
+
+    .book-main-image {
+        min-height: 280px;
+        max-height: 390px;
+    }
+
+    .book-main-image img {
+        max-height: 360px;
+    }
+
+    .book-purchase-card,
+    .book-detail-panel {
+        padding: 18px;
+    }
+
+    .book-description-panel {
+        margin-top: 18px;
+        padding: 18px;
+    }
+
+    .book-purchase-actions {
+        grid-template-columns: 78px 1fr;
+    }
+
+    .book-purchase-actions label {
+        grid-column: 1;
+    }
+
+    .book-quantity {
+        grid-column: 1;
+    }
+
+    .book-add-button {
+        grid-column: 2;
+    }
+
+    .book-buy-button {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+
+    .book-detail-price strong {
+        font-size: 24px;
+    }
+
+    .book-related-section {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .book-purchase-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .book-purchase-actions label,
+    .book-quantity,
+    .book-add-button,
+    .book-buy-button {
+        grid-column: 1;
+    }
+
+    .book-purchase-actions label {
+        grid-row: 1;
+    }
+
+    .book-quantity {
+        grid-row: 2;
+    }
+
+    .book-add-button {
+        grid-row: 3;
+    }
+
+    .book-buy-button {
+        grid-row: 4;
+    }
+}

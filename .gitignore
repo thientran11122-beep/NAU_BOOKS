@@ -1,0 +1,32 @@
+
+# Build output
+bin/
+obj/
+.vs/
+
+# Visual Studio
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Local configuration and secrets
+appsettings.Development.json
+secrets.json
+
+# Database backups
+_backups/
+*.bak
+*.dump
+
+# Temporary files
+*.tmp
+*.temp
+
+# Operating system
+Thumbs.db
+.DS_Store

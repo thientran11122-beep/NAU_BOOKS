@@ -1,0 +1,193 @@
+@model NAU_BOOKS.Web.ViewModels.CartViewModel
+
+@{
+    ViewData["Title"] = T["Cart.Title"];
+}
+
+<section class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h1 class="h3 fw-bold mb-1">@T["Cart.YourCart"]</h1>
+            <p class="text-muted mb-0">
+                @T["Cart.QuantityInCart", Model.TotalQuantity]
+            </p>
+        </div>
+
+        <a asp-controller="Books" asp-action="Index"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> @T["Cart.ContinueShopping"]
+        </a>
+    </div>
+
+    @if (TempData["CartSuccess"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["CartSuccess"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["CartError"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["CartError"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Items == null || !Model.Items.Any())
+    {
+        <div class="text-center bg-light rounded-4 py-5 px-3">
+            <i class="bi bi-cart-x display-1 text-secondary"></i>
+            <h2 class="h4 fw-bold mt-3">@T["Cart.Empty"]</h2>
+            <p class="text-muted">@T["Cart.EmptyMessage"]</p>
+            <a asp-controller="Books" asp-action="Index"
+               class="btn btn-danger px-4">
+                @T["Cart.ExploreBooks"]
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-0">
+                        @foreach (var item in Model.Items)
+                        {
+                            var imageUrl = string.IsNullOrWhiteSpace(item.ImageUrl)
+                                ? Url.Content("~/assets/naubooks-logo.png")
+                                : item.ImageUrl;
+
+                            <div class="cart-product p-3 p-md-4">
+                                <div class="row align-items-center g-3">
+                                    <div class="col-3 col-md-2">
+                                        <img src="@imageUrl"
+                                             alt="@item.Title"
+                                             class="img-fluid rounded"
+                                             style="width:100%; height:120px; object-fit:contain;" />
+                                    </div>
+
+                                    <div class="col-9 col-md-4">
+                                        <h2 class="h6 fw-bold mb-1">@item.Title</h2>
+                                        <p class="small text-muted mb-2">
+                                            @T["Product.Author"]: @item.Author
+                                        </p>
+                                        <div class="fw-bold text-danger">
+                                            @item.Price.ToString("N0") đ
+                                        </div>
+                                        @if (item.IsFlashSale)
+                                        {
+                                            <small class="badge text-bg-danger">FLASH SALE</small>
+                                            @if (item.RemainingFlashSaleQuantity is int remaining)
+                                            {
+                                                <small class="d-block text-muted">
+                                                    @T["FlashSale.Remaining", remaining]
+                                                </small>
+                                            }
+                                        }
+                                        @if (item.OriginalPrice > item.Price)
+                                        {
+                                            <del class="small text-muted">
+                                                @item.OriginalPrice.ToString("N0") đ
+                                            </del>
+                                        }
+                                    </div>
+
+                                    <div class="col-6 col-md-3">
+                                        <form asp-controller="Cart" asp-action="Update" method="post"
+                                              class="d-flex align-items-center gap-2">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="bookId" value="@item.BookId" />
+
+                                            <input type="number"
+                                                   name="quantity"
+                                                   value="@item.Quantity"
+                                                   min="1"
+                                                   max="@item.Stock"
+                                                   class="form-control form-control-sm"
+                                                   style="max-width:85px;" />
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    title="@T["Cart.UpdateQuantity"]">
+                                                <i class="bi bi-arrow-repeat"></i>
+                                            </button>
+                                        </form>
+                                        <small class="text-muted">
+                                            @T["Cart.Stock", item.Stock]
+                                        </small>
+                                    </div>
+
+                                    <div class="col-6 col-md-3 text-end">
+                                        <div class="fw-bold mb-2">
+                                            @item.Subtotal.ToString("N0") đ
+                                        </div>
+
+                                        <form asp-controller="Cart" asp-action="Remove" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="bookId" value="@item.BookId" />
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-secondary"
+                                                    onclick="return confirm('@T["Cart.ConfirmRemove"]')">
+                                                <i class="bi bi-trash"></i> @T["Common.Remove"]
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-3">
+                    <form asp-controller="Cart" asp-action="Clear" method="post"
+                          onsubmit="return confirm('@T["Cart.ConfirmClear"]')">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-link text-danger text-decoration-none">
+                            <i class="bi bi-trash"></i> @T["Cart.Clear"]
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 fw-bold mb-4">@T["Cart.OrderSummary"]</h2>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">@T["Cart.TotalQuantity"]</span>
+                            <strong>@T["Common.ProductCount", Model.TotalQuantity]</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">@T["Cart.Subtotal"]</span>
+                            <strong>@Model.TotalPrice.ToString("N0") đ</strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="fw-bold">@T["Cart.Total"]</span>
+                            <span class="h4 fw-bold text-danger mb-0">
+                                @Model.TotalPrice.ToString("N0") đ
+                            </span>
+                        </div>
+
+<a asp-controller="Checkout"
+   asp-action="Index"
+   class="btn btn-danger w-100 py-2">
+    <i class="bi bi-credit-card me-2"></i>
+    @T["Cart.Checkout"]
+</a>
+
+                        <p class="small text-muted text-center mt-3 mb-0">
+                            @T["Cart.PaymentNote"]
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</section>

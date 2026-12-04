@@ -1,0 +1,28 @@
+@model NAU_BOOKS.Web.ViewModels.ChristmasHomeViewModel
+
+@{
+    ViewData["Title"] = "Xem trước chiến dịch Giáng Sinh";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/christmas.css"
+          asp-append-version="true" />
+}
+
+<div class="page-heading christmas-admin-heading">
+    <div>
+        <h1>Xem trước chiến dịch</h1>
+        <p>Đây là nội dung dựng từ dữ liệu hiện tại, chưa xét thời gian công khai.</p>
+    </div>
+    <a asp-area="Admin" asp-controller="Christmas" asp-action="Edit"
+       asp-route-id="@Model.CampaignId" class="btn btn-outline-danger">
+        Chỉnh sửa chiến dịch
+    </a>
+</div>
+
+<partial name="~/Views/Home/_ChristmasSection.cshtml" model="Model" />
+
+@section Scripts {
+    <script src="~/js/christmas.js" asp-append-version="true"></script>
+}

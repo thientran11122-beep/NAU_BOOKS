@@ -1,0 +1,79 @@
+
+<div class="nau-chat-widget" id="nauChatWidget"
+     data-required-name="@T["Chat.RequiredName"]"
+     data-history-error="@T["Chat.HistoryError"]"
+     data-signalr-error="@T["Chat.SignalRError"]"
+     data-start-error="@T["Chat.StartError"]"
+     data-connection-error="@T["Chat.ConnectionError"]"
+     data-send-error="@T["Chat.SendError"]">
+
+    <section class="nau-chat-panel" id="nauChatPanel"
+             aria-label="@T["Chat.Panel"]">
+
+        <header class="nau-chat-header">
+            <img src="~/images/chatbot-logo.webp"
+                 class="nau-chat-avatar"
+                 alt="@T["Chat.Assistant"]" />
+
+            <div class="nau-chat-header-info">
+                <strong>@T["Chat.Assistant"]</strong>
+                <small>● @T["Chat.Welcome"]</small>
+            </div>
+
+            <div class="nau-chat-header-actions">
+                <button type="button" class="nau-chat-minimize"
+                        id="nauChatMinimize" aria-label="@T["Chat.Minimize"]">
+                    &minus;
+                </button>
+                <button type="button" class="nau-chat-close"
+                        id="nauChatClose" aria-label="@T["Common.Close"]">
+                    &times;
+                </button>
+            </div>
+        </header>
+
+        <div class="nau-chat-messages" id="nauChatMessages">
+            <div class="nau-chat-welcome">
+                <strong>@T["Chat.Greeting"] 👋</strong><br />
+                @T["Chat.Welcome"]
+                @T["Chat.HelpPrompt"]
+            </div>
+        </div>
+
+        <form class="nau-chat-start" id="nauChatStart">
+            <input id="nauChatName" maxlength="100"
+                   placeholder="@T["Chat.Name"]" required />
+
+            <input id="nauChatEmail" type="email"
+                   maxlength="150" placeholder="@T["Chat.EmailOptional"]" />
+
+            <input id="nauChatPhone" type="tel"
+                   maxlength="20" placeholder="@T["Chat.PhoneOptional"]" />
+
+            <button type="submit">@T["Chat.Start"]</button>
+        </form>
+
+        <form class="nau-chat-form nau-chat-hidden" id="nauChatForm">
+            <div class="nau-chat-input-row">
+                <input id="nauChatInput" class="nau-chat-input"
+                       maxlength="2000"
+                       placeholder="@T["Chat.MessagePlaceholder"]" autocomplete="off" />
+
+                <button class="nau-chat-send" type="submit"
+                        aria-label="@T["Chat.Send"]">
+                    <i class="bi bi-send-fill"></i>
+                </button>
+            </div>
+            <small>@T["Chat.Tagline"]</small>
+        </form>
+
+    </section>
+
+    <button type="button" class="nau-chat-toggle"
+            id="nauChatToggle"
+            aria-label="@T["Chat.Open"]"
+            aria-expanded="false">
+        <img src="~/images/chatbot-logo.webp" alt="@T["Chat.Assistant"]" />
+    </button>
+
+</div>

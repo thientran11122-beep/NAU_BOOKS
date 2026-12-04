@@ -1,0 +1,65 @@
+@model NAU_BOOKS.Web.ViewModels.BookCatalogViewModel
+
+@{
+    ViewData["Title"] = T["Books.Title"];
+}
+
+<section class="store-section container">
+    <div class="store-section-heading">
+        <h1 class="h3 mb-0">@T["Books.StoreTitle"]</h1>
+        <span class="text-muted">@Model.TotalItems @T["Common.Products"]</span>
+    </div>
+
+    @if (ViewData["CatalogError"] is string catalogError)
+    {
+        <div class="alert alert-warning">@catalogError</div>
+    }
+
+    <form asp-controller="Books" asp-action="Index" method="get" class="row g-2 mb-4">
+        <div class="col-md-6">
+            <label for="keyword" class="visually-hidden">@T["Common.Keyword"]</label>
+            <input id="keyword" name="keyword" value="@Model.Keyword" class="form-control" placeholder="@T["Books.SearchPlaceholder"]" />
+        </div>
+        <div class="col-md-4">
+            <label for="categoryId" class="visually-hidden">@T["Home.Categories"]</label>
+            <select id="categoryId" name="categoryId" class="form-select">
+                <option value="">@T["Books.AllCategories"]</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id" selected="@(Model.CategoryId == category.Id ? "selected" : null)">@category.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-danger"><i class="bi bi-search"></i> @T["Books.Search"]</button>
+        </div>
+    </form>
+
+    @if (Model.Books.Count > 0)
+    {
+        <div class="product-grid">
+            @foreach (var book in Model.Books)
+            {
+                <partial name="_BookCard" model="book" />
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light border">@T["Books.NoResults"]</div>
+    }
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4" aria-label="@T["Common.ProductPagination"]">
+            <ul class="pagination justify-content-center">
+                @for (var pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+                {
+                    <li class="page-item @(pageNumber == Model.Page ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-categoryId="@Model.CategoryId" asp-route-page="@pageNumber">@pageNumber</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</section>

@@ -1,0 +1,255 @@
+@model NAU_BOOKS.Web.Areas.Admin.Models.SiteSettingsEditViewModel
+
+@{
+    ViewData["Title"] = "Cài đặt hệ thống";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/admin-settings.css"
+          asp-append-version="true" />
+}
+
+<div class="page-heading settings-page-heading">
+    <div>
+        <h1>Cài đặt hệ thống</h1>
+        <p>Quản lý thương hiệu, thông tin liên hệ và vận hành website.</p>
+    </div>
+    <span class="settings-heading-icon"><i class="bi bi-gear-wide-connected"></i></span>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@success
+        <button type="button" class="btn-close" data-bs-dismiss="alert"
+                aria-label="Đóng"></button>
+    </div>
+}
+
+<form asp-area="Admin"
+      asp-controller="Settings"
+      asp-action="Index"
+      method="post"
+      enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="settings-maintenance-card">
+        <div class="settings-maintenance-copy">
+            <span class="settings-section-icon"><i class="bi bi-cone-striped"></i></span>
+            <div>
+                <strong>Chế độ bảo trì website</strong>
+                <p class="mb-0">Khi bật, khách truy cập sẽ thấy trang bảo trì; Admin vẫn có thể đăng nhập và quản trị.</p>
+            </div>
+        </div>
+        <div class="form-check form-switch">
+            <input asp-for="MaintenanceMode" class="form-check-input" role="switch" />
+            <label asp-for="MaintenanceMode" class="form-check-label fw-semibold">
+                Bật bảo trì
+            </label>
+        </div>
+    </div>
+
+    <div class="settings-grid">
+        <section class="admin-card settings-card">
+            <div class="settings-card-heading">
+                <span class="settings-section-icon"><i class="bi bi-globe2"></i></span>
+                <div>
+                    <h2>Thông tin website</h2>
+                    <p>Tên thương hiệu và nội dung nhận diện.</p>
+                </div>
+            </div>
+
+            <div class="settings-form-grid">
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="WebsiteName" class="form-label">Tên website</label>
+                    <input asp-for="WebsiteName" class="form-control" />
+                    <span asp-validation-for="WebsiteName" class="text-danger"></span>
+                </div>
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="Slogan" class="form-label">Slogan</label>
+                    <input asp-for="Slogan" class="form-control" placeholder="Tri thức lan tỏa" />
+                    <span asp-validation-for="Slogan" class="text-danger"></span>
+                </div>
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="Description" class="form-label">Mô tả website</label>
+                    <textarea asp-for="Description" class="form-control" rows="3"
+                              placeholder="Mô tả ngắn về NAU BOOKS"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="settings-field">
+                    <label asp-for="LogoFile" class="form-label">Logo</label>
+                    <input asp-for="LogoFile" type="file" class="form-control"
+                           accept=".jpg,.jpeg,.png,.webp" data-preview-target="logoPreview" />
+                    <small class="form-text">JPG, PNG, WEBP · tối đa 2 MB</small>
+                    <span asp-validation-for="LogoFile" class="text-danger"></span>
+                    <div class="settings-image-preview">
+                        @if (!string.IsNullOrWhiteSpace(Model.LogoUrl))
+                        {
+                            <img id="logoPreview" src="@Model.LogoUrl" alt="Logo hiện tại" />
+                        }
+                        else
+                        {
+                            <img id="logoPreview" alt="Xem trước logo" hidden />
+                            <span id="logoPreviewEmpty">Chưa tải logo</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="settings-field">
+                    <label asp-for="FaviconFile" class="form-label">Favicon</label>
+                    <input asp-for="FaviconFile" type="file" class="form-control"
+                           accept=".ico,.png,.webp" data-preview-target="faviconPreview" />
+                    <small class="form-text">ICO, PNG, WEBP · tối đa 2 MB</small>
+                    <span asp-validation-for="FaviconFile" class="text-danger"></span>
+                    <div class="settings-image-preview settings-favicon-preview">
+                        @if (!string.IsNullOrWhiteSpace(Model.FaviconUrl))
+                        {
+                            <img id="faviconPreview" src="@Model.FaviconUrl" alt="Favicon hiện tại" />
+                        }
+                        else
+                        {
+                            <img id="faviconPreview" alt="Xem trước favicon" hidden />
+                            <span id="faviconPreviewEmpty">Chưa tải favicon</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-card settings-card">
+            <div class="settings-card-heading">
+                <span class="settings-section-icon"><i class="bi bi-telephone"></i></span>
+                <div>
+                    <h2>Thông tin liên hệ</h2>
+                    <p>Các kênh để khách hàng kết nối với nhà sách.</p>
+                </div>
+            </div>
+
+            <div class="settings-form-grid">
+                <div class="settings-field">
+                    <label asp-for="Hotline" class="form-label">Hotline</label>
+                    <input asp-for="Hotline" class="form-control" type="tel" />
+                    <span asp-validation-for="Hotline" class="text-danger"></span>
+                </div>
+                <div class="settings-field">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" type="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="Address" class="form-label">Địa chỉ</label>
+                    <input asp-for="Address" class="form-control" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="WorkingHours" class="form-label">Giờ làm việc</label>
+                    <input asp-for="WorkingHours" class="form-control"
+                           placeholder="Thứ 2 - Thứ 7: 08:00 - 17:00" />
+                    <span asp-validation-for="WorkingHours" class="text-danger"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-card settings-card">
+            <div class="settings-card-heading">
+                <span class="settings-section-icon"><i class="bi bi-share"></i></span>
+                <div>
+                    <h2>Mạng xã hội</h2>
+                    <p>Chỉ chấp nhận liên kết HTTPS an toàn.</p>
+                </div>
+            </div>
+
+            <div class="settings-form-grid">
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="FacebookUrl" class="form-label">
+                        <i class="bi bi-facebook text-primary me-1"></i>Facebook
+                    </label>
+                    <input asp-for="FacebookUrl" class="form-control" type="url"
+                           placeholder="https://facebook.com/..." />
+                    <span asp-validation-for="FacebookUrl" class="text-danger"></span>
+                </div>
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="ZaloUrl" class="form-label">
+                        <i class="bi bi-chat-dots text-primary me-1"></i>Zalo
+                    </label>
+                    <input asp-for="ZaloUrl" class="form-control" type="url"
+                           placeholder="https://zalo.me/..." />
+                    <span asp-validation-for="ZaloUrl" class="text-danger"></span>
+                </div>
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="TikTokUrl" class="form-label">
+                        <i class="bi bi-tiktok me-1"></i>TikTok
+                    </label>
+                    <input asp-for="TikTokUrl" class="form-control" type="url"
+                           placeholder="https://tiktok.com/..." />
+                    <span asp-validation-for="TikTokUrl" class="text-danger"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-card settings-card">
+            <div class="settings-card-heading">
+                <span class="settings-section-icon"><i class="bi bi-truck"></i></span>
+                <div>
+                    <h2>Vận chuyển & chân trang</h2>
+                    <p>Thiết lập giá trị vận hành và nội dung cuối trang.</p>
+                </div>
+            </div>
+
+            <div class="settings-form-grid">
+                <div class="settings-field">
+                    <label asp-for="ShippingFee" class="form-label">Phí vận chuyển (₫)</label>
+                    <input asp-for="ShippingFee" class="form-control" type="number"
+                           min="0" max="100000000" step="1000" />
+                    <span asp-validation-for="ShippingFee" class="text-danger"></span>
+                </div>
+                <div class="settings-field">
+                    <label asp-for="MinimumOrderValue" class="form-label">Đơn hàng tối thiểu (₫)</label>
+                    <input asp-for="MinimumOrderValue" class="form-control" type="number"
+                           min="0" max="1000000000" step="1000" />
+                    <span asp-validation-for="MinimumOrderValue" class="text-danger"></span>
+                </div>
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="FooterText" class="form-label">Thông tin chân trang</label>
+                    <textarea asp-for="FooterText" class="form-control" rows="4"
+                              placeholder="Nội dung giới thiệu hoặc bản quyền hiển thị cuối trang"></textarea>
+                    <span asp-validation-for="FooterText" class="text-danger"></span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="settings-save-bar">
+        <span><i class="bi bi-shield-check me-1"></i>Chỉ Admin có quyền thay đổi cài đặt.</span>
+        <button type="submit" class="btn btn-admin-primary px-4">
+            <i class="bi bi-floppy me-1"></i>Lưu cài đặt
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll("[data-preview-target]").forEach(input => {
+            input.addEventListener("change", () => {
+                const file = input.files?.[0];
+                const image = document.getElementById(input.dataset.previewTarget);
+                if (!file || !image) return;
+
+                const empty = document.getElementById(`${image.id}Empty`);
+
+                if (image.dataset.previewUrl) {
+                    URL.revokeObjectURL(image.dataset.previewUrl);
+                }
+
+                image.dataset.previewUrl = URL.createObjectURL(file);
+                image.src = image.dataset.previewUrl;
+                image.hidden = false;
+                if (empty) empty.hidden = true;
+            });
+        });
+    </script>
+}

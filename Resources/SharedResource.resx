@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Maintenance.Title" xml:space="preserve"><value>Bảo trì</value></data>
+  <data name="Maintenance.Message" xml:space="preserve"><value>Chúng tôi đang nâng cấp hệ thống. Vui lòng quay lại sau.</value></data>
+  <data name="Language.Current" xml:space="preserve"><value>Tiếng Việt</value></data>
+  <data name="Language.Select" xml:space="preserve"><value>Chọn ngôn ngữ</value></data>
+  <data name="Language.Vietnamese" xml:space="preserve"><value>Tiếng Việt</value></data>
+  <data name="Language.English" xml:space="preserve"><value>English</value></data>
+  <data name="Language.Chinese" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Language.Korean" xml:space="preserve"><value>한국어</value></data>
+  <data name="Header.CategoryMenu" xml:space="preserve"><value>Danh mục sách</value></data>
+  <data name="Header.SearchPlaceholder" xml:space="preserve"><value>Tìm kiếm tựa sách, tác giả...</value></data>
+  <data name="Header.SearchBooks" xml:space="preserve"><value>Tìm kiếm sách</value></data>
+  <data name="Header.Notifications" xml:space="preserve"><value>Thông báo</value></data>
+  <data name="Header.NotificationCount" xml:space="preserve"><value>Thông báo ({0})</value></data>
+  <data name="Header.MarkAllRead" xml:space="preserve"><value>Đánh dấu đã đọc</value></data>
+  <data name="Header.NoNotifications" xml:space="preserve"><value>Bạn chưa có thông báo mới.</value></data>
+  <data name="Header.ViewAllNotifications" xml:space="preserve"><value>Xem tất cả thông báo</value></data>
+  <data name="Header.Cart" xml:space="preserve"><value>Giỏ hàng</value></data>
+  <data name="Header.CartAccessible" xml:space="preserve"><value>Giỏ hàng, {0} sản phẩm</value></data>
+  <data name="Header.Account" xml:space="preserve"><value>Tài khoản</value></data>
+  <data name="Header.Profile" xml:space="preserve"><value>Hồ sơ cá nhân</value></data>
+  <data name="Header.AddressBook" xml:space="preserve"><value>Sổ địa chỉ</value></data>
+  <data name="Header.MyOrders" xml:space="preserve"><value>Đơn hàng của tôi</value></data>
+  <data name="Header.Favorites" xml:space="preserve"><value>Sách yêu thích</value></data>
+  <data name="Header.Vouchers" xml:space="preserve"><value>Ví voucher</value></data>
+  <data name="Header.ChangePassword" xml:space="preserve"><value>Đổi mật khẩu</value></data>
+  <data name="Header.Invoice" xml:space="preserve"><value>Thông tin xuất hóa đơn</value></data>
+  <data name="Header.Logout" xml:space="preserve"><value>Đăng xuất</value></data>
+  <data name="Header.Member" xml:space="preserve"><value>Thành viên NAU BOOKS</value></data>
+  <data name="Header.Login" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="Header.Register" xml:space="preserve"><value>Đăng ký</value></data>
+  <data name="Sidebar.AllCategories" xml:space="preserve"><value>Tất cả danh mục</value></data>
+  <data name="Sidebar.Literature" xml:space="preserve"><value>Văn học</value></data>
+  <data name="Sidebar.Business" xml:space="preserve"><value>Kinh tế - Kinh doanh</value></data>
+  <data name="Sidebar.LifeSkills" xml:space="preserve"><value>Kỹ năng sống</value></data>
+  <data name="Sidebar.Children" xml:space="preserve"><value>Sách thiếu nhi</value></data>
+  <data name="Sidebar.Technology" xml:space="preserve"><value>Công nghệ - Tin học</value></data>
+  <data name="Sidebar.Education" xml:space="preserve"><value>Giáo dục</value></data>
+  <data name="Sidebar.NewBooks" xml:space="preserve"><value>Sách mới phát hành</value></data>
+  <data name="Sidebar.BestSellers" xml:space="preserve"><value>Sách bán chạy</value></data>
+  <data name="Auth.SafeShopping" xml:space="preserve"><value>Mua sắm an toàn cùng NAU BOOKS</value></data>
+  <data name="Auth.WelcomeBack" xml:space="preserve"><value>Chào mừng bạn trở lại!</value></data>
+  <data name="Auth.LoginIntro" xml:space="preserve"><value>Đăng nhập để khám phá thế giới sách tại NAU BOOKS.</value></data>
+  <data name="Auth.EmailOrPhone" xml:space="preserve"><value>Số điện thoại / Email</value></data>
+  <data name="Auth.EnterEmailOrPhone" xml:space="preserve"><value>Nhập số điện thoại hoặc email</value></data>
+  <data name="Auth.Password" xml:space="preserve"><value>Mật khẩu</value></data>
+  <data name="Auth.EnterPassword" xml:space="preserve"><value>Nhập mật khẩu</value></data>
+  <data name="Auth.RememberMe" xml:space="preserve"><value>Ghi nhớ đăng nhập</value></data>
+  <data name="Auth.ForgotPassword" xml:space="preserve"><value>Quên mật khẩu?</value></data>
+  <data name="Auth.NoAccount" xml:space="preserve"><value>Chưa có tài khoản?</value></data>
+  <data name="Auth.RegisterNow" xml:space="preserve"><value>Đăng ký ngay</value></data>
+  <data name="Auth.LoginNow" xml:space="preserve"><value>Đăng nhập ngay</value></data>
+  <data name="Auth.CreateAccount" xml:space="preserve"><value>Tạo tài khoản mới</value></data>
+  <data name="Auth.JoinCommunity" xml:space="preserve"><value>Tham gia cộng đồng yêu sách NAU BOOKS.</value></data>
+  <data name="Auth.FullName" xml:space="preserve"><value>Họ và tên</value></data>
+  <data name="Auth.EnterFullName" xml:space="preserve"><value>Nhập họ và tên</value></data>
+  <data name="Auth.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Auth.EnterEmail" xml:space="preserve"><value>Nhập địa chỉ email</value></data>
+  <data name="Auth.Phone" xml:space="preserve"><value>Số điện thoại</value></data>
+  <data name="Auth.EnterPhone" xml:space="preserve"><value>Nhập số điện thoại</value></data>
+  <data name="Auth.MinimumPassword" xml:space="preserve"><value>Tối thiểu 8 ký tự</value></data>
+  <data name="Auth.ConfirmPassword" xml:space="preserve"><value>Xác nhận mật khẩu</value></data>
+  <data name="Auth.ReenterPassword" xml:space="preserve"><value>Nhập lại mật khẩu</value></data>
+  <data name="Auth.AgreeTerms" xml:space="preserve"><value>Tôi đồng ý với</value></data>
+  <data name="Auth.And" xml:space="preserve"><value>và</value></data>
+  <data name="Auth.Terms" xml:space="preserve"><value>Điều khoản sử dụng</value></data>
+  <data name="Auth.Privacy" xml:space="preserve"><value>Chính sách bảo mật</value></data>
+  <data name="Auth.AlreadyHaveAccount" xml:space="preserve"><value>Đã có tài khoản?</value></data>
+  <data name="Auth.RegisterAccount" xml:space="preserve"><value>Đăng ký tài khoản</value></data>
+  <data name="Auth.BackHome" xml:space="preserve"><value>Quay lại trang chủ</value></data>
+  <data name="Auth.ForgotInstructions" xml:space="preserve"><value>Nhập email bạn đã đăng ký. Chúng tôi sẽ hướng dẫn bạn đặt lại mật khẩu.</value></data>
+  <data name="Auth.EmailAddress" xml:space="preserve"><value>Địa chỉ Email</value></data>
+  <data name="Auth.SendResetInstructions" xml:space="preserve"><value>Gửi hướng dẫn đặt lại mật khẩu</value></data>
+  <data name="Auth.RememberPassword" xml:space="preserve"><value>Đã nhớ mật khẩu?</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>Trang chủ</value></data>
+  <data name="Home.Categories" xml:space="preserve"><value>Danh mục sách</value></data>
+  <data name="Home.ViewAll" xml:space="preserve"><value>Xem tất cả</value></data>
+  <data name="Home.QuickCategories" xml:space="preserve"><value>Danh mục nhanh</value></data>
+  <data name="Home.HolidayFest" xml:space="preserve"><value>Fahasa Holiday Fest</value></data>
+  <data name="Home.CheckInRewards" xml:space="preserve"><value>Điểm Danh Săn Thưởng</value></data>
+  <data name="Home.Computers" xml:space="preserve"><value>Máy Tính</value></data>
+  <data name="Home.GiftCards" xml:space="preserve"><value>Gift Cards</value></data>
+  <data name="Home.Discounts" xml:space="preserve"><value>Mã Giảm Giá</value></data>
+  <data name="Home.Deli" xml:space="preserve"><value>Deli</value></data>
+  <data name="Home.NewProducts" xml:space="preserve"><value>Sản Phẩm Mới</value></data>
+  <data name="Home.Toys" xml:space="preserve"><value>Đồ Chơi</value></data>
+  <data name="Home.ForeignBooks" xml:space="preserve"><value>Foreign Books</value></data>
+  <data name="Home.Manga" xml:space="preserve"><value>Manga</value></data>
+  <data name="Home.BannerNumber" xml:space="preserve"><value>Banner {0}</value></data>
+  <data name="Home.SideBannerGroup" xml:space="preserve"><value>Nhóm banner phụ {0}</value></data>
+  <data name="Home.PreviousBanner" xml:space="preserve"><value>Banner trước</value></data>
+  <data name="Home.NextBanner" xml:space="preserve"><value>Banner tiếp theo</value></data>
+  <data name="Home.PreviousSideBanner" xml:space="preserve"><value>Banner phụ trước</value></data>
+  <data name="Home.NextSideBanner" xml:space="preserve"><value>Banner phụ tiếp theo</value></data>
+  <data name="Home.SideBanners" xml:space="preserve"><value>Banner phụ</value></data>
+  <data name="Home.SideBannerNumber" xml:space="preserve"><value>Banner phụ {0}</value></data>
+  <data name="Home.BestSellers" xml:space="preserve"><value>Sách bán chạy</value></data>
+  <data name="Home.NewBooks" xml:space="preserve"><value>Sách mới</value></data>
+  <data name="Home.FeaturedBooks" xml:space="preserve"><value>Sách nổi bật</value></data>
+  <data name="Home.Promotions" xml:space="preserve"><value>Ưu đãi</value></data>
+  <data name="Home.NoCategories" xml:space="preserve"><value>Chưa có danh mục sách.</value></data>
+  <data name="Home.NoBestSellers" xml:space="preserve"><value>Chưa có dữ liệu sách bán chạy.</value></data>
+  <data name="Home.NoNewBooks" xml:space="preserve"><value>Chưa có sách mới được đánh dấu.</value></data>
+  <data name="Home.NoFeaturedBooks" xml:space="preserve"><value>Chưa có sách nổi bật.</value></data>
+  <data name="Home.MangaWorld" xml:space="preserve"><value>Thế giới Manga</value></data>
+  <data name="Home.ExploreNow" xml:space="preserve"><value>Khám phá ngay</value></data>
+  <data name="Home.PromotionProgram" xml:space="preserve"><value>CHƯƠNG TRÌNH ƯU ĐÃI</value></data>
+  <data name="Home.ReadEveryDay" xml:space="preserve"><value>Đọc sách mỗi ngày</value></data>
+  <data name="Home.GetOffers" xml:space="preserve"><value>Nhận ngàn ưu đãi</value></data>
+  <data name="Home.ShareKnowledge" xml:space="preserve"><value>Cùng NAU BOOKS lan tỏa tri thức.</value></data>
+  <data name="Home.CatalogUnavailable" xml:space="preserve"><value>Hiện chưa thể tải sản phẩm. Vui lòng thử lại sau.</value></data>
+  <data name="Books.Title" xml:space="preserve"><value>Sách tại NAU BOOKS</value></data>
+  <data name="Books.ProductCount" xml:space="preserve"><value>{0} sản phẩm</value></data>
+  <data name="Books.Keyword" xml:space="preserve"><value>Từ khóa</value></data>
+  <data name="Books.SearchPlaceholder" xml:space="preserve"><value>Tìm tựa sách, tác giả hoặc danh mục</value></data>
+  <data name="Books.Category" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="Books.AllCategories" xml:space="preserve"><value>Tất cả danh mục</value></data>
+  <data name="Books.Search" xml:space="preserve"><value>Tìm sách</value></data>
+  <data name="Books.NoResults" xml:space="preserve"><value>Không tìm thấy sách phù hợp.</value></data>
+  <data name="BookDetails.Breadcrumb" xml:space="preserve"><value>Đường dẫn trang</value></data>
+  <data name="BookDetails.ZoomCover" xml:space="preserve"><value>Phóng to ảnh bìa</value></data>
+  <data name="BookDetails.ClickToZoom" xml:space="preserve"><value>Nhấn để phóng to</value></data>
+  <data name="BookDetails.ViewBookImage" xml:space="preserve"><value>Xem ảnh sách</value></data>
+  <data name="BookDetails.Author" xml:space="preserve"><value>Tác giả:</value></data>
+  <data name="BookDetails.Publisher" xml:space="preserve"><value>Nhà xuất bản:</value></data>
+  <data name="BookDetails.ReviewsCount" xml:space="preserve"><value>{0} đánh giá</value></data>
+  <data name="BookDetails.NoReviewsYet" xml:space="preserve"><value>Chưa có đánh giá</value></data>
+  <data name="BookDetails.InStock" xml:space="preserve"><value>Còn hàng ({0})</value></data>
+  <data name="BookDetails.OutOfStock" xml:space="preserve"><value>Tạm hết hàng</value></data>
+  <data name="BookDetails.DeliveryNote" xml:space="preserve"><value>Thông tin nhận hàng được nhập ở bước thanh toán. Trang sản phẩm không ước tính phí vận chuyển.</value></data>
+  <data name="BookDetails.Quantity" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="BookDetails.AddToCart" xml:space="preserve"><value>Thêm vào giỏ hàng</value></data>
+  <data name="BookDetails.BuyNow" xml:space="preserve"><value>Mua ngay</value></data>
+  <data name="BookDetails.OutOfStockMessage" xml:space="preserve"><value>Sản phẩm hiện đã hết hàng</value></data>
+  <data name="BookDetails.Information" xml:space="preserve"><value>Thông tin sách</value></data>
+  <data name="BookDetails.Code" xml:space="preserve"><value>Mã sách</value></data>
+  <data name="BookDetails.Category" xml:space="preserve"><value>Thể loại</value></data>
+  <data name="BookDetails.Description" xml:space="preserve"><value>Mô tả sản phẩm</value></data>
+  <data name="BookDetails.ShowMore" xml:space="preserve"><value>Xem thêm</value></data>
+  <data name="BookDetails.ShowLess" xml:space="preserve"><value>Thu gọn</value></data>
+  <data name="BookDetails.NoDescription" xml:space="preserve"><value>Chưa có mô tả cho sách này.</value></data>
+  <data name="BookDetails.Reviews" xml:space="preserve"><value>Đánh giá sách</value></data>
+  <data name="BookDetails.ReviewCount" xml:space="preserve"><value>{0} lượt đánh giá</value></data>
+  <data name="BookDetails.AverageRating" xml:space="preserve"><value>Trung bình {0}/5</value></data>
+  <data name="BookDetails.WriteReview" xml:space="preserve"><value>Viết đánh giá</value></data>
+  <data name="BookDetails.UpdateReview" xml:space="preserve"><value>Cập nhật đánh giá của bạn</value></data>
+  <data name="BookDetails.Rating" xml:space="preserve"><value>Số sao</value></data>
+  <data name="BookDetails.VeryGood" xml:space="preserve"><value>Rất tốt</value></data>
+  <data name="BookDetails.Good" xml:space="preserve"><value>Tốt</value></data>
+  <data name="BookDetails.Average" xml:space="preserve"><value>Bình thường</value></data>
+  <data name="BookDetails.NotGood" xml:space="preserve"><value>Chưa tốt</value></data>
+  <data name="BookDetails.Dissatisfied" xml:space="preserve"><value>Không hài lòng</value></data>
+  <data name="BookDetails.Comment" xml:space="preserve"><value>Nhận xét</value></data>
+  <data name="BookDetails.ReviewPlaceholder" xml:space="preserve"><value>Chia sẻ trải nghiệm thực tế của bạn</value></data>
+  <data name="BookDetails.SubmitReview" xml:space="preserve"><value>Gửi đánh giá</value></data>
+  <data name="BookDetails.NoReviewsForBook" xml:space="preserve"><value>Chưa có đánh giá cho sách này.</value></data>
+  <data name="BookDetails.RelatedBooks" xml:space="preserve"><value>Sách cùng thể loại</value></data>
+  <data name="Cart.Title" xml:space="preserve"><value>Giỏ hàng</value></data>
+  <data name="Cart.YourCart" xml:space="preserve"><value>Giỏ hàng của bạn</value></data>
+  <data name="Cart.QuantityInCart" xml:space="preserve"><value>Bạn đang có {0} sản phẩm trong giỏ hàng</value></data>
+  <data name="Cart.ContinueShopping" xml:space="preserve"><value>Tiếp tục mua sắm</value></data>
+  <data name="Cart.Empty" xml:space="preserve"><value>Giỏ hàng đang trống</value></data>
+  <data name="Cart.EmptyPrompt" xml:space="preserve"><value>Hãy khám phá những cuốn sách thú vị tại NAU BOOKS.</value></data>
+  <data name="Cart.ExploreBooks" xml:space="preserve"><value>Khám phá sách ngay</value></data>
+  <data name="Cart.RemainingOffers" xml:space="preserve"><value>Còn {0} suất ưu đãi</value></data>
+  <data name="Cart.UpdateQuantity" xml:space="preserve"><value>Cập nhật số lượng</value></data>
+  <data name="Cart.CopiesInStock" xml:space="preserve"><value>Còn {0} cuốn</value></data>
+  <data name="Cart.Remove" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Cart.ConfirmRemove" xml:space="preserve"><value>Bạn có chắc muốn xóa sách này khỏi giỏ hàng?</value></data>
+  <data name="Cart.ClearCart" xml:space="preserve"><value>Xóa toàn bộ giỏ hàng</value></data>
+  <data name="Cart.ConfirmClear" xml:space="preserve"><value>Bạn có chắc muốn xóa toàn bộ giỏ hàng?</value></data>
+  <data name="Cart.OrderSummary" xml:space="preserve"><value>Tóm tắt đơn hàng</value></data>
+  <data name="Cart.TotalQuantity" xml:space="preserve"><value>Tổng số lượng</value></data>
+  <data name="Cart.Items" xml:space="preserve"><value>{0} sản phẩm</value></data>
+  <data name="Cart.Subtotal" xml:space="preserve"><value>Tạm tính</value></data>
+  <data name="Cart.Total" xml:space="preserve"><value>Tổng cộng</value></data>
+  <data name="Cart.Checkout" xml:space="preserve"><value>Tiến hành thanh toán</value></data>
+  <data name="Checkout.Title" xml:space="preserve"><value>Thanh toán</value></data>
+  <data name="Checkout.OrderTitle" xml:space="preserve"><value>Thanh toán đơn hàng</value></data>
+  <data name="Checkout.ShippingInfo" xml:space="preserve"><value>Thông tin nhận hàng</value></data>
+  <data name="Checkout.Recipient" xml:space="preserve"><value>Họ và tên người nhận</value></data>
+  <data name="Checkout.Phone" xml:space="preserve"><value>Số điện thoại</value></data>
+  <data name="Checkout.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Checkout.Province" xml:space="preserve"><value>Tỉnh / Thành phố</value></data>
+  <data name="Checkout.ProvincePlaceholder" xml:space="preserve"><value>Ví dụ: Nghệ An</value></data>
+  <data name="Checkout.Ward" xml:space="preserve"><value>Phường / Xã</value></data>
+  <data name="Checkout.EnterWard" xml:space="preserve"><value>Nhập phường / xã</value></data>
+  <data name="Checkout.Address" xml:space="preserve"><value>Địa chỉ cụ thể</value></data>
+  <data name="Checkout.AddressPlaceholder" xml:space="preserve"><value>Số nhà, tên đường, thôn/xóm...</value></data>
+  <data name="Checkout.Note" xml:space="preserve"><value>Ghi chú đơn hàng</value></data>
+  <data name="Checkout.NotePlaceholder" xml:space="preserve"><value>Ghi chú cho người giao hàng...</value></data>
+  <data name="Checkout.PaymentMethod" xml:space="preserve"><value>Phương thức thanh toán</value></data>
+  <data name="Checkout.COD" xml:space="preserve"><value>Thanh toán khi nhận hàng (COD)</value></data>
+  <data name="Checkout.BankTransfer" xml:space="preserve"><value>Chuyển khoản ngân hàng</value></data>
+  <data name="Checkout.TransferNotice" xml:space="preserve"><value>Chuyển khoản hiện mới ghi nhận phương thức thanh toán, chưa tích hợp cổng thanh toán trực tuyến.</value></data>
+  <data name="Checkout.YourOrder" xml:space="preserve"><value>Đơn hàng của bạn</value></data>
+  <data name="Checkout.Quantity" xml:space="preserve"><value>Số lượng: {0}</value></data>
+  <data name="Checkout.PayableTotal" xml:space="preserve"><value>Tổng thanh toán</value></data>
+  <data name="Checkout.PlaceOrder" xml:space="preserve"><value>XÁC NHẬN ĐẶT HÀNG</value></data>
+  <data name="Checkout.BackToCart" xml:space="preserve"><value>Quay lại giỏ hàng</value></data>
+  <data name="Order.SuccessTitle" xml:space="preserve"><value>Đặt hàng thành công!</value></data>
+  <data name="Order.ThankYou" xml:space="preserve"><value>Cảm ơn bạn đã mua sắm tại NAU BOOKS.</value></data>
+  <data name="Order.Code" xml:space="preserve"><value>Mã đơn hàng:</value></data>
+  <data name="Order.Recipient" xml:space="preserve"><value>Người nhận:</value></data>
+  <data name="Order.Payment" xml:space="preserve"><value>Thanh toán:</value></data>
+  <data name="Order.Status" xml:space="preserve"><value>Trạng thái:</value></data>
+  <data name="Order.Total" xml:space="preserve"><value>Tổng tiền</value></data>
+  <data name="Order.ContinueShopping" xml:space="preserve"><value>Tiếp tục mua sắm</value></data>
+  <data name="Order.MyAccount" xml:space="preserve"><value>Tài khoản của tôi</value></data>
+  <data name="Payment.COD" xml:space="preserve"><value>Thanh toán khi nhận hàng</value></data>
+  <data name="Payment.BankTransfer" xml:space="preserve"><value>Chuyển khoản ngân hàng</value></data>
+  <data name="Account.MyAccount" xml:space="preserve"><value>Tài khoản của tôi</value></data>
+  <data name="Account.Manage" xml:space="preserve"><value>Quản lý thông tin và hoạt động tài khoản NAU BOOKS</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>Chào mừng bạn quay trở lại!</value></data>
+  <data name="Account.Information" xml:space="preserve"><value>Thông tin tài khoản</value></data>
+  <data name="Account.PurchaseActivity" xml:space="preserve"><value>Hoạt động mua hàng</value></data>
+  <data name="Account.Greeting" xml:space="preserve"><value>Xin chào, {0}!</value></data>
+  <data name="Account.Thanks" xml:space="preserve"><value>Tri thức lan tỏa – Cảm ơn bạn đã đồng hành cùng chúng tôi.</value></data>
+  <data name="Account.Profile" xml:space="preserve"><value>Hồ sơ cá nhân</value></data>
+  <data name="Account.ProfileManage" xml:space="preserve"><value>Quản lý thông tin cá nhân của bạn</value></data>
+  <data name="Account.EmailReadOnly" xml:space="preserve"><value>Email chỉ có thể đổi sau khi website hỗ trợ xác minh email.</value></data>
+  <data name="Account.Gender" xml:space="preserve"><value>Giới tính</value></data>
+  <data name="Account.SelectGender" xml:space="preserve"><value>Chọn giới tính</value></data>
+  <data name="Account.BirthDate" xml:space="preserve"><value>Ngày sinh</value></data>
+  <data name="Account.Avatar" xml:space="preserve"><value>Ảnh đại diện</value></data>
+  <data name="Account.AvatarRules" xml:space="preserve"><value>JPG, PNG hoặc WEBP, tối đa 5 MB.</value></data>
+  <data name="Account.SaveChanges" xml:space="preserve"><value>Lưu thay đổi</value></data>
+  <data name="Account.AddressBook" xml:space="preserve"><value>Sổ địa chỉ</value></data>
+  <data name="Account.ManageAddresses" xml:space="preserve"><value>Quản lý địa chỉ nhận hàng của bạn</value></data>
+  <data name="Account.NoAddresses" xml:space="preserve"><value>Bạn chưa lưu địa chỉ nhận hàng nào.</value></data>
+  <data name="Account.Default" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="Account.Edit" xml:space="preserve"><value>Sửa</value></data>
+  <data name="Account.SetDefault" xml:space="preserve"><value>Đặt mặc định</value></data>
+  <data name="Account.Delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Account.ConfirmDeleteAddress" xml:space="preserve"><value>Bạn có chắc muốn xóa địa chỉ này?</value></data>
+  <data name="Account.AddAddress" xml:space="preserve"><value>Thêm địa chỉ</value></data>
+  <data name="Account.UpdateAddress" xml:space="preserve"><value>Cập nhật địa chỉ</value></data>
+  <data name="Account.Recipient" xml:space="preserve"><value>Người nhận</value></data>
+  <data name="Account.Province" xml:space="preserve"><value>Tỉnh/Thành</value></data>
+  <data name="Account.District" xml:space="preserve"><value>Quận/Huyện</value></data>
+  <data name="Account.Ward" xml:space="preserve"><value>Phường/Xã</value></data>
+  <data name="Account.StreetAddress" xml:space="preserve"><value>Địa chỉ chi tiết</value></data>
+  <data name="Account.MakeDefault" xml:space="preserve"><value>Đặt làm địa chỉ mặc định</value></data>
+  <data name="Account.SaveAddress" xml:space="preserve"><value>Lưu địa chỉ</value></data>
+  <data name="Account.CancelEdit" xml:space="preserve"><value>Hủy sửa</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>Đổi mật khẩu</value></data>
+  <data name="Account.Favorites" xml:space="preserve"><value>Sách yêu thích</value></data>
+  <data name="Account.Vouchers" xml:space="preserve"><value>Mã giảm giá của tôi</value></data>
+  <data name="Orders.Title" xml:space="preserve"><value>Đơn hàng của tôi</value></data>
+  <data name="Orders.Empty" xml:space="preserve"><value>Bạn chưa có đơn hàng nào.</value></data>
+  <data name="Orders.ViewDetails" xml:space="preserve"><value>Xem chi tiết</value></data>
+  <data name="Notifications.Title" xml:space="preserve"><value>Thông báo</value></data>
+  <data name="Notifications.Empty" xml:space="preserve"><value>Bạn chưa có thông báo nào.</value></data>
+  <data name="Notifications.MarkRead" xml:space="preserve"><value>Đánh dấu đã đọc</value></data>
+  <data name="Notifications.MarkAllRead" xml:space="preserve"><value>Đánh dấu tất cả đã đọc</value></data>
+  <data name="FlashSale.Title" xml:space="preserve"><value>FLASH SALE</value></data>
+  <data name="FlashSale.Description" xml:space="preserve"><value>Sách hay giá tốt, chương trình có thời hạn.</value></data>
+  <data name="FlashSale.EndsIn" xml:space="preserve"><value>Kết thúc sau</value></data>
+  <data name="FlashSale.StartsIn" xml:space="preserve"><value>Bắt đầu sau</value></data>
+  <data name="FlashSale.Empty" xml:space="preserve"><value>Hiện chưa có chương trình Flash Sale</value></data>
+  <data name="FlashSale.EmptyPrompt" xml:space="preserve"><value>Vui lòng quay lại sau để khám phá các ưu đãi sách.</value></data>
+  <data name="FlashSale.Ended" xml:space="preserve"><value>Flash Sale đã kết thúc</value></data>
+  <data name="FlashSale.EndedPrompt" xml:space="preserve"><value>Chương trình gần nhất đã hết thời gian. Hãy quay lại để xem ưu đãi mới.</value></data>
+  <data name="FlashSale.SearchLabel" xml:space="preserve"><value>Tìm sách Flash Sale</value></data>
+  <data name="FlashSale.SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên sách, tác giả hoặc ISBN</value></data>
+  <data name="FlashSale.Search" xml:space="preserve"><value>Tìm kiếm</value></data>
+  <data name="FlashSale.NoResults" xml:space="preserve"><value>Không tìm thấy sản phẩm phù hợp</value></data>
+  <data name="FlashSale.TryAnotherSearch" xml:space="preserve"><value>Thử từ khóa khác hoặc xóa nội dung tìm kiếm.</value></data>
+  <data name="FlashSale.Previous" xml:space="preserve"><value>Trước</value></data>
+  <data name="FlashSale.Next" xml:space="preserve"><value>Tiếp</value></data>
+  <data name="FlashSale.ViewAll" xml:space="preserve"><value>Xem tất cả</value></data>
+  <data name="FlashSale.ViewBook" xml:space="preserve"><value>Xem sách</value></data>
+  <data name="FlashSale.SoldOut" xml:space="preserve"><value>Đã hết lượt</value></data>
+  <data name="FlashSale.Remaining" xml:space="preserve"><value>Còn {0} suất</value></data>
+  <data name="FlashSale.Sold" xml:space="preserve"><value>Đã bán {0}/{1}</value></data>
+  <data name="Christmas.Title" xml:space="preserve"><value>Không gian trang trí Giáng Sinh</value></data>
+  <data name="Christmas.Categories" xml:space="preserve"><value>Danh mục Giáng Sinh</value></data>
+  <data name="Christmas.Products" xml:space="preserve"><value>Sách bán chạy mùa lễ hội</value></data>
+  <data name="Christmas.AddToCart" xml:space="preserve"><value>Thêm vào giỏ</value></data>
+  <data name="Christmas.OutOfStock" xml:space="preserve"><value>Tạm hết hàng</value></data>
+  <data name="Christmas.InStock" xml:space="preserve"><value>Còn hàng ({0})</value></data>
+  <data name="Common.Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Common.Back" xml:space="preserve"><value>Quay lại</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Common.Error" xml:space="preserve"><value>Đã xảy ra lỗi. Vui lòng thử lại.</value></data>
+  <data name="Footer.Tagline" xml:space="preserve"><value>Đồng hành cùng bạn trên hành trình khám phá thế giới sách.</value></data>
+  <data name="Footer.About" xml:space="preserve"><value>Về NAU BOOKS</value></data>
+  <data name="Footer.Introduction" xml:space="preserve"><value>Giới thiệu</value></data>
+  <data name="Footer.Contact" xml:space="preserve"><value>Liên hệ</value></data>
+  <data name="Footer.News" xml:space="preserve"><value>Tin tức</value></data>
+  <data name="Footer.CustomerSupport" xml:space="preserve"><value>Hỗ trợ khách hàng</value></data>
+  <data name="Footer.PurchaseGuide" xml:space="preserve"><value>Hướng dẫn mua hàng</value></data>
+  <data name="Footer.ShippingPolicy" xml:space="preserve"><value>Chính sách vận chuyển</value></data>
+  <data name="Footer.ReturnPolicy" xml:space="preserve"><value>Chính sách đổi trả</value></data>
+  <data name="Footer.PrivacyPolicy" xml:space="preserve"><value>Chính sách bảo mật</value></data>
+  <data name="Footer.Connect" xml:space="preserve"><value>Kết nối với chúng tôi</value></data>
+  <data name="Footer.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Footer.Hotline" xml:space="preserve"><value>Hotline</value></data>
+  <data name="Footer.Address" xml:space="preserve"><value>Địa chỉ</value></data>
+  <data name="Footer.WorkingHours" xml:space="preserve"><value>Giờ làm việc</value></data>
+  <data name="Footer.Copyright" xml:space="preserve"><value>© {0} NAU BOOKS. Bảo lưu mọi quyền.</value></data>
+  <data name="Account.FavoritesEmpty" xml:space="preserve"><value>Danh sách yêu thích đang trống.</value></data>
+  <data name="Account.FavoritesIntro" xml:space="preserve"><value>Những cuốn sách bạn đã lưu lại</value></data>
+  <data name="Account.Invoice" xml:space="preserve"><value>Thông tin xuất hóa đơn</value></data>
+  <data name="Account.Member" xml:space="preserve"><value>Thành viên NAU BOOKS</value></data>
+  <data name="Account.RemoveFavorite" xml:space="preserve"><value>Bỏ yêu thích</value></data>
+  <data name="Auth.BackToLogin" xml:space="preserve"><value>Quay lại đăng nhập</value></data>
+  <data name="Auth.ConfirmPasswordChange" xml:space="preserve"><value>XÁC NHẬN ĐỔI MẬT KHẨU</value></data>
+  <data name="Auth.EnterNewPassword" xml:space="preserve"><value>Nhập mật khẩu mới</value></data>
+  <data name="Auth.Login" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="Auth.NewPassword" xml:space="preserve"><value>Mật khẩu mới</value></data>
+  <data name="Auth.Register" xml:space="preserve"><value>Đăng ký</value></data>
+  <data name="Auth.ResetPassword" xml:space="preserve"><value>Đặt lại mật khẩu</value></data>
+  <data name="Auth.ResetPasswordInstructions" xml:space="preserve"><value>Vui lòng nhập mật khẩu mới cho tài khoản NAU BOOKS.</value></data>
+  <data name="Auth.TogglePassword" xml:space="preserve"><value>Hiện hoặc ẩn mật khẩu</value></data>
+  <data name="BookDetails.Images" xml:space="preserve"><value>Ảnh sách</value></data>
+  <data name="BookDetails.NoReviews" xml:space="preserve"><value>Chưa có đánh giá</value></data>
+  <data name="BookDetails.RatingAndCount" xml:space="preserve"><value>{0} ({1} đánh giá)</value></data>
+  <data name="BookDetails.RatingOutOfFive" xml:space="preserve"><value>{0} trên 5 sao</value></data>
+  <data name="BookDetails.StarRating" xml:space="preserve"><value>{0} sao</value></data>
+  <data name="BookDetails.ViewImage" xml:space="preserve"><value>Xem ảnh sách</value></data>
+  <data name="BookDetails.ZoomHint" xml:space="preserve"><value>Nhấn để phóng to</value></data>
+  <data name="Books.StoreTitle" xml:space="preserve"><value>Sách tại NAU BOOKS</value></data>
+  <data name="Cart.Clear" xml:space="preserve"><value>Xóa toàn bộ giỏ hàng</value></data>
+  <data name="Cart.EmptyMessage" xml:space="preserve"><value>Hãy khám phá những cuốn sách thú vị tại NAU BOOKS.</value></data>
+  <data name="Cart.PaymentNote" xml:space="preserve"><value>Chức năng thanh toán sẽ được kết nối sau khi hoàn thiện quản lý đơn hàng.</value></data>
+  <data name="Cart.Stock" xml:space="preserve"><value>Còn {0} cuốn</value></data>
+  <data name="Checkout.BankTransferNote" xml:space="preserve"><value>Chuyển khoản hiện mới ghi nhận phương thức thanh toán, chưa tích hợp cổng thanh toán trực tuyến.</value></data>
+  <data name="Checkout.CashOnDelivery" xml:space="preserve"><value>Thanh toán khi nhận hàng (COD)</value></data>
+  <data name="Checkout.ConfirmOrder" xml:space="preserve"><value>XÁC NHẬN ĐẶT HÀNG</value></data>
+  <data name="Checkout.DeliveryInformation" xml:space="preserve"><value>Thông tin nhận hàng</value></data>
+  <data name="Checkout.Heading" xml:space="preserve"><value>Thanh toán đơn hàng</value></data>
+  <data name="Checkout.OrderCode" xml:space="preserve"><value>Mã đơn hàng</value></data>
+  <data name="Checkout.RecipientName" xml:space="preserve"><value>Họ và tên người nhận</value></data>
+  <data name="Checkout.Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Checkout.SuccessHeading" xml:space="preserve"><value>Đặt hàng thành công!</value></data>
+  <data name="Checkout.SuccessTitle" xml:space="preserve"><value>Đặt hàng thành công</value></data>
+  <data name="Checkout.ThankYou" xml:space="preserve"><value>Cảm ơn bạn đã mua sắm tại NAU BOOKS.</value></data>
+  <data name="Checkout.TotalPayment" xml:space="preserve"><value>Tổng thanh toán</value></data>
+  <data name="Checkout.WardPlaceholder" xml:space="preserve"><value>Nhập phường / xã</value></data>
+  <data name="Christmas.BestSellers" xml:space="preserve"><value>Sách bán chạy mùa lễ hội</value></data>
+  <data name="Christmas.Explore" xml:space="preserve"><value>KHÁM PHÁ</value></data>
+  <data name="Christmas.Eyebrow" xml:space="preserve"><value>MÙA LỄ HỘI ĐỌC SÁCH</value></data>
+  <data name="Christmas.HeroCaption" xml:space="preserve"><value>Trao nhau tri thức, gửi nhau yêu thương</value></data>
+  <data name="Christmas.ImageNumber" xml:space="preserve"><value>Ảnh Giáng Sinh {0}</value></data>
+  <data name="Christmas.Mascot" xml:space="preserve"><value>Linh vật sách NAU BOOKS mùa Giáng Sinh</value></data>
+  <data name="Christmas.NextImage" xml:space="preserve"><value>Ảnh Giáng Sinh tiếp theo</value></data>
+  <data name="Christmas.NoProductsInCategory" xml:space="preserve"><value>Chưa có sản phẩm trong danh mục này.</value></data>
+  <data name="Christmas.Popular" xml:space="preserve"><value>ĐƯỢC YÊU THÍCH</value></data>
+  <data name="Christmas.PreviewNotice" xml:space="preserve"><value>Bản xem trước trong Admin — chiến dịch chưa được công khai tại đây.</value></data>
+  <data name="Christmas.PreviousImage" xml:space="preserve"><value>Ảnh Giáng Sinh trước</value></data>
+  <data name="Christmas.PromotionBanner" xml:space="preserve"><value>Ưu đãi đặc biệt mùa Giáng Sinh NAU BOOKS</value></data>
+  <data name="Christmas.SectionTitle" xml:space="preserve"><value>Không gian trang trí Giáng Sinh</value></data>
+  <data name="ChristmasEvent.DefaultTitle" xml:space="preserve"><value>GIÁNG SINH AN LÀNH – CÙNG NAU BOOKS</value></data>
+  <data name="ChristmasEvent.Intro" xml:space="preserve"><value>Cùng NAU BOOKS đón mùa lễ hội ấm áp, trao nhau tri thức và những món quà ý nghĩa.</value></data>
+  <data name="ChristmasEvent.CountdownTitle" xml:space="preserve"><value>ĐẾM NGƯỢC ĐẾN GIÁNG SINH</value></data>
+  <data name="ChristmasEvent.Days" xml:space="preserve"><value>Ngày</value></data>
+  <data name="ChristmasEvent.Hours" xml:space="preserve"><value>Giờ</value></data>
+  <data name="ChristmasEvent.Minutes" xml:space="preserve"><value>Phút</value></data>
+  <data name="ChristmasEvent.Seconds" xml:space="preserve"><value>Giây</value></data>
+  <data name="ChristmasEvent.Arrived" xml:space="preserve"><value>Giáng Sinh đã đến! Chúc bạn một mùa lễ an lành.</value></data>
+  <data name="ChristmasEvent.Gallery" xml:space="preserve"><value>Sắc màu Giáng Sinh</value></data>
+  <data name="ChristmasEvent.PromotionTitle" xml:space="preserve"><value>Ưu đãi mừng Giáng Sinh</value></data>
+  <data name="ChristmasEvent.PromotionText" xml:space="preserve"><value>Khám phá những cuốn sách và món quà được chọn cho mùa lễ hội.</value></data>
+  <data name="ChristmasEvent.ProductsEmpty" xml:space="preserve"><value>Hiện chưa có sách phù hợp để giới thiệu.</value></data>
+  <data name="ChristmasEvent.CategoriesEmpty" xml:space="preserve"><value>Danh mục Giáng Sinh sẽ sớm được cập nhật.</value></data>
+  <data name="ChristmasEvent.EventPeriod" xml:space="preserve"><value>Thời gian sự kiện</value></data>
+  <data name="ChristmasEvent.Location" xml:space="preserve"><value>Địa điểm</value></data>
+  <data name="BestSellers.Title" xml:space="preserve"><value>BEST SELLERS – SÁCH BÁN CHẠY</value></data>
+  <data name="BestSellers.CategoryNavigation" xml:space="preserve"><value>Danh mục thể loại sách</value></data>
+  <data name="BestSellers.FeaturedTab" xml:space="preserve"><value>NAU BOOKS đề cử</value></data>
+  <data name="BestSellers.FeaturedFallback" xml:space="preserve"><value>Chưa có đơn hàng giao thành công; danh sách đang hiển thị sách do Admin chọn.</value></data>
+  <data name="BestSellers.NoFeatured" xml:space="preserve"><value>Chưa có sách ưu tiên nào được chọn.</value></data>
+  <data name="BestSellers.NoCategorySales" xml:space="preserve"><value>Chưa có sách bán ra trong danh mục này.</value></data>
+  <data name="BestSellers.NoProducts" xml:space="preserve"><value>Chưa có sách phù hợp để xếp hạng.</value></data>
+  <data name="BestSellers.Sold" xml:space="preserve"><value>Đã bán {0} cuốn</value></data>
+  <data name="BestSellers.Top" xml:space="preserve"><value>TOP {0}</value></data>
+  <data name="BestSellers.Priority" xml:space="preserve"><value>ƯU TIÊN {0}</value></data>
+  <data name="BestSellers.Author" xml:space="preserve"><value>Tác giả</value></data>
+  <data name="BestSellers.Publisher" xml:space="preserve"><value>Nhà xuất bản</value></data>
+  <data name="BestSellers.ReviewCount" xml:space="preserve"><value>{0} đánh giá</value></data>
+  <data name="BestSellers.NoReviews" xml:space="preserve"><value>Chưa có đánh giá</value></data>
+  <data name="BestSellers.Description" xml:space="preserve"><value>Mô tả sách</value></data>
+  <data name="BestSellers.EmptyDescription" xml:space="preserve"><value>Chưa có mô tả cho sách này.</value></data>
+  <data name="BestSellers.Discount" xml:space="preserve"><value>-{0}%</value></data>
+  <data name="BestSellers.AddToCart" xml:space="preserve"><value>THÊM VÀO GIỎ HÀNG</value></data>
+  <data name="BestSellers.ViewDetails" xml:space="preserve"><value>XEM CHI TIẾT</value></data>
+  <data name="BestSellers.Ranking" xml:space="preserve"><value>Bảng xếp hạng sách bán chạy</value></data>
+  <data name="Common.All" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="Common.Customer" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Common.Featured" xml:space="preserve"><value>Nổi bật</value></data>
+  <data name="Common.Female" xml:space="preserve"><value>Nữ</value></data>
+  <data name="Common.Keyword" xml:space="preserve"><value>Từ khóa</value></data>
+  <data name="Common.Male" xml:space="preserve"><value>Nam</value></data>
+  <data name="Common.New" xml:space="preserve"><value>Mới</value></data>
+  <data name="Common.Next" xml:space="preserve"><value>Tiếp theo</value></data>
+  <data name="Common.Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="Common.Page" xml:space="preserve"><value>Trang</value></data>
+  <data name="Common.Previous" xml:space="preserve"><value>Trước</value></data>
+  <data name="Common.ProductCount" xml:space="preserve"><value>{0} sản phẩm</value></data>
+  <data name="Common.ProductPagination" xml:space="preserve"><value>Phân trang sản phẩm</value></data>
+  <data name="Common.Products" xml:space="preserve"><value>sản phẩm</value></data>
+  <data name="Common.Quantity" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="Common.Remove" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>Tìm kiếm</value></data>
+  <data name="Common.Tagline" xml:space="preserve"><value>Tri thức lan tỏa - Kết nối tương lai</value></data>
+  <data name="Common.View" xml:space="preserve"><value>Xem</value></data>
+  <data name="FlashSale.ComeBackLater" xml:space="preserve"><value>Vui lòng quay lại sau để khám phá các ưu đãi sách.</value></data>
+  <data name="FlashSale.EndedMessage" xml:space="preserve"><value>Chương trình Flash Sale đã kết thúc. Hãy quay lại để xem ưu đãi mới.</value></data>
+  <data name="FlashSale.NextProduct" xml:space="preserve"><value>Sản phẩm Flash Sale tiếp theo</value></data>
+  <data name="FlashSale.NotAvailable" xml:space="preserve"><value>Hiện chưa có chương trình Flash Sale</value></data>
+  <data name="FlashSale.Pagination" xml:space="preserve"><value>Phân trang Flash Sale</value></data>
+  <data name="FlashSale.PreviousProduct" xml:space="preserve"><value>Sản phẩm Flash Sale trước</value></data>
+  <data name="FlashSale.RemainingUnknown" xml:space="preserve"><value>Số lượng có giới hạn</value></data>
+  <data name="Notifications.UnreadCount" xml:space="preserve"><value>{0} thông báo chưa đọc</value></data>
+  <data name="Orders.AllOrders" xml:space="preserve"><value>Tất cả đơn hàng</value></data>
+  <data name="Orders.BackToList" xml:space="preserve"><value>Danh sách đơn hàng</value></data>
+  <data name="Orders.CancelledMessage" xml:space="preserve"><value>Đơn hàng đã bị hủy.</value></data>
+  <data name="Orders.CancelOrder" xml:space="preserve"><value>Hủy đơn hàng</value></data>
+  <data name="Orders.ConfirmCancel" xml:space="preserve"><value>Bạn có chắc muốn hủy đơn hàng này?</value></data>
+  <data name="Orders.CurrentStatus" xml:space="preserve"><value>Trạng thái hiện tại</value></data>
+  <data name="Orders.Details" xml:space="preserve"><value>Chi tiết</value></data>
+  <data name="Orders.DetailTitle" xml:space="preserve"><value>Chi tiết đơn hàng</value></data>
+  <data name="Orders.Filter" xml:space="preserve"><value>Lọc đơn hàng</value></data>
+  <data name="Orders.FilterByStatus" xml:space="preserve"><value>Lọc theo trạng thái</value></data>
+  <data name="Orders.ItemsSubtotal" xml:space="preserve"><value>Tiền hàng</value></data>
+  <data name="Orders.NoAddress" xml:space="preserve"><value>Chưa có thông tin địa chỉ</value></data>
+  <data name="Orders.NoNote" xml:space="preserve"><value>Không có ghi chú</value></data>
+  <data name="Orders.NoProducts" xml:space="preserve"><value>Không có sản phẩm trong đơn hàng.</value></data>
+  <data name="Orders.NoStatusUpdates" xml:space="preserve"><value>Chưa có cập nhật trạng thái bổ sung.</value></data>
+  <data name="Orders.NotProvided" xml:space="preserve"><value>Chưa cung cấp</value></data>
+  <data name="Orders.OrderDate" xml:space="preserve"><value>Ngày đặt hàng</value></data>
+  <data name="Orders.PaymentStatus" xml:space="preserve"><value>Tình trạng thanh toán</value></data>
+  <data name="Orders.ProductsOrdered" xml:space="preserve"><value>Sản phẩm đã đặt</value></data>
+  <data name="Orders.Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Orders.Status.Cancelled" xml:space="preserve"><value>Đã hủy</value></data>
+  <data name="Orders.Status.Confirmed" xml:space="preserve"><value>Đã xác nhận</value></data>
+  <data name="Orders.Status.Delivered" xml:space="preserve"><value>Đã giao hàng</value></data>
+  <data name="Orders.Status.Pending" xml:space="preserve"><value>Chờ xác nhận</value></data>
+  <data name="Orders.Status.Shipping" xml:space="preserve"><value>Đang giao hàng</value></data>
+  <data name="Orders.StatusHistory" xml:space="preserve"><value>Lịch sử trạng thái</value></data>
+  <data name="Orders.Step.Confirmed" xml:space="preserve"><value>Đơn hàng đã xác nhận</value></data>
+  <data name="Orders.Step.Delivered" xml:space="preserve"><value>Giao hàng thành công</value></data>
+  <data name="Orders.Step.Placed" xml:space="preserve"><value>Đơn hàng đã đặt</value></data>
+  <data name="Orders.Step.Review" xml:space="preserve"><value>Đánh giá</value></data>
+  <data name="Orders.Step.Shipping" xml:space="preserve"><value>Đang giao cho ĐVVC</value></data>
+  <data name="Orders.TotalOrders" xml:space="preserve"><value>Tổng cộng {0} đơn hàng</value></data>
+  <data name="Orders.TrackOrders" xml:space="preserve"><value>Theo dõi đơn hàng và trạng thái giao hàng.</value></data>
+  <data name="Product.AddToCart" xml:space="preserve"><value>Thêm vào giỏ hàng</value></data>
+  <data name="Product.Author" xml:space="preserve"><value>Tác giả</value></data>
+  <data name="Product.BookCover" xml:space="preserve"><value>Bìa sách {0}</value></data>
+  <data name="Product.BuyNow" xml:space="preserve"><value>Mua ngay</value></data>
+  <data name="Product.InStock" xml:space="preserve"><value>Còn hàng ({0})</value></data>
+  <data name="Product.OutOfStock" xml:space="preserve"><value>Tạm hết hàng</value></data>
+  <data name="Product.ViewBook" xml:space="preserve"><value>Xem {0}</value></data>
+  <data name="Product.ViewBookAction" xml:space="preserve"><value>Xem sách</value></data>
+  <data name="Product.ViewDetails" xml:space="preserve"><value>Xem chi tiết</value></data>
+  <data name="Voucher.Available" xml:space="preserve"><value>Còn hạn</value></data>
+  <data name="Voucher.CartTotal" xml:space="preserve"><value>Giá trị giỏ hàng hiện tại</value></data>
+  <data name="Voucher.DiscountAmount" xml:space="preserve"><value>Giảm {0}</value></data>
+  <data name="Voucher.DiscountPercent" xml:space="preserve"><value>Giảm {0}%</value></data>
+  <data name="Voucher.Empty" xml:space="preserve"><value>Bạn chưa có voucher được cấp.</value></data>
+  <data name="Voucher.EmptyHint" xml:space="preserve"><value>Voucher sẽ xuất hiện tại đây khi được liên kết với tài khoản của bạn.</value></data>
+  <data name="Voucher.Expired" xml:space="preserve"><value>Hết hạn / không còn hiệu lực</value></data>
+  <data name="Voucher.ExpiresOn" xml:space="preserve"><value>Hạn dùng</value></data>
+  <data name="Voucher.MinimumOrder" xml:space="preserve"><value>Đơn tối thiểu {0}</value></data>
+  <data name="Voucher.NoItems" xml:space="preserve"><value>Không có voucher trong nhóm này.</value></data>
+  <data name="Voucher.Used" xml:space="preserve"><value>Đã sử dụng</value></data>
+  <data name="Account.InvoiceEmail" xml:space="preserve"><value>Email nhận hóa đơn</value></data>
+  <data name="Account.InvoiceIntro" xml:space="preserve"><value>Lưu thông tin để sử dụng khi cần xuất hóa đơn.</value></data>
+  <data name="Account.InvoiceTitle" xml:space="preserve"><value>Thông tin xuất hóa đơn GTGT</value></data>
+  <data name="Account.SaveInvoice" xml:space="preserve"><value>Lưu thông tin hóa đơn</value></data>
+  <data name="Account.TaxName" xml:space="preserve"><value>Tên cá nhân/doanh nghiệp</value></data>
+  <data name="Account.TaxNumber" xml:space="preserve"><value>Mã số thuế</value></data>
+  <data name="Account.UpdatePassword" xml:space="preserve"><value>Cập nhật mật khẩu</value></data>
+  <data name="Auth.ConfirmNewPassword" xml:space="preserve"><value>Xác nhận mật khẩu mới</value></data>
+  <data name="Auth.CurrentPassword" xml:space="preserve"><value>Mật khẩu hiện tại</value></data>
+  <data name="Books.BackToList" xml:space="preserve"><value>Quay lại danh sách sách</value></data>
+  <data name="Books.NotFound" xml:space="preserve"><value>Không tìm thấy sách</value></data>
+  <data name="Books.NotFoundMessage" xml:space="preserve"><value>Sách có thể đã bị gỡ hoặc đường dẫn không còn hợp lệ.</value></data>
+  <data name="Home.PrivacyText" xml:space="preserve"><value>NAU BOOKS tôn trọng và bảo vệ thông tin cá nhân của khách hàng. Chúng tôi chỉ sử dụng dữ liệu cần thiết để cung cấp và cải thiện dịch vụ.</value></data>
+  <data name="Home.PrivacyTitle" xml:space="preserve"><value>Chính sách quyền riêng tư</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>Vui lòng điền trường này.</value></data>
+  <data name="Validation.InvalidEmail" xml:space="preserve"><value>Địa chỉ email không hợp lệ.</value></data>
+  <data name="Validation.InvalidPhone" xml:space="preserve"><value>Số điện thoại không hợp lệ.</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>Mật khẩu phải có ít nhất 8 ký tự.</value></data>
+  <data name="Validation.PasswordMismatch" xml:space="preserve"><value>Mật khẩu xác nhận không khớp.</value></data>
+  <data name="Validation.InvalidRating" xml:space="preserve"><value>Vui lòng chọn số sao từ 1 đến 5.</value></data>
+  <data name="Validation.ReviewLength" xml:space="preserve"><value>Đánh giá cần từ 10 đến 2000 ký tự.</value></data>
+  <data name="Validation.InvalidTaxNumber" xml:space="preserve"><value>Mã số thuế không hợp lệ.</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>Email, số điện thoại hoặc mật khẩu không chính xác.</value></data>
+  <data name="Account.TermsRequired" xml:space="preserve"><value>Bạn cần đồng ý với điều khoản sử dụng.</value></data>
+  <data name="Account.EmailAlreadyUsed" xml:space="preserve"><value>Email này đã được sử dụng.</value></data>
+  <data name="Account.RegisterSuccess" xml:space="preserve"><value>Đăng ký tài khoản thành công. Vui lòng đăng nhập.</value></data>
+  <data name="Account.ForgotPasswordNotice" xml:space="preserve"><value>Nếu email tồn tại trong hệ thống, hướng dẫn đặt lại mật khẩu sẽ được gửi đến email của bạn.</value></data>
+  <data name="Account.ResetLinkInvalid" xml:space="preserve"><value>Liên kết đặt lại mật khẩu không hợp lệ.</value></data>
+  <data name="Account.ResetLinkExpired" xml:space="preserve"><value>Liên kết đã hết hạn hoặc không hợp lệ. Vui lòng yêu cầu lại.</value></data>
+  <data name="Account.ResetPasswordSuccess" xml:space="preserve"><value>Đổi mật khẩu thành công. Bạn có thể đăng nhập bằng mật khẩu mới.</value></data>
+  <data name="Account.InvalidGender" xml:space="preserve"><value>Giới tính không hợp lệ.</value></data>
+  <data name="Account.BirthDateInFuture" xml:space="preserve"><value>Ngày sinh không được lớn hơn ngày hiện tại.</value></data>
+  <data name="Account.InvalidAvatar" xml:space="preserve"><value>Ảnh đại diện phải là JPG, PNG hoặc WEBP và không vượt quá 5 MB.</value></data>
+  <data name="Account.ProfileSaveFailed" xml:space="preserve"><value>Không thể lưu hồ sơ lúc này. Vui lòng thử lại sau.</value></data>
+  <data name="Account.ProfileSaveSuccess" xml:space="preserve"><value>Cập nhật hồ sơ thành công!</value></data>
+  <data name="Account.AddressInvalid" xml:space="preserve"><value>Thông tin địa chỉ không hợp lệ.</value></data>
+  <data name="Account.AddressIdInvalid" xml:space="preserve"><value>Mã địa chỉ không hợp lệ.</value></data>
+  <data name="Account.AddressSaveFailed" xml:space="preserve"><value>Không thể lưu địa chỉ. Vui lòng tải lại và thử lại.</value></data>
+  <data name="Account.AddressSaveSuccess" xml:space="preserve"><value>Đã lưu địa chỉ nhận hàng.</value></data>
+  <data name="Account.AddressDefaultSuccess" xml:space="preserve"><value>Đã cập nhật địa chỉ mặc định.</value></data>
+  <data name="Account.AddressNotFound" xml:space="preserve"><value>Không tìm thấy địa chỉ thuộc tài khoản của bạn.</value></data>
+  <data name="Account.AddressDeleteSuccess" xml:space="preserve"><value>Đã xóa địa chỉ.</value></data>
+  <data name="Account.PasswordChangeFailed" xml:space="preserve"><value>Không thể đổi mật khẩu. Vui lòng kiểm tra mật khẩu hiện tại và thử lại.</value></data>
+  <data name="Account.PasswordChangeSuccess" xml:space="preserve"><value>Đổi mật khẩu thành công.</value></data>
+  <data name="Account.InvoiceSaveSuccess" xml:space="preserve"><value>Đã lưu thông tin xuất hóa đơn.</value></data>
+  <data name="Account.InvoiceSaveFailed" xml:space="preserve"><value>Không thể lưu thông tin. Vui lòng thử lại.</value></data>
+  <data name="Chat.Assistant" xml:space="preserve"><value>Trợ lý NAU BOOKS</value></data>
+  <data name="Chat.ConnectionError" xml:space="preserve"><value>Không thể kết nối Live Chat.</value></data>
+  <data name="Chat.EmailOptional" xml:space="preserve"><value>Email (không bắt buộc)</value></data>
+  <data name="Chat.Greeting" xml:space="preserve"><value>Xin chào!</value></data>
+  <data name="Chat.HelpPrompt" xml:space="preserve"><value>Bạn cần hỗ trợ tìm sách, đặt hàng hay tư vấn sản phẩm?</value></data>
+  <data name="Chat.HistoryError" xml:space="preserve"><value>Không tải được lịch sử trò chuyện.</value></data>
+  <data name="Chat.MessagePlaceholder" xml:space="preserve"><value>Nhập tin nhắn...</value></data>
+  <data name="Chat.Minimize" xml:space="preserve"><value>Thu nhỏ chat</value></data>
+  <data name="Chat.Name" xml:space="preserve"><value>Họ và tên của bạn</value></data>
+  <data name="Chat.Open" xml:space="preserve"><value>Mở hỗ trợ trực tuyến</value></data>
+  <data name="Chat.Panel" xml:space="preserve"><value>Trò chuyện với NAU BOOKS</value></data>
+  <data name="Chat.PhoneOptional" xml:space="preserve"><value>Số điện thoại (không bắt buộc)</value></data>
+  <data name="Chat.RequiredName" xml:space="preserve"><value>Vui lòng nhập tên của bạn.</value></data>
+  <data name="Chat.Send" xml:space="preserve"><value>Gửi tin nhắn</value></data>
+  <data name="Chat.SendError" xml:space="preserve"><value>Không gửi được tin nhắn. Vui lòng thử lại.</value></data>
+  <data name="Chat.SignalRError" xml:space="preserve"><value>Không thể tải kết nối trò chuyện.</value></data>
+  <data name="Chat.Start" xml:space="preserve"><value>BẮT ĐẦU TRÒ CHUYỆN</value></data>
+  <data name="Chat.StartError" xml:space="preserve"><value>Không thể bắt đầu trò chuyện.</value></data>
+  <data name="Chat.Tagline" xml:space="preserve"><value>NAU BOOKS – Đồng hành cùng tri thức</value></data>
+  <data name="Chat.Welcome" xml:space="preserve"><value>Chào mừng bạn đến với NAU BOOKS.</value></data>
+  <data name="Error.DevelopmentMode" xml:space="preserve"><value>Chế độ phát triển</value></data>
+  <data name="Error.DevelopmentWarning" xml:space="preserve"><value>Môi trường Development không nên được bật trên website đã triển khai vì có thể làm lộ thông tin nhạy cảm từ lỗi. Để gỡ lỗi cục bộ, đặt biến môi trường ASPNETCORE_ENVIRONMENT thành Development rồi khởi động lại ứng dụng.</value></data>
+  <data name="Error.Heading" xml:space="preserve"><value>Đã xảy ra lỗi khi xử lý yêu cầu.</value></data>
+  <data name="Error.RequestId" xml:space="preserve"><value>Mã yêu cầu</value></data>
+  <data name="Error.Title" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="Home.FooterBanners" xml:space="preserve"><value>Banner cuối trang</value></data>
+  <data name="Home.PromoBanners" xml:space="preserve"><value>Banner quảng cáo</value></data>
+  <data name="Cart.Error.InvalidAccount" xml:space="preserve"><value>Tài khoản không hợp lệ.</value></data>
+  <data name="Cart.Error.InvalidBookId" xml:space="preserve"><value>Mã sách không hợp lệ.</value></data>
+  <data name="Cart.Error.InvalidQuantity" xml:space="preserve"><value>Số lượng sách không hợp lệ.</value></data>
+  <data name="Cart.Error.BookUnavailable" xml:space="preserve"><value>Sách không tồn tại hoặc đã ngừng kinh doanh.</value></data>
+  <data name="Cart.Error.StockLimit" xml:space="preserve"><value>Sách chỉ còn {0} cuốn trong kho.</value></data>
+  <data name="Cart.Error.InvalidProduct" xml:space="preserve"><value>Sản phẩm không hợp lệ.</value></data>
+  <data name="Cart.Error.PositiveQuantity" xml:space="preserve"><value>Số lượng phải lớn hơn 0.</value></data>
+  <data name="Cart.Error.ProductUnavailable" xml:space="preserve"><value>Sản phẩm không còn kinh doanh.</value></data>
+  <data name="Cart.Error.QuantityStockLimit" xml:space="preserve"><value>Số lượng vượt quá tồn kho. Hiện chỉ còn {0} cuốn.</value></data>
+  <data name="Cart.Error.ProductNotInCart" xml:space="preserve"><value>Không tìm thấy sản phẩm trong giỏ hàng.</value></data>
+  <data name="Cart.Error.RemoveFailed" xml:space="preserve"><value>Không thể xóa sản phẩm.</value></data>
+  <data name="Cart.Error.Empty" xml:space="preserve"><value>Giỏ hàng đang trống.</value></data>
+  <data name="Cart.Error.NoLongerAvailable" xml:space="preserve"><value>Các sản phẩm trong giỏ hàng không còn kinh doanh.</value></data>
+  <data name="Cart.Success.Added" xml:space="preserve"><value>Đã thêm sách vào giỏ hàng.</value></data>
+  <data name="Cart.Success.QuantityUpdated" xml:space="preserve"><value>Đã cập nhật số lượng sản phẩm.</value></data>
+  <data name="Cart.Success.Removed" xml:space="preserve"><value>Đã xóa sản phẩm khỏi giỏ hàng.</value></data>
+  <data name="Cart.Success.Cleared" xml:space="preserve"><value>Đã xóa toàn bộ giỏ hàng.</value></data>
+  <data name="Order.Error.InvalidAccount" xml:space="preserve"><value>Tài khoản không hợp lệ.</value></data>
+  <data name="Order.Error.InvalidRequest" xml:space="preserve"><value>Thông tin đặt hàng không hợp lệ.</value></data>
+  <data name="Order.Error.PrepareUnavailable" xml:space="preserve"><value>Không thể kiểm tra đơn hàng lúc này. Giỏ hàng vẫn được giữ lại; vui lòng thử lại sau.</value></data>
+  <data name="Order.Error.DeliveryRequired" xml:space="preserve"><value>Vui lòng nhập đầy đủ thông tin nhận hàng.</value></data>
+  <data name="Order.Error.InvalidPaymentMethod" xml:space="preserve"><value>Phương thức thanh toán không hợp lệ.</value></data>
+  <data name="Order.Error.InvalidCartItem" xml:space="preserve"><value>Thông tin sản phẩm trong giỏ hàng không hợp lệ.</value></data>
+  <data name="Order.Error.BookUnavailable" xml:space="preserve"><value>Một sản phẩm trong giỏ hàng không còn kinh doanh.</value></data>
+  <data name="Order.Error.StockLimit" xml:space="preserve"><value>Sách '{0}' chỉ còn {1} cuốn trong kho.</value></data>
+  <data name="Order.Error.FlashSaleSoldOut" xml:space="preserve"><value>Sách '{0}' đã hết suất Flash Sale. Vui lòng tải lại giỏ hàng.</value></data>
+  <data name="Order.Error.FlashSaleLimit" xml:space="preserve"><value>Sách '{0}' chỉ còn {1} suất Flash Sale.</value></data>
+  <data name="Order.Error.ReservationRollbackFailed" xml:space="preserve"><value>Đơn hàng chưa hoàn tất và chưa thể hoàn tác đầy đủ tồn kho/ưu đãi. Bộ phận hỗ trợ đã được ghi nhận để đối soát.</value></data>
+  <data name="Order.Error.BookChanged" xml:space="preserve"><value>Sách '{0}' đã thay đổi giá hoặc không còn đủ hàng. Vui lòng tải lại giỏ hàng.</value></data>
+  <data name="Order.Error.FlashSaleEnded" xml:space="preserve"><value>Ưu đãi Flash Sale cho '{0}' vừa kết thúc hoặc đã hết lượt. Vui lòng thử lại.</value></data>
+  <data name="Order.Success" xml:space="preserve"><value>Đặt hàng thành công! Mã đơn hàng: {0}</value></data>
+  <data name="Order.Error.UncertainState" xml:space="preserve"><value>Không thể xác định chắc chắn trạng thái đơn hàng. Vui lòng liên hệ hỗ trợ trước khi thử đặt lại.</value></data>
+  <data name="Order.Error.CodeRetriesExhausted" xml:space="preserve"><value>Không thể cấp mã đơn hàng duy nhất sau nhiều lần thử. Giỏ hàng vẫn được giữ lại; vui lòng thử lại sau hoặc liên hệ hỗ trợ.</value></data>
+  <data name="Order.Error.CreateFailed" xml:space="preserve"><value>Đặt hàng chưa hoàn tất. Giỏ hàng vẫn được giữ lại; vui lòng thử lại sau hoặc liên hệ hỗ trợ.</value></data>
+  <data name="Order.Error.InvalidOrder" xml:space="preserve"><value>Đơn hàng không hợp lệ.</value></data>
+  <data name="Order.Error.NotFound" xml:space="preserve"><value>Không tìm thấy đơn hàng.</value></data>
+  <data name="Order.Error.CancelPendingOnly" xml:space="preserve"><value>Chỉ có thể tự hủy đơn hàng đang chờ xác nhận. Vui lòng liên hệ hỗ trợ nếu cần thêm trợ giúp.</value></data>
+  <data name="Order.Error.AlreadyPaid" xml:space="preserve"><value>Đơn hàng đã thanh toán. Vui lòng liên hệ hỗ trợ để được kiểm tra phương án xử lý.</value></data>
+  <data name="Order.Error.StatusChanged" xml:space="preserve"><value>Trạng thái đơn hàng vừa thay đổi. Vui lòng tải lại trang.</value></data>
+  <data name="Order.Error.CancelledStockReview" xml:space="preserve"><value>Đơn hàng đã được hủy nhưng chưa thể cập nhật đầy đủ tồn kho. Bộ phận hỗ trợ đã được ghi nhận để đối soát.</value></data>
+  <data name="Order.Success.Cancelled" xml:space="preserve"><value>Đã hủy đơn hàng và hoàn lại tồn kho.</value></data>
+  <data name="Books.CatalogError" xml:space="preserve"><value>Không thể tải danh sách sách lúc này.</value></data>
+  <data name="Books.DetailsError" xml:space="preserve"><value>Không thể tải thông tin sách lúc này.</value></data>
+  <data name="BookDetails.ReviewSaveError" xml:space="preserve"><value>Không thể lưu đánh giá lúc này. Vui lòng thử lại sau.</value></data>
+</root>

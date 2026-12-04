@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Maintenance.Title" xml:space="preserve"><value>Under maintenance</value></data>
+  <data name="Maintenance.Message" xml:space="preserve"><value>We are upgrading the system. Please check back soon.</value></data>
+  <data name="Language.Current" xml:space="preserve"><value>English</value></data>
+  <data name="Language.Select" xml:space="preserve"><value>Select language</value></data>
+  <data name="Language.Vietnamese" xml:space="preserve"><value>Tiếng Việt</value></data>
+  <data name="Language.English" xml:space="preserve"><value>English</value></data>
+  <data name="Language.Chinese" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Language.Korean" xml:space="preserve"><value>한국어</value></data>
+  <data name="Header.CategoryMenu" xml:space="preserve"><value>Book categories</value></data>
+  <data name="Header.SearchPlaceholder" xml:space="preserve"><value>Search by book title or author...</value></data>
+  <data name="Header.SearchBooks" xml:space="preserve"><value>Search books</value></data>
+  <data name="Header.Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Header.NotificationCount" xml:space="preserve"><value>Notifications ({0})</value></data>
+  <data name="Header.MarkAllRead" xml:space="preserve"><value>Mark as read</value></data>
+  <data name="Header.NoNotifications" xml:space="preserve"><value>You have no new notifications.</value></data>
+  <data name="Header.ViewAllNotifications" xml:space="preserve"><value>View all notifications</value></data>
+  <data name="Header.Cart" xml:space="preserve"><value>Cart</value></data>
+  <data name="Header.CartAccessible" xml:space="preserve"><value>Cart, {0} items</value></data>
+  <data name="Header.Account" xml:space="preserve"><value>Account</value></data>
+  <data name="Header.Profile" xml:space="preserve"><value>Personal profile</value></data>
+  <data name="Header.AddressBook" xml:space="preserve"><value>Address book</value></data>
+  <data name="Header.MyOrders" xml:space="preserve"><value>My orders</value></data>
+  <data name="Header.Favorites" xml:space="preserve"><value>Favorite books</value></data>
+  <data name="Header.Vouchers" xml:space="preserve"><value>Voucher wallet</value></data>
+  <data name="Header.ChangePassword" xml:space="preserve"><value>Change password</value></data>
+  <data name="Header.Invoice" xml:space="preserve"><value>Invoice information</value></data>
+  <data name="Header.Logout" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Header.Member" xml:space="preserve"><value>NAU BOOKS member</value></data>
+  <data name="Header.Login" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Header.Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Sidebar.AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="Sidebar.Literature" xml:space="preserve"><value>Literature</value></data>
+  <data name="Sidebar.Business" xml:space="preserve"><value>Business &amp; Economics</value></data>
+  <data name="Sidebar.LifeSkills" xml:space="preserve"><value>Personal development</value></data>
+  <data name="Sidebar.Children" xml:space="preserve"><value>Children's books</value></data>
+  <data name="Sidebar.Technology" xml:space="preserve"><value>Technology &amp; Computing</value></data>
+  <data name="Sidebar.Education" xml:space="preserve"><value>Education</value></data>
+  <data name="Sidebar.NewBooks" xml:space="preserve"><value>New releases</value></data>
+  <data name="Sidebar.BestSellers" xml:space="preserve"><value>Best sellers</value></data>
+  <data name="Auth.SafeShopping" xml:space="preserve"><value>Shop safely with NAU BOOKS</value></data>
+  <data name="Auth.WelcomeBack" xml:space="preserve"><value>Welcome back!</value></data>
+  <data name="Auth.LoginIntro" xml:space="preserve"><value>Sign in to explore the world of books at NAU BOOKS.</value></data>
+  <data name="Auth.EmailOrPhone" xml:space="preserve"><value>Phone number / Email</value></data>
+  <data name="Auth.EnterEmailOrPhone" xml:space="preserve"><value>Enter your phone number or email</value></data>
+  <data name="Auth.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Auth.EnterPassword" xml:space="preserve"><value>Enter your password</value></data>
+  <data name="Auth.RememberMe" xml:space="preserve"><value>Remember me</value></data>
+  <data name="Auth.ForgotPassword" xml:space="preserve"><value>Forgot password?</value></data>
+  <data name="Auth.NoAccount" xml:space="preserve"><value>Don't have an account?</value></data>
+  <data name="Auth.RegisterNow" xml:space="preserve"><value>Register now</value></data>
+  <data name="Auth.LoginNow" xml:space="preserve"><value>Sign in now</value></data>
+  <data name="Auth.CreateAccount" xml:space="preserve"><value>Create a new account</value></data>
+  <data name="Auth.JoinCommunity" xml:space="preserve"><value>Join the NAU BOOKS reading community.</value></data>
+  <data name="Auth.FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Auth.EnterFullName" xml:space="preserve"><value>Enter your full name</value></data>
+  <data name="Auth.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Auth.EnterEmail" xml:space="preserve"><value>Enter your email address</value></data>
+  <data name="Auth.Phone" xml:space="preserve"><value>Phone number</value></data>
+  <data name="Auth.EnterPhone" xml:space="preserve"><value>Enter your phone number</value></data>
+  <data name="Auth.MinimumPassword" xml:space="preserve"><value>At least 8 characters</value></data>
+  <data name="Auth.ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Auth.ReenterPassword" xml:space="preserve"><value>Enter your password again</value></data>
+  <data name="Auth.AgreeTerms" xml:space="preserve"><value>I agree to the</value></data>
+  <data name="Auth.And" xml:space="preserve"><value>and</value></data>
+  <data name="Auth.Terms" xml:space="preserve"><value>Terms of Use</value></data>
+  <data name="Auth.Privacy" xml:space="preserve"><value>Privacy Policy</value></data>
+  <data name="Auth.AlreadyHaveAccount" xml:space="preserve"><value>Already have an account?</value></data>
+  <data name="Auth.RegisterAccount" xml:space="preserve"><value>Create account</value></data>
+  <data name="Auth.BackHome" xml:space="preserve"><value>Back to home</value></data>
+  <data name="Auth.ForgotInstructions" xml:space="preserve"><value>Enter the email address you registered with. We will guide you through resetting your password.</value></data>
+  <data name="Auth.EmailAddress" xml:space="preserve"><value>Email address</value></data>
+  <data name="Auth.SendResetInstructions" xml:space="preserve"><value>Send password reset instructions</value></data>
+  <data name="Auth.RememberPassword" xml:space="preserve"><value>Remember your password?</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>Home</value></data>
+  <data name="Home.Categories" xml:space="preserve"><value>Book categories</value></data>
+  <data name="Home.ViewAll" xml:space="preserve"><value>View all</value></data>
+  <data name="Home.QuickCategories" xml:space="preserve"><value>Quick categories</value></data>
+  <data name="Home.HolidayFest" xml:space="preserve"><value>Fahasa Holiday Fest</value></data>
+  <data name="Home.CheckInRewards" xml:space="preserve"><value>Check-in rewards</value></data>
+  <data name="Home.Computers" xml:space="preserve"><value>Computers</value></data>
+  <data name="Home.GiftCards" xml:space="preserve"><value>Gift cards</value></data>
+  <data name="Home.Discounts" xml:space="preserve"><value>Discount vouchers</value></data>
+  <data name="Home.Deli" xml:space="preserve"><value>Deli</value></data>
+  <data name="Home.NewProducts" xml:space="preserve"><value>New products</value></data>
+  <data name="Home.Toys" xml:space="preserve"><value>Toys</value></data>
+  <data name="Home.ForeignBooks" xml:space="preserve"><value>Foreign books</value></data>
+  <data name="Home.Manga" xml:space="preserve"><value>Manga</value></data>
+  <data name="Home.BannerNumber" xml:space="preserve"><value>Banner {0}</value></data>
+  <data name="Home.SideBannerGroup" xml:space="preserve"><value>Side banner group {0}</value></data>
+  <data name="Home.PreviousBanner" xml:space="preserve"><value>Previous banner</value></data>
+  <data name="Home.NextBanner" xml:space="preserve"><value>Next banner</value></data>
+  <data name="Home.PreviousSideBanner" xml:space="preserve"><value>Previous side banner</value></data>
+  <data name="Home.NextSideBanner" xml:space="preserve"><value>Next side banner</value></data>
+  <data name="Home.SideBanners" xml:space="preserve"><value>Side banners</value></data>
+  <data name="Home.SideBannerNumber" xml:space="preserve"><value>Side banner {0}</value></data>
+  <data name="Home.BestSellers" xml:space="preserve"><value>Best sellers</value></data>
+  <data name="Home.NewBooks" xml:space="preserve"><value>New books</value></data>
+  <data name="Home.FeaturedBooks" xml:space="preserve"><value>Featured books</value></data>
+  <data name="Home.Promotions" xml:space="preserve"><value>Offers</value></data>
+  <data name="Home.NoCategories" xml:space="preserve"><value>No book categories are available.</value></data>
+  <data name="Home.NoBestSellers" xml:space="preserve"><value>No best-seller data is available.</value></data>
+  <data name="Home.NoNewBooks" xml:space="preserve"><value>No new releases have been marked yet.</value></data>
+  <data name="Home.NoFeaturedBooks" xml:space="preserve"><value>No featured books are available.</value></data>
+  <data name="Home.MangaWorld" xml:space="preserve"><value>Manga world</value></data>
+  <data name="Home.ExploreNow" xml:space="preserve"><value>Explore now</value></data>
+  <data name="Home.PromotionProgram" xml:space="preserve"><value>SPECIAL OFFERS</value></data>
+  <data name="Home.ReadEveryDay" xml:space="preserve"><value>Read every day</value></data>
+  <data name="Home.GetOffers" xml:space="preserve"><value>Enjoy great rewards</value></data>
+  <data name="Home.ShareKnowledge" xml:space="preserve"><value>Share knowledge with NAU BOOKS.</value></data>
+  <data name="Home.CatalogUnavailable" xml:space="preserve"><value>Products are temporarily unavailable. Please try again later.</value></data>
+  <data name="Books.Title" xml:space="preserve"><value>Books at NAU BOOKS</value></data>
+  <data name="Books.ProductCount" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Books.Keyword" xml:space="preserve"><value>Keyword</value></data>
+  <data name="Books.SearchPlaceholder" xml:space="preserve"><value>Search by title, author, or category</value></data>
+  <data name="Books.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Books.AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="Books.Search" xml:space="preserve"><value>Search books</value></data>
+  <data name="Books.NoResults" xml:space="preserve"><value>No matching books were found.</value></data>
+  <data name="BookDetails.Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
+  <data name="BookDetails.ZoomCover" xml:space="preserve"><value>Enlarge cover image</value></data>
+  <data name="BookDetails.ClickToZoom" xml:space="preserve"><value>Click to enlarge</value></data>
+  <data name="BookDetails.ViewBookImage" xml:space="preserve"><value>View book image</value></data>
+  <data name="BookDetails.Author" xml:space="preserve"><value>Author:</value></data>
+  <data name="BookDetails.Publisher" xml:space="preserve"><value>Publisher:</value></data>
+  <data name="BookDetails.ReviewsCount" xml:space="preserve"><value>{0} reviews</value></data>
+  <data name="BookDetails.NoReviewsYet" xml:space="preserve"><value>No reviews yet</value></data>
+  <data name="BookDetails.InStock" xml:space="preserve"><value>In stock ({0})</value></data>
+  <data name="BookDetails.OutOfStock" xml:space="preserve"><value>Temporarily out of stock</value></data>
+  <data name="BookDetails.DeliveryNote" xml:space="preserve"><value>Enter delivery details at checkout. Shipping costs are not estimated on the product page.</value></data>
+  <data name="BookDetails.Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="BookDetails.AddToCart" xml:space="preserve"><value>Add to cart</value></data>
+  <data name="BookDetails.BuyNow" xml:space="preserve"><value>Buy now</value></data>
+  <data name="BookDetails.OutOfStockMessage" xml:space="preserve"><value>This item is currently out of stock</value></data>
+  <data name="BookDetails.Information" xml:space="preserve"><value>Book information</value></data>
+  <data name="BookDetails.Code" xml:space="preserve"><value>Book ID</value></data>
+  <data name="BookDetails.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="BookDetails.Description" xml:space="preserve"><value>Product description</value></data>
+  <data name="BookDetails.ShowMore" xml:space="preserve"><value>Show more</value></data>
+  <data name="BookDetails.ShowLess" xml:space="preserve"><value>Show less</value></data>
+  <data name="BookDetails.NoDescription" xml:space="preserve"><value>No description is available for this book.</value></data>
+  <data name="BookDetails.Reviews" xml:space="preserve"><value>Book reviews</value></data>
+  <data name="BookDetails.ReviewCount" xml:space="preserve"><value>{0} reviews</value></data>
+  <data name="BookDetails.AverageRating" xml:space="preserve"><value>Average {0}/5</value></data>
+  <data name="BookDetails.WriteReview" xml:space="preserve"><value>Write a review</value></data>
+  <data name="BookDetails.UpdateReview" xml:space="preserve"><value>Update your review</value></data>
+  <data name="BookDetails.Rating" xml:space="preserve"><value>Rating</value></data>
+  <data name="BookDetails.VeryGood" xml:space="preserve"><value>Excellent</value></data>
+  <data name="BookDetails.Good" xml:space="preserve"><value>Good</value></data>
+  <data name="BookDetails.Average" xml:space="preserve"><value>Average</value></data>
+  <data name="BookDetails.NotGood" xml:space="preserve"><value>Below average</value></data>
+  <data name="BookDetails.Dissatisfied" xml:space="preserve"><value>Unsatisfactory</value></data>
+  <data name="BookDetails.Comment" xml:space="preserve"><value>Comment</value></data>
+  <data name="BookDetails.ReviewPlaceholder" xml:space="preserve"><value>Share your genuine experience</value></data>
+  <data name="BookDetails.SubmitReview" xml:space="preserve"><value>Submit review</value></data>
+  <data name="BookDetails.NoReviewsForBook" xml:space="preserve"><value>This book has no reviews yet.</value></data>
+  <data name="BookDetails.RelatedBooks" xml:space="preserve"><value>Books in the same category</value></data>
+  <data name="Cart.Title" xml:space="preserve"><value>Shopping cart</value></data>
+  <data name="Cart.YourCart" xml:space="preserve"><value>Your cart</value></data>
+  <data name="Cart.QuantityInCart" xml:space="preserve"><value>You have {0} items in your cart</value></data>
+  <data name="Cart.ContinueShopping" xml:space="preserve"><value>Continue shopping</value></data>
+  <data name="Cart.Empty" xml:space="preserve"><value>Your cart is empty</value></data>
+  <data name="Cart.EmptyPrompt" xml:space="preserve"><value>Discover your next great read at NAU BOOKS.</value></data>
+  <data name="Cart.ExploreBooks" xml:space="preserve"><value>Explore books</value></data>
+  <data name="Cart.RemainingOffers" xml:space="preserve"><value>{0} promotional spots left</value></data>
+  <data name="Cart.UpdateQuantity" xml:space="preserve"><value>Update quantity</value></data>
+  <data name="Cart.CopiesInStock" xml:space="preserve"><value>{0} copies in stock</value></data>
+  <data name="Cart.Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Cart.ConfirmRemove" xml:space="preserve"><value>Are you sure you want to remove this book from your cart?</value></data>
+  <data name="Cart.ClearCart" xml:space="preserve"><value>Clear cart</value></data>
+  <data name="Cart.ConfirmClear" xml:space="preserve"><value>Are you sure you want to clear your entire cart?</value></data>
+  <data name="Cart.OrderSummary" xml:space="preserve"><value>Order summary</value></data>
+  <data name="Cart.TotalQuantity" xml:space="preserve"><value>Total quantity</value></data>
+  <data name="Cart.Items" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Cart.Subtotal" xml:space="preserve"><value>Subtotal</value></data>
+  <data name="Cart.Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Cart.Checkout" xml:space="preserve"><value>Proceed to checkout</value></data>
+  <data name="Checkout.Title" xml:space="preserve"><value>Checkout</value></data>
+  <data name="Checkout.OrderTitle" xml:space="preserve"><value>Checkout</value></data>
+  <data name="Checkout.ShippingInfo" xml:space="preserve"><value>Delivery information</value></data>
+  <data name="Checkout.Recipient" xml:space="preserve"><value>Recipient's full name</value></data>
+  <data name="Checkout.Phone" xml:space="preserve"><value>Phone number</value></data>
+  <data name="Checkout.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Checkout.Province" xml:space="preserve"><value>Province / City</value></data>
+  <data name="Checkout.ProvincePlaceholder" xml:space="preserve"><value>For example: Nghe An</value></data>
+  <data name="Checkout.Ward" xml:space="preserve"><value>Ward / Commune</value></data>
+  <data name="Checkout.EnterWard" xml:space="preserve"><value>Enter ward / commune</value></data>
+  <data name="Checkout.Address" xml:space="preserve"><value>Street address</value></data>
+  <data name="Checkout.AddressPlaceholder" xml:space="preserve"><value>House number, street, village...</value></data>
+  <data name="Checkout.Note" xml:space="preserve"><value>Order notes</value></data>
+  <data name="Checkout.NotePlaceholder" xml:space="preserve"><value>Notes for the delivery driver...</value></data>
+  <data name="Checkout.PaymentMethod" xml:space="preserve"><value>Payment method</value></data>
+  <data name="Checkout.COD" xml:space="preserve"><value>Cash on delivery (COD)</value></data>
+  <data name="Checkout.BankTransfer" xml:space="preserve"><value>Bank transfer</value></data>
+  <data name="Checkout.TransferNotice" xml:space="preserve"><value>Bank transfer is currently recorded as a payment method only; online payment processing is not yet available.</value></data>
+  <data name="Checkout.YourOrder" xml:space="preserve"><value>Your order</value></data>
+  <data name="Checkout.Quantity" xml:space="preserve"><value>Quantity: {0}</value></data>
+  <data name="Checkout.PayableTotal" xml:space="preserve"><value>Total due</value></data>
+  <data name="Checkout.PlaceOrder" xml:space="preserve"><value>PLACE ORDER</value></data>
+  <data name="Checkout.BackToCart" xml:space="preserve"><value>Back to cart</value></data>
+  <data name="Order.SuccessTitle" xml:space="preserve"><value>Order placed successfully!</value></data>
+  <data name="Order.ThankYou" xml:space="preserve"><value>Thank you for shopping at NAU BOOKS.</value></data>
+  <data name="Order.Code" xml:space="preserve"><value>Order number:</value></data>
+  <data name="Order.Recipient" xml:space="preserve"><value>Recipient:</value></data>
+  <data name="Order.Payment" xml:space="preserve"><value>Payment:</value></data>
+  <data name="Order.Status" xml:space="preserve"><value>Status:</value></data>
+  <data name="Order.Total" xml:space="preserve"><value>Order total</value></data>
+  <data name="Order.ContinueShopping" xml:space="preserve"><value>Continue shopping</value></data>
+  <data name="Order.MyAccount" xml:space="preserve"><value>My account</value></data>
+  <data name="Payment.COD" xml:space="preserve"><value>Cash on delivery</value></data>
+  <data name="Payment.BankTransfer" xml:space="preserve"><value>Bank transfer</value></data>
+  <data name="Account.MyAccount" xml:space="preserve"><value>My account</value></data>
+  <data name="Account.Manage" xml:space="preserve"><value>Manage your NAU BOOKS account and activity</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>Welcome back!</value></data>
+  <data name="Account.Information" xml:space="preserve"><value>Account information</value></data>
+  <data name="Account.PurchaseActivity" xml:space="preserve"><value>Shopping activity</value></data>
+  <data name="Account.Greeting" xml:space="preserve"><value>Hello, {0}!</value></data>
+  <data name="Account.Thanks" xml:space="preserve"><value>Sharing knowledge — thank you for being with us.</value></data>
+  <data name="Account.Profile" xml:space="preserve"><value>Personal profile</value></data>
+  <data name="Account.ProfileManage" xml:space="preserve"><value>Manage your personal information</value></data>
+  <data name="Account.EmailReadOnly" xml:space="preserve"><value>Email can be changed only after email verification is available.</value></data>
+  <data name="Account.Gender" xml:space="preserve"><value>Gender</value></data>
+  <data name="Account.SelectGender" xml:space="preserve"><value>Select gender</value></data>
+  <data name="Account.BirthDate" xml:space="preserve"><value>Date of birth</value></data>
+  <data name="Account.Avatar" xml:space="preserve"><value>Profile picture</value></data>
+  <data name="Account.AvatarRules" xml:space="preserve"><value>JPG, PNG, or WEBP, up to 5 MB.</value></data>
+  <data name="Account.SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Account.AddressBook" xml:space="preserve"><value>Address book</value></data>
+  <data name="Account.ManageAddresses" xml:space="preserve"><value>Manage your delivery addresses</value></data>
+  <data name="Account.NoAddresses" xml:space="preserve"><value>You have no saved delivery addresses.</value></data>
+  <data name="Account.Default" xml:space="preserve"><value>Default</value></data>
+  <data name="Account.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Account.SetDefault" xml:space="preserve"><value>Set as default</value></data>
+  <data name="Account.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Account.ConfirmDeleteAddress" xml:space="preserve"><value>Are you sure you want to delete this address?</value></data>
+  <data name="Account.AddAddress" xml:space="preserve"><value>Add address</value></data>
+  <data name="Account.UpdateAddress" xml:space="preserve"><value>Update address</value></data>
+  <data name="Account.Recipient" xml:space="preserve"><value>Recipient</value></data>
+  <data name="Account.Province" xml:space="preserve"><value>Province / City</value></data>
+  <data name="Account.District" xml:space="preserve"><value>District</value></data>
+  <data name="Account.Ward" xml:space="preserve"><value>Ward / Commune</value></data>
+  <data name="Account.StreetAddress" xml:space="preserve"><value>Street address</value></data>
+  <data name="Account.MakeDefault" xml:space="preserve"><value>Set as default address</value></data>
+  <data name="Account.SaveAddress" xml:space="preserve"><value>Save address</value></data>
+  <data name="Account.CancelEdit" xml:space="preserve"><value>Cancel editing</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>Change password</value></data>
+  <data name="Account.Favorites" xml:space="preserve"><value>Favorite books</value></data>
+  <data name="Account.Vouchers" xml:space="preserve"><value>My vouchers</value></data>
+  <data name="Orders.Title" xml:space="preserve"><value>My orders</value></data>
+  <data name="Orders.Empty" xml:space="preserve"><value>You have no orders yet.</value></data>
+  <data name="Orders.ViewDetails" xml:space="preserve"><value>View details</value></data>
+  <data name="Notifications.Title" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Notifications.Empty" xml:space="preserve"><value>You have no notifications.</value></data>
+  <data name="Notifications.MarkRead" xml:space="preserve"><value>Mark as read</value></data>
+  <data name="Notifications.MarkAllRead" xml:space="preserve"><value>Mark all as read</value></data>
+  <data name="FlashSale.Title" xml:space="preserve"><value>FLASH SALE</value></data>
+  <data name="FlashSale.Description" xml:space="preserve"><value>Great books at great prices — while the offer lasts.</value></data>
+  <data name="FlashSale.EndsIn" xml:space="preserve"><value>Ends in</value></data>
+  <data name="FlashSale.StartsIn" xml:space="preserve"><value>Starts in</value></data>
+  <data name="FlashSale.Empty" xml:space="preserve"><value>No Flash Sale is available right now</value></data>
+  <data name="FlashSale.EmptyPrompt" xml:space="preserve"><value>Check back later for book offers.</value></data>
+  <data name="FlashSale.Ended" xml:space="preserve"><value>Flash Sale has ended</value></data>
+  <data name="FlashSale.EndedPrompt" xml:space="preserve"><value>The latest event has ended. Come back soon for new offers.</value></data>
+  <data name="FlashSale.SearchLabel" xml:space="preserve"><value>Search Flash Sale books</value></data>
+  <data name="FlashSale.SearchPlaceholder" xml:space="preserve"><value>Search by book title, author, or ISBN</value></data>
+  <data name="FlashSale.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="FlashSale.NoResults" xml:space="preserve"><value>No matching products were found</value></data>
+  <data name="FlashSale.TryAnotherSearch" xml:space="preserve"><value>Try another keyword or clear your search.</value></data>
+  <data name="FlashSale.Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="FlashSale.Next" xml:space="preserve"><value>Next</value></data>
+  <data name="FlashSale.ViewAll" xml:space="preserve"><value>View all</value></data>
+  <data name="FlashSale.ViewBook" xml:space="preserve"><value>View book</value></data>
+  <data name="FlashSale.SoldOut" xml:space="preserve"><value>Sold out</value></data>
+  <data name="FlashSale.Remaining" xml:space="preserve"><value>{0} offers left</value></data>
+  <data name="FlashSale.Sold" xml:space="preserve"><value>Sold {0}/{1}</value></data>
+  <data name="Christmas.Title" xml:space="preserve"><value>Christmas Decorating Space</value></data>
+  <data name="Christmas.Categories" xml:space="preserve"><value>Christmas categories</value></data>
+  <data name="Christmas.Products" xml:space="preserve"><value>Holiday best sellers</value></data>
+  <data name="Christmas.AddToCart" xml:space="preserve"><value>Add to cart</value></data>
+  <data name="Christmas.OutOfStock" xml:space="preserve"><value>Temporarily out of stock</value></data>
+  <data name="Christmas.InStock" xml:space="preserve"><value>In stock ({0})</value></data>
+  <data name="Common.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common.Error" xml:space="preserve"><value>An error occurred. Please try again.</value></data>
+  <data name="Footer.Tagline" xml:space="preserve"><value>We are with you on your journey through the world of books.</value></data>
+  <data name="Footer.About" xml:space="preserve"><value>About NAU BOOKS</value></data>
+  <data name="Footer.Introduction" xml:space="preserve"><value>About us</value></data>
+  <data name="Footer.Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Footer.News" xml:space="preserve"><value>News</value></data>
+  <data name="Footer.CustomerSupport" xml:space="preserve"><value>Customer support</value></data>
+  <data name="Footer.PurchaseGuide" xml:space="preserve"><value>Shopping guide</value></data>
+  <data name="Footer.ShippingPolicy" xml:space="preserve"><value>Shipping policy</value></data>
+  <data name="Footer.ReturnPolicy" xml:space="preserve"><value>Returns policy</value></data>
+  <data name="Footer.PrivacyPolicy" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="Footer.Connect" xml:space="preserve"><value>Connect with us</value></data>
+  <data name="Footer.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Footer.Hotline" xml:space="preserve"><value>Hotline</value></data>
+  <data name="Footer.Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Footer.WorkingHours" xml:space="preserve"><value>Business hours</value></data>
+  <data name="Footer.Copyright" xml:space="preserve"><value>© {0} NAU BOOKS. All rights reserved.</value></data>
+  <data name="Account.FavoritesEmpty" xml:space="preserve"><value>Your favorites list is empty.</value></data>
+  <data name="Account.FavoritesIntro" xml:space="preserve"><value>Books you have saved</value></data>
+  <data name="Account.Invoice" xml:space="preserve"><value>Invoice information</value></data>
+  <data name="Account.Member" xml:space="preserve"><value>NAU BOOKS member</value></data>
+  <data name="Account.RemoveFavorite" xml:space="preserve"><value>Remove from favorites</value></data>
+  <data name="Auth.BackToLogin" xml:space="preserve"><value>Back to sign in</value></data>
+  <data name="Auth.ConfirmPasswordChange" xml:space="preserve"><value>CONFIRM PASSWORD CHANGE</value></data>
+  <data name="Auth.EnterNewPassword" xml:space="preserve"><value>Enter a new password</value></data>
+  <data name="Auth.Login" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Auth.NewPassword" xml:space="preserve"><value>New password</value></data>
+  <data name="Auth.Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Auth.ResetPassword" xml:space="preserve"><value>Reset password</value></data>
+  <data name="Auth.ResetPasswordInstructions" xml:space="preserve"><value>Enter a new password for your NAU BOOKS account.</value></data>
+  <data name="Auth.TogglePassword" xml:space="preserve"><value>Show or hide password</value></data>
+  <data name="BookDetails.Images" xml:space="preserve"><value>Book images</value></data>
+  <data name="BookDetails.NoReviews" xml:space="preserve"><value>No reviews yet</value></data>
+  <data name="BookDetails.RatingAndCount" xml:space="preserve"><value>{0} ({1} reviews)</value></data>
+  <data name="BookDetails.RatingOutOfFive" xml:space="preserve"><value>{0} out of 5 stars</value></data>
+  <data name="BookDetails.StarRating" xml:space="preserve"><value>{0} stars</value></data>
+  <data name="BookDetails.ViewImage" xml:space="preserve"><value>View book image</value></data>
+  <data name="BookDetails.ZoomHint" xml:space="preserve"><value>Click to enlarge</value></data>
+  <data name="Books.StoreTitle" xml:space="preserve"><value>Books at NAU BOOKS</value></data>
+  <data name="Cart.Clear" xml:space="preserve"><value>Clear entire cart</value></data>
+  <data name="Cart.EmptyMessage" xml:space="preserve"><value>Discover your next great read at NAU BOOKS.</value></data>
+  <data name="Cart.PaymentNote" xml:space="preserve"><value>Checkout will be connected after order management is complete.</value></data>
+  <data name="Cart.Stock" xml:space="preserve"><value>{0} copies in stock</value></data>
+  <data name="Checkout.BankTransferNote" xml:space="preserve"><value>Bank transfer is currently recorded as a payment method only; online payment processing is not yet available.</value></data>
+  <data name="Checkout.CashOnDelivery" xml:space="preserve"><value>Cash on delivery (COD)</value></data>
+  <data name="Checkout.ConfirmOrder" xml:space="preserve"><value>PLACE ORDER</value></data>
+  <data name="Checkout.DeliveryInformation" xml:space="preserve"><value>Delivery information</value></data>
+  <data name="Checkout.Heading" xml:space="preserve"><value>Checkout</value></data>
+  <data name="Checkout.OrderCode" xml:space="preserve"><value>Order number</value></data>
+  <data name="Checkout.RecipientName" xml:space="preserve"><value>Recipient's full name</value></data>
+  <data name="Checkout.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Checkout.SuccessHeading" xml:space="preserve"><value>Order placed successfully!</value></data>
+  <data name="Checkout.SuccessTitle" xml:space="preserve"><value>Order placed successfully</value></data>
+  <data name="Checkout.ThankYou" xml:space="preserve"><value>Thank you for shopping at NAU BOOKS.</value></data>
+  <data name="Checkout.TotalPayment" xml:space="preserve"><value>Total due</value></data>
+  <data name="Checkout.WardPlaceholder" xml:space="preserve"><value>Enter ward / commune</value></data>
+  <data name="Christmas.BestSellers" xml:space="preserve"><value>Holiday best sellers</value></data>
+  <data name="Christmas.Explore" xml:space="preserve"><value>EXPLORE</value></data>
+  <data name="Christmas.Eyebrow" xml:space="preserve"><value>HOLIDAY READING SEASON</value></data>
+  <data name="Christmas.HeroCaption" xml:space="preserve"><value>Share knowledge and spread kindness</value></data>
+  <data name="Christmas.ImageNumber" xml:space="preserve"><value>Christmas image {0}</value></data>
+  <data name="Christmas.Mascot" xml:space="preserve"><value>NAU BOOKS' Christmas book mascot</value></data>
+  <data name="Christmas.NextImage" xml:space="preserve"><value>Next Christmas image</value></data>
+  <data name="Christmas.NoProductsInCategory" xml:space="preserve"><value>No products in this category yet.</value></data>
+  <data name="Christmas.Popular" xml:space="preserve"><value>POPULAR PICKS</value></data>
+  <data name="Christmas.PreviewNotice" xml:space="preserve"><value>Admin preview — this campaign is not yet public.</value></data>
+  <data name="Christmas.PreviousImage" xml:space="preserve"><value>Previous Christmas image</value></data>
+  <data name="Christmas.PromotionBanner" xml:space="preserve"><value>NAU BOOKS special Christmas offers</value></data>
+  <data name="Christmas.SectionTitle" xml:space="preserve"><value>Christmas Wonderland</value></data>
+  <data name="ChristmasEvent.DefaultTitle" xml:space="preserve"><value>PEACEFUL CHRISTMAS – WITH NAU BOOKS</value></data>
+  <data name="ChristmasEvent.Intro" xml:space="preserve"><value>Celebrate a warm holiday season with NAU BOOKS, sharing knowledge and thoughtful gifts.</value></data>
+  <data name="ChristmasEvent.CountdownTitle" xml:space="preserve"><value>COUNTDOWN TO CHRISTMAS</value></data>
+  <data name="ChristmasEvent.Days" xml:space="preserve"><value>Days</value></data>
+  <data name="ChristmasEvent.Hours" xml:space="preserve"><value>Hours</value></data>
+  <data name="ChristmasEvent.Minutes" xml:space="preserve"><value>Minutes</value></data>
+  <data name="ChristmasEvent.Seconds" xml:space="preserve"><value>Seconds</value></data>
+  <data name="ChristmasEvent.Arrived" xml:space="preserve"><value>Christmas is here! Wishing you a peaceful holiday.</value></data>
+  <data name="ChristmasEvent.Gallery" xml:space="preserve"><value>Christmas moments</value></data>
+  <data name="ChristmasEvent.PromotionTitle" xml:space="preserve"><value>Christmas offers</value></data>
+  <data name="ChristmasEvent.PromotionText" xml:space="preserve"><value>Discover books and gifts selected for the holiday season.</value></data>
+  <data name="ChristmasEvent.ProductsEmpty" xml:space="preserve"><value>No suitable books are available to feature yet.</value></data>
+  <data name="ChristmasEvent.CategoriesEmpty" xml:space="preserve"><value>Christmas categories will be available soon.</value></data>
+  <data name="ChristmasEvent.EventPeriod" xml:space="preserve"><value>Event period</value></data>
+  <data name="ChristmasEvent.Location" xml:space="preserve"><value>Location</value></data>
+  <data name="BestSellers.Title" xml:space="preserve"><value>BEST SELLERS</value></data>
+  <data name="BestSellers.CategoryNavigation" xml:space="preserve"><value>Book categories</value></data>
+  <data name="BestSellers.FeaturedTab" xml:space="preserve"><value>NAU BOOKS picks</value></data>
+  <data name="BestSellers.FeaturedFallback" xml:space="preserve"><value>No orders have been delivered yet; showing books selected by the Admin.</value></data>
+  <data name="BestSellers.NoFeatured" xml:space="preserve"><value>No priority books have been selected yet.</value></data>
+  <data name="BestSellers.NoCategorySales" xml:space="preserve"><value>No books have been sold in this category yet.</value></data>
+  <data name="BestSellers.NoProducts" xml:space="preserve"><value>No eligible books are available to rank.</value></data>
+  <data name="BestSellers.Sold" xml:space="preserve"><value>{0} sold</value></data>
+  <data name="BestSellers.Top" xml:space="preserve"><value>TOP {0}</value></data>
+  <data name="BestSellers.Priority" xml:space="preserve"><value>PICK {0}</value></data>
+  <data name="BestSellers.Author" xml:space="preserve"><value>Author</value></data>
+  <data name="BestSellers.Publisher" xml:space="preserve"><value>Publisher</value></data>
+  <data name="BestSellers.ReviewCount" xml:space="preserve"><value>{0} reviews</value></data>
+  <data name="BestSellers.NoReviews" xml:space="preserve"><value>No reviews yet</value></data>
+  <data name="BestSellers.Description" xml:space="preserve"><value>Book description</value></data>
+  <data name="BestSellers.EmptyDescription" xml:space="preserve"><value>No description is available for this book.</value></data>
+  <data name="BestSellers.Discount" xml:space="preserve"><value>-{0}%</value></data>
+  <data name="BestSellers.AddToCart" xml:space="preserve"><value>ADD TO CART</value></data>
+  <data name="BestSellers.ViewDetails" xml:space="preserve"><value>VIEW DETAILS</value></data>
+  <data name="BestSellers.Ranking" xml:space="preserve"><value>Best-selling book rankings</value></data>
+  <data name="Common.All" xml:space="preserve"><value>All</value></data>
+  <data name="Common.Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Common.Featured" xml:space="preserve"><value>Featured</value></data>
+  <data name="Common.Female" xml:space="preserve"><value>Female</value></data>
+  <data name="Common.Keyword" xml:space="preserve"><value>Keyword</value></data>
+  <data name="Common.Male" xml:space="preserve"><value>Male</value></data>
+  <data name="Common.New" xml:space="preserve"><value>New</value></data>
+  <data name="Common.Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Common.Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Common.Page" xml:space="preserve"><value>Page</value></data>
+  <data name="Common.Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Common.ProductCount" xml:space="preserve"><value>{0} products</value></data>
+  <data name="Common.ProductPagination" xml:space="preserve"><value>Product pagination</value></data>
+  <data name="Common.Products" xml:space="preserve"><value>products</value></data>
+  <data name="Common.Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Common.Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Common.Tagline" xml:space="preserve"><value>Sharing knowledge — connecting futures</value></data>
+  <data name="Common.View" xml:space="preserve"><value>View</value></data>
+  <data name="FlashSale.ComeBackLater" xml:space="preserve"><value>Come back later to discover more book deals.</value></data>
+  <data name="FlashSale.EndedMessage" xml:space="preserve"><value>This Flash Sale has ended. Check back for new offers.</value></data>
+  <data name="FlashSale.NextProduct" xml:space="preserve"><value>Next Flash Sale product</value></data>
+  <data name="FlashSale.NotAvailable" xml:space="preserve"><value>No Flash Sale is available right now</value></data>
+  <data name="FlashSale.Pagination" xml:space="preserve"><value>Flash Sale pagination</value></data>
+  <data name="FlashSale.PreviousProduct" xml:space="preserve"><value>Previous Flash Sale product</value></data>
+  <data name="FlashSale.RemainingUnknown" xml:space="preserve"><value>Limited quantity</value></data>
+  <data name="Notifications.UnreadCount" xml:space="preserve"><value>{0} unread notifications</value></data>
+  <data name="Orders.AllOrders" xml:space="preserve"><value>All orders</value></data>
+  <data name="Orders.BackToList" xml:space="preserve"><value>Order list</value></data>
+  <data name="Orders.CancelledMessage" xml:space="preserve"><value>This order has been cancelled.</value></data>
+  <data name="Orders.CancelOrder" xml:space="preserve"><value>Cancel order</value></data>
+  <data name="Orders.ConfirmCancel" xml:space="preserve"><value>Are you sure you want to cancel this order?</value></data>
+  <data name="Orders.CurrentStatus" xml:space="preserve"><value>Current status</value></data>
+  <data name="Orders.Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Orders.DetailTitle" xml:space="preserve"><value>Order details</value></data>
+  <data name="Orders.Filter" xml:space="preserve"><value>Filter orders</value></data>
+  <data name="Orders.FilterByStatus" xml:space="preserve"><value>Filter by status</value></data>
+  <data name="Orders.ItemsSubtotal" xml:space="preserve"><value>Items subtotal</value></data>
+  <data name="Orders.NoAddress" xml:space="preserve"><value>No address information</value></data>
+  <data name="Orders.NoNote" xml:space="preserve"><value>No notes</value></data>
+  <data name="Orders.NoProducts" xml:space="preserve"><value>No products in this order.</value></data>
+  <data name="Orders.NoStatusUpdates" xml:space="preserve"><value>No additional status updates yet.</value></data>
+  <data name="Orders.NotProvided" xml:space="preserve"><value>Not provided</value></data>
+  <data name="Orders.OrderDate" xml:space="preserve"><value>Order date</value></data>
+  <data name="Orders.PaymentStatus" xml:space="preserve"><value>Payment status</value></data>
+  <data name="Orders.ProductsOrdered" xml:space="preserve"><value>Items ordered</value></data>
+  <data name="Orders.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Orders.Status.Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Orders.Status.Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Orders.Status.Delivered" xml:space="preserve"><value>Delivered</value></data>
+  <data name="Orders.Status.Pending" xml:space="preserve"><value>Pending confirmation</value></data>
+  <data name="Orders.Status.Shipping" xml:space="preserve"><value>Shipping</value></data>
+  <data name="Orders.StatusHistory" xml:space="preserve"><value>Status history</value></data>
+  <data name="Orders.Step.Confirmed" xml:space="preserve"><value>Order confirmed</value></data>
+  <data name="Orders.Step.Delivered" xml:space="preserve"><value>Delivered successfully</value></data>
+  <data name="Orders.Step.Placed" xml:space="preserve"><value>Order placed</value></data>
+  <data name="Orders.Step.Review" xml:space="preserve"><value>Review</value></data>
+  <data name="Orders.Step.Shipping" xml:space="preserve"><value>With carrier</value></data>
+  <data name="Orders.TotalOrders" xml:space="preserve"><value>{0} orders in total</value></data>
+  <data name="Orders.TrackOrders" xml:space="preserve"><value>Track your orders and delivery status.</value></data>
+  <data name="Product.AddToCart" xml:space="preserve"><value>Add to cart</value></data>
+  <data name="Product.Author" xml:space="preserve"><value>Author</value></data>
+  <data name="Product.BookCover" xml:space="preserve"><value>Cover of {0}</value></data>
+  <data name="Product.BuyNow" xml:space="preserve"><value>Buy now</value></data>
+  <data name="Product.InStock" xml:space="preserve"><value>In stock ({0})</value></data>
+  <data name="Product.OutOfStock" xml:space="preserve"><value>Out of stock</value></data>
+  <data name="Product.ViewBook" xml:space="preserve"><value>View {0}</value></data>
+  <data name="Product.ViewBookAction" xml:space="preserve"><value>View book</value></data>
+  <data name="Product.ViewDetails" xml:space="preserve"><value>View details</value></data>
+  <data name="Voucher.Available" xml:space="preserve"><value>Available</value></data>
+  <data name="Voucher.CartTotal" xml:space="preserve"><value>Current cart total</value></data>
+  <data name="Voucher.DiscountAmount" xml:space="preserve"><value>Save {0}</value></data>
+  <data name="Voucher.DiscountPercent" xml:space="preserve"><value>Save {0}%</value></data>
+  <data name="Voucher.Empty" xml:space="preserve"><value>You have no vouchers yet.</value></data>
+  <data name="Voucher.EmptyHint" xml:space="preserve"><value>Vouchers linked to your account will appear here.</value></data>
+  <data name="Voucher.Expired" xml:space="preserve"><value>Expired / no longer valid</value></data>
+  <data name="Voucher.ExpiresOn" xml:space="preserve"><value>Expires</value></data>
+  <data name="Voucher.MinimumOrder" xml:space="preserve"><value>Minimum order {0}</value></data>
+  <data name="Voucher.NoItems" xml:space="preserve"><value>No vouchers in this group.</value></data>
+  <data name="Voucher.Used" xml:space="preserve"><value>Used</value></data>
+  <data name="Account.InvoiceEmail" xml:space="preserve"><value>Invoice email</value></data>
+  <data name="Account.InvoiceIntro" xml:space="preserve"><value>Save these details for future invoices.</value></data>
+  <data name="Account.InvoiceTitle" xml:space="preserve"><value>VAT invoice information</value></data>
+  <data name="Account.SaveInvoice" xml:space="preserve"><value>Save invoice information</value></data>
+  <data name="Account.TaxName" xml:space="preserve"><value>Individual / business name</value></data>
+  <data name="Account.TaxNumber" xml:space="preserve"><value>Tax identification number</value></data>
+  <data name="Account.UpdatePassword" xml:space="preserve"><value>Update password</value></data>
+  <data name="Auth.ConfirmNewPassword" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="Auth.CurrentPassword" xml:space="preserve"><value>Current password</value></data>
+  <data name="Books.BackToList" xml:space="preserve"><value>Back to the book list</value></data>
+  <data name="Books.NotFound" xml:space="preserve"><value>Book not found</value></data>
+  <data name="Books.NotFoundMessage" xml:space="preserve"><value>This book may have been removed or the link may no longer be valid.</value></data>
+  <data name="Home.PrivacyText" xml:space="preserve"><value>NAU BOOKS respects and protects customers' personal information. We use only the data needed to provide and improve our services.</value></data>
+  <data name="Home.PrivacyTitle" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>Please complete this field.</value></data>
+  <data name="Validation.InvalidEmail" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Validation.InvalidPhone" xml:space="preserve"><value>Enter a valid phone number.</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>Password must be at least 8 characters long.</value></data>
+  <data name="Validation.PasswordMismatch" xml:space="preserve"><value>The password confirmation does not match.</value></data>
+  <data name="Validation.InvalidRating" xml:space="preserve"><value>Select a rating from 1 to 5 stars.</value></data>
+  <data name="Validation.ReviewLength" xml:space="preserve"><value>Your review must be between 10 and 2,000 characters.</value></data>
+  <data name="Validation.InvalidTaxNumber" xml:space="preserve"><value>Enter a valid tax identification number.</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>The email, phone number, or password is incorrect.</value></data>
+  <data name="Account.TermsRequired" xml:space="preserve"><value>You must agree to the terms of use.</value></data>
+  <data name="Account.EmailAlreadyUsed" xml:space="preserve"><value>This email address is already in use.</value></data>
+  <data name="Account.RegisterSuccess" xml:space="preserve"><value>Your account was created. Please sign in.</value></data>
+  <data name="Account.ForgotPasswordNotice" xml:space="preserve"><value>If this email exists in our system, password reset instructions will be sent to it.</value></data>
+  <data name="Account.ResetLinkInvalid" xml:space="preserve"><value>This password reset link is invalid.</value></data>
+  <data name="Account.ResetLinkExpired" xml:space="preserve"><value>This link has expired or is invalid. Please request a new one.</value></data>
+  <data name="Account.ResetPasswordSuccess" xml:space="preserve"><value>Your password has been changed. You can now sign in with the new password.</value></data>
+  <data name="Account.InvalidGender" xml:space="preserve"><value>The selected gender is invalid.</value></data>
+  <data name="Account.BirthDateInFuture" xml:space="preserve"><value>Date of birth cannot be in the future.</value></data>
+  <data name="Account.InvalidAvatar" xml:space="preserve"><value>The avatar must be JPG, PNG, or WEBP and no larger than 5 MB.</value></data>
+  <data name="Account.ProfileSaveFailed" xml:space="preserve"><value>We couldn't save your profile right now. Please try again later.</value></data>
+  <data name="Account.ProfileSaveSuccess" xml:space="preserve"><value>Your profile has been updated.</value></data>
+  <data name="Account.AddressInvalid" xml:space="preserve"><value>The address information is invalid.</value></data>
+  <data name="Account.AddressIdInvalid" xml:space="preserve"><value>The address ID is invalid.</value></data>
+  <data name="Account.AddressSaveFailed" xml:space="preserve"><value>We couldn't save the address. Reload the page and try again.</value></data>
+  <data name="Account.AddressSaveSuccess" xml:space="preserve"><value>Delivery address saved.</value></data>
+  <data name="Account.AddressDefaultSuccess" xml:space="preserve"><value>Default address updated.</value></data>
+  <data name="Account.AddressNotFound" xml:space="preserve"><value>No address belonging to your account was found.</value></data>
+  <data name="Account.AddressDeleteSuccess" xml:space="preserve"><value>Address deleted.</value></data>
+  <data name="Account.PasswordChangeFailed" xml:space="preserve"><value>We couldn't change your password. Check your current password and try again.</value></data>
+  <data name="Account.PasswordChangeSuccess" xml:space="preserve"><value>Your password has been changed.</value></data>
+  <data name="Account.InvoiceSaveSuccess" xml:space="preserve"><value>Invoice information saved.</value></data>
+  <data name="Account.InvoiceSaveFailed" xml:space="preserve"><value>We couldn't save the information. Please try again.</value></data>
+  <data name="Chat.Assistant" xml:space="preserve"><value>NAU BOOKS Assistant</value></data>
+  <data name="Chat.ConnectionError" xml:space="preserve"><value>Unable to connect to Live Chat.</value></data>
+  <data name="Chat.EmailOptional" xml:space="preserve"><value>Email (optional)</value></data>
+  <data name="Chat.Greeting" xml:space="preserve"><value>Hello!</value></data>
+  <data name="Chat.HelpPrompt" xml:space="preserve"><value>Need help finding a book, placing an order, or choosing a product?</value></data>
+  <data name="Chat.HistoryError" xml:space="preserve"><value>Unable to load chat history.</value></data>
+  <data name="Chat.MessagePlaceholder" xml:space="preserve"><value>Type a message...</value></data>
+  <data name="Chat.Minimize" xml:space="preserve"><value>Minimize chat</value></data>
+  <data name="Chat.Name" xml:space="preserve"><value>Your full name</value></data>
+  <data name="Chat.Open" xml:space="preserve"><value>Open online support</value></data>
+  <data name="Chat.Panel" xml:space="preserve"><value>Chat with NAU BOOKS</value></data>
+  <data name="Chat.PhoneOptional" xml:space="preserve"><value>Phone number (optional)</value></data>
+  <data name="Chat.RequiredName" xml:space="preserve"><value>Please enter your name.</value></data>
+  <data name="Chat.Send" xml:space="preserve"><value>Send message</value></data>
+  <data name="Chat.SendError" xml:space="preserve"><value>Unable to send the message. Please try again.</value></data>
+  <data name="Chat.SignalRError" xml:space="preserve"><value>Chat connection could not be loaded.</value></data>
+  <data name="Chat.Start" xml:space="preserve"><value>START CHAT</value></data>
+  <data name="Chat.StartError" xml:space="preserve"><value>Unable to start the chat.</value></data>
+  <data name="Chat.Tagline" xml:space="preserve"><value>NAU BOOKS — Your companion in knowledge</value></data>
+  <data name="Chat.Welcome" xml:space="preserve"><value>Welcome to NAU BOOKS.</value></data>
+  <data name="Error.DevelopmentMode" xml:space="preserve"><value>Development mode</value></data>
+  <data name="Error.DevelopmentWarning" xml:space="preserve"><value>Development mode should not be enabled on a deployed website because it may expose sensitive exception details. For local debugging, set ASPNETCORE_ENVIRONMENT to Development and restart the app.</value></data>
+  <data name="Error.Heading" xml:space="preserve"><value>An error occurred while processing your request.</value></data>
+  <data name="Error.RequestId" xml:space="preserve"><value>Request ID</value></data>
+  <data name="Error.Title" xml:space="preserve"><value>Error</value></data>
+  <data name="Home.FooterBanners" xml:space="preserve"><value>Footer banners</value></data>
+  <data name="Home.PromoBanners" xml:space="preserve"><value>Promotional banners</value></data>
+  <data name="Cart.Error.InvalidAccount" xml:space="preserve"><value>Invalid account.</value></data>
+  <data name="Cart.Error.InvalidBookId" xml:space="preserve"><value>Invalid book ID.</value></data>
+  <data name="Cart.Error.InvalidQuantity" xml:space="preserve"><value>Invalid book quantity.</value></data>
+  <data name="Cart.Error.BookUnavailable" xml:space="preserve"><value>This book does not exist or is no longer available.</value></data>
+  <data name="Cart.Error.StockLimit" xml:space="preserve"><value>Only {0} copies of this book are in stock.</value></data>
+  <data name="Cart.Error.InvalidProduct" xml:space="preserve"><value>Invalid product.</value></data>
+  <data name="Cart.Error.PositiveQuantity" xml:space="preserve"><value>Quantity must be greater than zero.</value></data>
+  <data name="Cart.Error.ProductUnavailable" xml:space="preserve"><value>This product is no longer available.</value></data>
+  <data name="Cart.Error.QuantityStockLimit" xml:space="preserve"><value>The quantity exceeds available stock. Only {0} copies remain.</value></data>
+  <data name="Cart.Error.ProductNotInCart" xml:space="preserve"><value>This product was not found in your cart.</value></data>
+  <data name="Cart.Error.RemoveFailed" xml:space="preserve"><value>Unable to remove the product.</value></data>
+  <data name="Cart.Error.Empty" xml:space="preserve"><value>Your cart is empty.</value></data>
+  <data name="Cart.Error.NoLongerAvailable" xml:space="preserve"><value>The products in your cart are no longer available.</value></data>
+  <data name="Cart.Success.Added" xml:space="preserve"><value>Book added to your cart.</value></data>
+  <data name="Cart.Success.QuantityUpdated" xml:space="preserve"><value>Product quantity updated.</value></data>
+  <data name="Cart.Success.Removed" xml:space="preserve"><value>Product removed from your cart.</value></data>
+  <data name="Cart.Success.Cleared" xml:space="preserve"><value>Your cart has been cleared.</value></data>
+  <data name="Order.Error.InvalidAccount" xml:space="preserve"><value>Invalid account.</value></data>
+  <data name="Order.Error.InvalidRequest" xml:space="preserve"><value>Invalid order information.</value></data>
+  <data name="Order.Error.PrepareUnavailable" xml:space="preserve"><value>We couldn't verify the order right now. Your cart is unchanged; please try again.</value></data>
+  <data name="Order.Error.DeliveryRequired" xml:space="preserve"><value>Enter all required delivery information.</value></data>
+  <data name="Order.Error.InvalidPaymentMethod" xml:space="preserve"><value>Invalid payment method.</value></data>
+  <data name="Order.Error.InvalidCartItem" xml:space="preserve"><value>Invalid product information in your cart.</value></data>
+  <data name="Order.Error.BookUnavailable" xml:space="preserve"><value>A product in your cart is no longer available.</value></data>
+  <data name="Order.Error.StockLimit" xml:space="preserve"><value>Only {1} copies of '{0}' are in stock.</value></data>
+  <data name="Order.Error.FlashSaleSoldOut" xml:space="preserve"><value>The Flash Sale allocation for '{0}' is sold out. Refresh your cart.</value></data>
+  <data name="Order.Error.FlashSaleLimit" xml:space="preserve"><value>Only {1} Flash Sale spots remain for '{0}'.</value></data>
+  <data name="Order.Error.ReservationRollbackFailed" xml:space="preserve"><value>The order could not be completed and inventory or offer reservations could not be fully restored. Support has been notified for reconciliation.</value></data>
+  <data name="Order.Error.BookChanged" xml:space="preserve"><value>The price or availability of '{0}' changed. Refresh your cart and try again.</value></data>
+  <data name="Order.Error.FlashSaleEnded" xml:space="preserve"><value>The Flash Sale offer for '{0}' just ended or sold out. Please try again.</value></data>
+  <data name="Order.Success" xml:space="preserve"><value>Order placed successfully! Order number: {0}</value></data>
+  <data name="Order.Error.UncertainState" xml:space="preserve"><value>We couldn't confirm the order status. Contact support before trying again.</value></data>
+  <data name="Order.Error.CodeRetriesExhausted" xml:space="preserve"><value>We couldn't generate a unique order number after several attempts. Your cart is unchanged; please try again later or contact support.</value></data>
+  <data name="Order.Error.CreateFailed" xml:space="preserve"><value>The order was not completed. Your cart is unchanged; please try again later or contact support.</value></data>
+  <data name="Order.Error.InvalidOrder" xml:space="preserve"><value>Invalid order.</value></data>
+  <data name="Order.Error.NotFound" xml:space="preserve"><value>Order not found.</value></data>
+  <data name="Order.Error.CancelPendingOnly" xml:space="preserve"><value>Only orders awaiting confirmation can be cancelled here. Contact support for assistance.</value></data>
+  <data name="Order.Error.AlreadyPaid" xml:space="preserve"><value>This order has been paid. Contact support to discuss available options.</value></data>
+  <data name="Order.Error.StatusChanged" xml:space="preserve"><value>The order status changed. Refresh the page.</value></data>
+  <data name="Order.Error.CancelledStockReview" xml:space="preserve"><value>The order was cancelled, but inventory could not be fully updated. Support has been notified for reconciliation.</value></data>
+  <data name="Order.Success.Cancelled" xml:space="preserve"><value>Order cancelled and inventory restored.</value></data>
+  <data name="Books.CatalogError" xml:space="preserve"><value>Book listings are temporarily unavailable.</value></data>
+  <data name="Books.DetailsError" xml:space="preserve"><value>Book information is temporarily unavailable.</value></data>
+  <data name="BookDetails.ReviewSaveError" xml:space="preserve"><value>We couldn't save your review. Please try again later.</value></data>
+</root>
