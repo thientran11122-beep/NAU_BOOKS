@@ -1,0 +1,76 @@
+@model ChristmasWheelAdminIndexViewModel
+@using NAU_BOOKS.Web.ViewModels
+
+@{
+    ViewData["Title"] = "Vòng quay Giáng Sinh";
+}
+
+<section class="wheel-admin-page">
+    <header class="wheel-admin-heading">
+        <div>
+            <h1><i class="bi bi-gift-fill"></i> Vòng quay Giáng Sinh</h1>
+            <p>Quản lý chương trình, giải thưởng, xác suất và kết quả quay.</p>
+        </div>
+        <div class="wheel-admin-actions">
+            <a asp-action="Winners" class="btn btn-outline-secondary"><i class="bi bi-trophy"></i> Lịch sử & người trúng</a>
+            <a asp-action="Create" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Tạo chương trình</a>
+        </div>
+    </header>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <div class="wheel-admin-card">
+        @if (Model.Programs.Count == 0)
+        {
+            <div class="wheel-admin-empty">
+                <i class="bi bi-calendar2-heart"></i>
+                <h2>Chưa có chương trình vòng quay</h2>
+                <p>Tạo và cấu hình chương trình trước khi khách hàng có thể tham gia.</p>
+                <a asp-action="Create" class="btn btn-danger">Tạo chương trình</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle wheel-admin-table">
+                    <thead>
+                    <tr><th>Chương trình</th><th>Thời gian (UTC+7)</th><th>Trạng thái</th><th>Giải đang bật</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var program in Model.Programs)
+                    {
+                        <tr>
+                            <td><strong>@program.Name</strong><small>@program.Description</small></td>
+                            <td>@program.StartsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")<small>đến @program.EndsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</small></td>
+                            <td><span class="badge @(program.IsActive ? "text-bg-success" : "text-bg-secondary")">@(program.IsActive ? "Đang bật" : "Đã tắt")</span></td>
+                            <td>@program.Prizes.Count(prize => prize.IsActive) / @program.Prizes.Count</td>
+                            <td>
+                                <div class="wheel-row-actions">
+                                    <a asp-action="Edit" asp-route-id="@program.Id" class="btn btn-sm btn-outline-primary">Cấu hình</a>
+                                    <a asp-action="Winners" asp-route-programId="@program.Id" class="btn btn-sm btn-outline-secondary">Lịch sử</a>
+                                    <form asp-action="ToggleStatus" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@program.Id" />
+                                        <button class="btn btn-sm @(program.IsActive ? "btn-outline-danger" : "btn-outline-success")" type="submit">@(program.IsActive ? "Tắt" : "Bật")</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin-christmas-wheel.css" asp-append-version="true" />
+}

@@ -221,6 +221,55 @@
                 </div>
             </div>
         </section>
+
+        <section class="admin-card settings-card">
+            <div class="settings-card-heading">
+                <span class="settings-section-icon"><i class="bi bi-qr-code-scan"></i></span>
+                <div>
+                    <h2>Thanh toán chuyển khoản VietQR</h2>
+                    <p>Thông tin này được lưu trong cài đặt website hiện có; mã QR sẽ chứa số tiền và mã đơn riêng.</p>
+                </div>
+            </div>
+
+            <div class="settings-form-grid">
+                <div class="settings-field settings-field-wide">
+                    <div class="form-check form-switch">
+                        <input asp-for="BankTransferEnabled" class="form-check-input" role="switch" />
+                        <label asp-for="BankTransferEnabled" class="form-check-label fw-semibold">
+                            Bật thanh toán chuyển khoản
+                        </label>
+                    </div>
+                    <span asp-validation-for="BankTransferEnabled" class="text-danger"></span>
+                </div>
+                <div class="settings-field">
+                    <label asp-for="BankName" class="form-label">Tên ngân hàng</label>
+                    <input asp-for="BankName" class="form-control" maxlength="100" />
+                    <span asp-validation-for="BankName" class="text-danger"></span>
+                </div>
+                <div class="settings-field">
+                    <label asp-for="BankBin" class="form-label">Mã BIN (6 chữ số)</label>
+                    <input asp-for="BankBin" class="form-control" inputmode="numeric" maxlength="6" />
+                    <span asp-validation-for="BankBin" class="text-danger"></span>
+                </div>
+                <div class="settings-field">
+                    <label asp-for="BankAccountNumber" class="form-label">Số tài khoản</label>
+                    <input asp-for="BankAccountNumber" class="form-control" maxlength="30" />
+                    <span asp-validation-for="BankAccountNumber" class="text-danger"></span>
+                </div>
+                <div class="settings-field">
+                    <label asp-for="BankAccountName" class="form-label">Tên chủ tài khoản</label>
+                    <input asp-for="BankAccountName" class="form-control" maxlength="120" />
+                    <span asp-validation-for="BankAccountName" class="text-danger"></span>
+                </div>
+                <div class="settings-field settings-field-wide">
+                    <label asp-for="BankTransferContentTemplate" class="form-label">Nội dung chuyển khoản mẫu</label>
+                    <input asp-for="BankTransferContentTemplate" class="form-control" maxlength="80"
+                           placeholder="NAUBOOKS {OrderCode}" />
+                    <small class="form-text">Bắt buộc giữ nguyên token <code>{OrderCode}</code> để đối soát từng đơn.</small>
+                    <span asp-validation-for="BankTransferContentTemplate" class="text-danger"></span>
+                </div>
+            </div>
+        </section>
     </div>
 
     <div class="settings-save-bar">

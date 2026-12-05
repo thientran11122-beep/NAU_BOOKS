@@ -21,6 +21,10 @@ namespace NAU_BOOKS.Web.Models
         [BsonElement("items")]
         public List<CartItem> Items { get; set; } = new();
 
+        [BsonElement("appliedVoucherCode")]
+        [BsonIgnoreIfNull]
+        public string? AppliedVoucherCode { get; set; }
+
         // Ngày cập nhật giỏ hàng
         [BsonElement("updatedAt")]
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;

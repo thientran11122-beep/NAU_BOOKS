@@ -1,0 +1,110 @@
+@model ChristmasWheelWinnersViewModel
+@using NAU_BOOKS.Web.ViewModels
+@{
+    ViewData["Title"] = "Lịch sử vòng quay";
+    var selectedStatus = ViewBag.SelectedStatus as string ?? string.Empty;
+}
+
+<section class="wheel-admin-page">
+    <header class="wheel-admin-heading">
+        <div><h1><i class="bi bi-trophy-fill"></i> Lịch sử & người trúng</h1><p>Thông tin người chơi chỉ hiển thị trong khu vực quản trị.</p></div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Các chương trình</a>
+    </header>
+    @if (TempData["Error"] is string error) { <div class="alert alert-danger">@error</div> }
+    @if (TempData["Success"] is string success) { <div class="alert alert-success">@success</div> }
+
+    <form method="get" class="wheel-admin-filter">
+        <label class="form-label" for="programId">Chương trình</label>
+        <select id="programId" name="programId" class="form-select">
+            <option value="">Tất cả</option>
+            @foreach (var program in Model.Programs)
+            {
+                <option value="@program.Id" selected="@(program.Id == Model.ProgramId)">@program.Name</option>
+            }
+        </select>
+        <label class="form-label" for="status">Trạng thái</label>
+        <select id="status" name="status" class="form-select">
+            <option value="">Tất cả</option>
+            <option value="PendingDelivery" selected="@(selectedStatus == "PendingDelivery")">Chờ trao</option>
+            <option value="VoucherIssued" selected="@(selectedStatus == "VoucherIssued")">Voucher đã cấp</option>
+            <option value="Fulfilled" selected="@(selectedStatus == "Fulfilled")">Đã trao</option>
+            <option value="NoPrize" selected="@(selectedStatus == "NoPrize")">Không trúng</option>
+        </select>
+        <button class="btn btn-danger" type="submit">Lọc</button>
+    </form>
+
+    <div class="wheel-admin-card">
+        @if (Model.Winners.Count == 0)
+        {
+            <p class="wheel-admin-empty">Chưa có kết quả phù hợp.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle wheel-admin-table">
+                    <thead><tr><th>Người chơi</th><th>Phần thưởng</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                    <tbody>
+                    @foreach (var entry in Model.Winners)
+                    {
+                        <tr>
+                            <td><strong>@entry.CustomerName</strong><small>@entry.CustomerEmail</small></td>
+                            <td><strong>@entry.Spin.PrizeName</strong>@if (!string.IsNullOrWhiteSpace(entry.Spin.VoucherCode)) { <small>Mã: @entry.Spin.VoucherCode</small> }</td>
+                            <td>@entry.Spin.SpunAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</td>
+                            <td><span class="badge @(entry.Spin.Status == "Fulfilled" ? "text-bg-success" : entry.Spin.Status == "NoPrize" ? "text-bg-secondary" : "text-bg-warning")">@entry.Spin.Status</span></td>
+                            <td>
+                                @if (entry.Spin.RewardType == ChristmasWheelRewardTypes.Physical && entry.Spin.Status == "PendingDelivery")
+                                {
+                                    <form asp-action="Fulfill" method="post" class="wheel-inline-form">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="spinId" value="@entry.Spin.Id" />
+                                        <input type="hidden" name="programId" value="@Model.ProgramId" />
+                                        <input type="text" name="notes" class="form-control form-control-sm" maxlength="500" placeholder="Ghi chú trao quà" />
+                                        <button class="btn btn-sm btn-success" type="submit">Xác nhận trao</button>
+                                    </form>
+                                }
+                                else if (entry.Spin.Status == "Fulfilled" && !string.IsNullOrWhiteSpace(entry.Spin.FulfillmentNotes))
+                                {
+                                    <small>@entry.Spin.FulfillmentNotes</small>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="wheel-admin-pagination" aria-label="Phân trang">
+            @if (Model.Page > 1) { <a asp-action="Winners" asp-route-programId="@Model.ProgramId" asp-route-status="@selectedStatus" asp-route-page="@(Model.Page - 1)" class="btn btn-outline-secondary">Trước</a> }
+            <span>Trang @Model.Page / @Model.TotalPages</span>
+            @if (Model.Page < Model.TotalPages) { <a asp-action="Winners" asp-route-programId="@Model.ProgramId" asp-route-status="@selectedStatus" asp-route-page="@(Model.Page + 1)" class="btn btn-outline-secondary">Tiếp</a> }
+        </nav>
+    }
+
+    <section class="wheel-admin-card wheel-grant-card">
+        <h2><i class="bi bi-plus-circle"></i> Tặng lượt quay cho khách hàng</h2>
+        @if (string.IsNullOrWhiteSpace(Model.ProgramId))
+        {
+            <p>Hãy lọc theo một chương trình cụ thể trước khi tặng lượt.</p>
+        }
+        else
+        {
+            <p>Nhập MongoDB User ID của tài khoản khách hàng. Gửi biểu mẫu lặp lại sẽ không cộng trùng lượt.</p>
+            <form asp-action="GrantTurns" method="post" class="row g-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="programId" value="@Model.ProgramId" />
+                <input type="hidden" name="requestId" value="@Guid.NewGuid().ToString("N")" />
+                <div class="col-lg-4"><label class="form-label">User ID</label><input name="userId" class="form-control" required /></div>
+                <div class="col-md-3 col-lg-2"><label class="form-label">Số lượt</label><input name="turns" type="number" class="form-control" min="1" max="1000" value="1" required /></div>
+                <div class="col-lg-4"><label class="form-label">Lý do (tuỳ chọn)</label><input name="reason" class="form-control" maxlength="300" /></div>
+                <div class="col-md-3 col-lg-2 d-flex align-items-end"><button class="btn btn-outline-danger" type="submit">Cấp lượt</button></div>
+            </form>
+        }
+    </section>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin-christmas-wheel.css" asp-append-version="true" />
+}

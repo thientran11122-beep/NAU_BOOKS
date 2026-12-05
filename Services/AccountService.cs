@@ -79,6 +79,10 @@ namespace NAU_BOOKS.Web.Services
 
             user.Role = "Customer";
             user.CreatedAt = DateTime.UtcNow;
+            user.MembershipTierKey = "bronze";
+            user.MembershipTierAchievedAtUtc = user.CreatedAt;
+            user.MembershipCompletedOrderCount = 0;
+            user.MembershipTierInitialized = true;
 
             // Tài khoản mới mặc định được hoạt động
             user.IsLocked = false;
@@ -253,14 +257,21 @@ namespace NAU_BOOKS.Web.Services
                 .FirstOrDefaultAsync();
         }
 
+        public Task<List<User>> GetCustomersAsync()
+        {
+            return _users
+                .Find(user => user.Role == "Customer")
+                .SortBy(user => user.FullName)
+                .ToListAsync();
+        }
+
         // CẬP NHẬT HỒ SƠ KHÁCH HÀNG
         public async Task<bool> UpdateProfileAsync(
             string userId,
             string fullName,
             string phone,
             string gender,
-            DateTime? dateOfBirth,
-            string? avatarUrl = null)
+            DateTime? dateOfBirth)
         {
             var update = Builders<User>.Update
                 .Set(x => x.FullName, fullName.Trim())
@@ -268,15 +279,27 @@ namespace NAU_BOOKS.Web.Services
                 .Set(x => x.Gender, gender)
                 .Set(x => x.DateOfBirth, dateOfBirth);
 
-            if (avatarUrl != null)
-            {
-                update = update.Set(x => x.AvatarUrl, avatarUrl);
-            }
-
             var result = await _users.UpdateOneAsync(
                 x => x.Id == userId,
                 update
             );
+
+            return result.MatchedCount > 0;
+        }
+
+        public async Task<bool> UpdateAvatarAsync(
+            string userId,
+            string avatarUrl)
+        {
+            if (!MongoDB.Bson.ObjectId.TryParse(userId, out _) ||
+                string.IsNullOrWhiteSpace(avatarUrl))
+            {
+                return false;
+            }
+
+            var result = await _users.UpdateOneAsync(
+                user => user.Id == userId,
+                Builders<User>.Update.Set(user => user.AvatarUrl, avatarUrl));
 
             return result.MatchedCount > 0;
         }

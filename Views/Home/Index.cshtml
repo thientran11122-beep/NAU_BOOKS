@@ -5,6 +5,10 @@
     <link rel="stylesheet" href="~/css/flash-sale.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/christmas.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/best-sellers.css" asp-append-version="true" />
+    @if (string.Equals(Context.Request.Path.Value, "/", StringComparison.Ordinal))
+    {
+        <link rel="stylesheet" href="~/css/event-popup.css" asp-append-version="true" />
+    }
 }
 
 @{
@@ -16,7 +20,8 @@
             Title: banner.Title,
             ImageUrl: banner.ImageUrl,
             MobileImageUrl: banner.MobileImageUrl,
-            LinkUrl: banner.LinkUrl))
+            LinkUrl: banner.LinkUrl,
+            Id: banner.Id))
         .ToList();
 
     var currentSideBanners = new[]
@@ -25,13 +30,15 @@
             Title: "Banner sách mới NAU BOOKS",
             ImageUrl: Url.Content("~/assets/Banner2.webp"),
             MobileImageUrl: string.Empty,
-            LinkUrl: "#sach-moi"
+            LinkUrl: "#sach-moi",
+            Id: (string?)null
         ),
         (
             Title: "Banner tri ân thầy cô NAU BOOKS",
             ImageUrl: Url.Content("~/assets/Banner3.1.png"),
             MobileImageUrl: string.Empty,
-            LinkUrl: "#uu-dai"
+            LinkUrl: "#uu-dai",
+            Id: (string?)null
         )
     };
 
@@ -42,11 +49,14 @@
     }
 
     sideBannerItems.Add(
-        ("Banner 5", Url.Content("~/images/Banner 5.png"), string.Empty, string.Empty));
+        ("Banner 5", Url.Content("~/images/Banner 5.png"), string.Empty, string.Empty, (string?)null));
     sideBannerItems.Add(
-        ("Banner 6", Url.Content("~/images/Banner 6.png"), string.Empty, string.Empty));
+        ("Banner 6", Url.Content("~/images/Banner 6.png"), string.Empty, string.Empty, (string?)null));
 
     var sideBannerSlides = sideBannerItems.Chunk(2).ToList();
+    var promotionEventUrl = Model.PromotionEventSlug == null
+        ? null
+        : Url.RouteUrl("PublicPromotionDetail", new { slug = Model.PromotionEventSlug });
 }
 
 @functions {
@@ -85,6 +95,13 @@
 
         var imagePath = Uri.UnescapeDataString(banner.ImageUrl ?? string.Empty);
         return imagePath.EndsWith("/banner 1.png", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool Is1212Banner(NAU_BOOKS.Web.Models.Banner banner)
+    {
+        var titleAndDescription = $"{banner.Title} {banner.Description}";
+        return titleAndDescription.Contains("12.12", StringComparison.OrdinalIgnoreCase) ||
+               titleAndDescription.Contains("12-12", StringComparison.OrdinalIgnoreCase);
     }
 }
 
@@ -128,13 +145,19 @@
                     @for (var index = 0; index < Model.HeroBanners.Count; index++)
                     {
                         var banner = Model.HeroBanners[index];
-                        var link = IsChristmasBanner(banner)
+                        var isCampaignBanner =
+                            banner.Id != null &&
+                            Model.PromotionEventBannerIds.Contains(banner.Id);
+                        var link = (isCampaignBanner || Is1212Banner(banner)) &&
+                                   promotionEventUrl != null
+                            ? promotionEventUrl
+                            : IsChristmasBanner(banner)
                             ? Url.RouteUrl("PublicEventDetail", new { slug = Model.ChristmasEventSlug })
                             : SafeBannerLink(banner.LinkUrl);
                         <div class="carousel-item @(index == 0 ? "active" : "")">
                             @if (link != null)
                             {
-                                <a href="@link">
+                                <a href="@link" class="banner-clickable">
                                     <picture>
                                         @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
                                         {
@@ -219,11 +242,21 @@
                         <div class="side-banner-stack">
                             @foreach (var banner in sideBannerSlides[slideIndex])
                             {
-                                var link = SafeBannerLink(banner.LinkUrl);
+                                var isCampaignBanner =
+                                    banner.Id != null &&
+                                    Model.PromotionEventBannerIds.Contains(banner.Id);
+                                var isFallbackBanner = banner.Id == null;
+                                var is1212Banner =
+                                    banner.Title.Contains("12.12", StringComparison.OrdinalIgnoreCase) ||
+                                    banner.Title.Contains("12-12", StringComparison.OrdinalIgnoreCase);
+                                var link = (isCampaignBanner || isFallbackBanner || is1212Banner) &&
+                                           promotionEventUrl != null
+                                    ? promotionEventUrl
+                                    : SafeBannerLink(banner.LinkUrl);
                                 <div class="side-banner">
                                     @if (link != null)
                                     {
-                                        <a href="@link">
+                                        <a href="@link" class="banner-clickable">
                                             <picture>
                                                 @if (!string.IsNullOrWhiteSpace(banner.MobileImageUrl))
                                                 {
@@ -283,6 +316,11 @@
         @if (Model.ChristmasCampaign != null)
         {
             <script src="~/js/christmas.js" asp-append-version="true"></script>
+        }
+        @if (string.Equals(Context.Request.Path.Value, "/", StringComparison.Ordinal))
+        {
+            <script src="~/js/event-popup.js" asp-append-version="true" defer></script>
+            <script src="~/js/event-confetti.js" asp-append-version="true" defer></script>
         }
     }
     <section id="secondary-banners" class="home-secondary-banners container" aria-label="@T["Home.SideBanners"]">
@@ -376,9 +414,10 @@
             <span class="quick-item-label">@T["Home.HolidayFest"]</span>
         </a>
 
-        <a href="#uu-dai" class="quick-item" aria-label="@T["Home.CheckInRewards"]">
+        <a asp-controller="ChristmasWheel" asp-action="Index"
+           class="quick-item" aria-label="@T["Home.CheckInRewards"]">
             <span class="quick-icon-badge quick-icon-reward" aria-hidden="true">
-                <i class="bi bi-calendar-check-fill"></i>
+                <i class="bi bi-gift-fill"></i>
             </span>
             <span class="quick-item-label">@T["Home.CheckInRewards"]</span>
         </a>
@@ -399,7 +438,7 @@
             <span class="quick-item-label">@T["Home.GiftCards"]</span>
         </a>
 
-        <a asp-controller="Account" asp-action="Vouchers"
+        <a asp-controller="Vouchers" asp-action="Index"
            class="quick-item" aria-label="@T["Home.Discounts"]">
             <span class="quick-icon-badge quick-icon-discount" aria-hidden="true">
                 <i class="bi bi-ticket-perforated-fill"></i>
@@ -687,3 +726,7 @@
     }
 
 </div>
+@if (string.Equals(Context.Request.Path.Value, "/", StringComparison.Ordinal))
+{
+    @await Component.InvokeAsync("EventPromotionPopup")
+}

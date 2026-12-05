@@ -1,0 +1,49 @@
+@model NAU_BOOKS.Web.ViewModels.InformationPageViewModel
+
+<main class="information-page container">
+    <partial name="_InformationHeader" model="Model.Header" />
+
+    <section class="about-story row align-items-center g-4">
+        <div class="col-lg-5">
+            <img class="about-illustration"
+                 src="~/images/information/about-reading.svg"
+                 alt="NAU BOOKS - @Model.Header.Title" />
+        </div>
+        <div class="col-lg-7">
+            <article class="information-card">
+                <span class="information-icon"><i class="bi bi-book-half"></i></span>
+                <h2>@T["Information.About.MissionTitle"]</h2>
+                <p>@T["Information.About.MissionBody"]</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="row g-4 information-section">
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-eye"></i></span>
+                <h2>@T["Information.About.VisionTitle"]</h2>
+                <p>@T["Information.About.VisionBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-heart"></i></span>
+                <h2>@T["Information.About.ValuesTitle"]</h2>
+                <p>@T["Information.About.ValuesBody"]</p>
+            </article>
+        </div>
+        <div class="col-12">
+            <article class="information-card commitment-card">
+                <span class="information-icon"><i class="bi bi-shield-check"></i></span>
+                <div>
+                    <h2>@T["Information.About.CommitmentTitle"]</h2>
+                    <p>@T["Information.About.CommitmentBody"]</p>
+                </div>
+                <a class="btn btn-danger" href="/lien-he">@T["Footer.Contact"]</a>
+            </article>
+        </div>
+    </section>
+
+    <partial name="_RelatedLinks" />
+</main>

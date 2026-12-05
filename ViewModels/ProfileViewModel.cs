@@ -1,7 +1,5 @@
 
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace NAU_BOOKS.Web.ViewModels
 {
@@ -31,7 +29,6 @@ namespace NAU_BOOKS.Web.ViewModels
 
         public string AvatarUrl { get; set; } = string.Empty;
 
-        [ValidateNever]
-        public IFormFile? AvatarFile { get; set; }
+        public MembershipSummaryViewModel? Membership { get; set; }
     }
 }

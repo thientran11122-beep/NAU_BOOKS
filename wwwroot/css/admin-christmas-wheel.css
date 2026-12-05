@@ -1,0 +1,56 @@
+.wheel-admin-page { max-width: 1440px; margin: 0 auto; }
+.wheel-admin-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.wheel-admin-heading h1 { margin: 0 0 6px; color: #252d28; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; }
+.wheel-admin-heading h1 i { margin-right: 7px; color: #b51f2b; }
+.wheel-admin-heading p { margin: 0; color: #748078; }
+.wheel-admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wheel-admin-actions [data-prize-sample] { min-width: 215px; }
+.wheel-admin-card { margin-bottom: 18px; padding: 22px; border: 1px solid #e8e9e7; border-radius: 14px; background: #fff; box-shadow: 0 5px 16px rgba(34,45,38,.04); }
+.wheel-admin-card h2 { margin: 0 0 16px; color: #303932; font-size: 1.08rem; font-weight: 800; }
+.wheel-admin-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
+.wheel-admin-section-heading h2 { margin: 0 0 4px; }
+.wheel-admin-section-heading p { margin: 0; color: #748078; font-size: .86rem; }
+.wheel-admin-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 14px; padding: 10px 12px; border-radius: 9px; color: #58645b; background: #f5f7f5; font-size: .84rem; }
+.wheel-admin-summary [data-prize-total] { color: #a6222c; font-size: .95rem; }
+.wheel-admin-summary [data-prize-feedback]:empty { display: none; }
+.wheel-admin-no-prizes { margin: 0; padding: 26px 15px; border: 1px dashed #d9dedb; border-radius: 11px; color: #748078; background: #fafbfa; text-align: center; }
+.wheel-admin-empty { padding: 38px 15px; color: #738078; text-align: center; }
+.wheel-admin-empty > i { color: #b51f2b; font-size: 2rem; }
+.wheel-admin-empty h2 { margin: 12px 0 5px; color: #303932; font-size: 1.2rem; }
+.wheel-admin-empty p { margin: 0 0 16px; }
+.wheel-admin-table { margin-bottom: 0; }
+.wheel-admin-table th { color: #626d65; background: #f7f8f7; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.wheel-admin-table td { min-width: 110px; color: #364139; font-size: .86rem; }
+.wheel-admin-table td:first-child { min-width: 180px; }
+.wheel-admin-table td small { display: block; margin-top: 4px; color: #77827a; font-size: .76rem; }
+.wheel-row-actions { display: flex; flex-wrap: wrap; gap: 6px; min-width: 250px; }
+.wheel-row-actions form { display: inline-flex; }
+.wheel-admin-form .wheel-admin-card h2 { margin-bottom: 18px; }
+.wheel-admin-prizes { display: grid; gap: 14px; }
+.wheel-admin-prize { padding: 18px; border: 1px solid #e8e8e5; border-radius: 12px; background: #fcfcfb; }
+.wheel-admin-prize-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 15px; color: #35423a; }
+.wheel-admin-prize .form-label { margin-bottom: 5px; color: #525d55; font-size: .82rem; font-weight: 600; }
+.wheel-admin-prize [data-voucher-field][hidden] { display: none !important; }
+.wheel-admin-form-actions { display: flex; gap: 9px; margin-bottom: 26px; }
+.wheel-admin-filter { display: grid; grid-template-columns: auto minmax(200px, 1fr) auto minmax(160px, .7fr) auto; align-items: center; gap: 9px; margin-bottom: 16px; padding: 14px; border: 1px solid #e8e9e7; border-radius: 12px; background: #fff; }
+.wheel-admin-filter .form-label { margin: 0; font-size: .84rem; font-weight: 700; }
+.wheel-inline-form { display: grid; grid-template-columns: minmax(150px, 1fr) auto; gap: 6px; min-width: 220px; }
+.wheel-grant-card > p { margin: -7px 0 17px; color: #748078; font-size: .86rem; }
+.wheel-admin-pagination { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 15px 0 24px; }
+.wheel-admin-pagination span { color: #606b63; font-size: .87rem; }
+
+@media (max-width: 800px) {
+    .wheel-admin-heading { flex-direction: column; }
+    .wheel-admin-filter { grid-template-columns: 1fr 1fr; }
+    .wheel-admin-filter .form-label { grid-column: span 2; }
+    .wheel-admin-filter button { grid-column: span 2; }
+}
+
+@media (max-width: 540px) {
+    .wheel-admin-card { padding: 15px; }
+    .wheel-admin-section-heading { align-items: flex-start; flex-direction: column; }
+    .wheel-admin-actions { width: 100%; }
+    .wheel-admin-actions .btn { flex: 1; }
+    .wheel-admin-actions [data-prize-sample] { flex: 1 1 100%; min-width: 0; }
+    .wheel-admin-form-actions .btn { flex: 1; }
+}

@@ -44,6 +44,51 @@ namespace NAU_BOOKS.Web.Models
 
         public bool MaintenanceMode { get; set; }
 
+        [BsonElement("cashOnDeliveryEnabled")]
+        public bool CashOnDeliveryEnabled { get; set; } = true;
+
+        [BsonElement("bankTransferEnabled")]
+        public bool BankTransferEnabled { get; set; }
+
+        [BsonElement("bankName")]
+        public string BankName { get; set; } = "MB Bank";
+
+        [BsonElement("bankCode")]
+        public string BankCode { get; set; } = "MB";
+
+        [BsonElement("bankBin")]
+        public string BankBin { get; set; } = "970422";
+
+        [BsonElement("bankAccountNumber")]
+        public string BankAccountNumber { get; set; } = "9128052006";
+
+        [BsonElement("bankAccountName")]
+        public string BankAccountName { get; set; } = "TRAN VAN THIEN";
+
+        [BsonElement("bankTransferContentTemplate")]
+        public string BankTransferContentTemplate { get; set; } = "NAUBOOKS {OrderCode}";
+
+        [BsonElement("vietQrUseOfficialApi")]
+        public bool VietQrUseOfficialApi { get; set; } = true;
+
+        [BsonElement("momoEnabled")]
+        public bool MoMoEnabled { get; set; }
+
+        [BsonElement("momoQrImageUrl")]
+        public string MoMoQrImageUrl { get; set; } = string.Empty;
+
+        [BsonElement("momoRecipientName")]
+        public string MoMoRecipientName { get; set; } = "TRAN VAN THIEN";
+
+        [BsonElement("zaloPayEnabled")]
+        public bool ZaloPayEnabled { get; set; }
+
+        [BsonElement("zaloPayQrImageUrl")]
+        public string ZaloPayQrImageUrl { get; set; } = string.Empty;
+
+        [BsonElement("zaloPayRecipientName")]
+        public string ZaloPayRecipientName { get; set; } = "TRAN VAN THIEN";
+
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
     }
 }

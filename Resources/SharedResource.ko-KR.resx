@@ -4,6 +4,124 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Information.Home" xml:space="preserve"><value>홈</value></data>
+  <data name="Information.Breadcrumb" xml:space="preserve"><value>현재 위치</value></data>
+  <data name="Information.Related" xml:space="preserve"><value>더 알아보기</value></data>
+  <data name="Information.RelatedIntro" xml:space="preserve"><value>NAU BOOKS와 고객을 위한 서비스를 더 알아보세요.</value></data>
+  <data name="Information.About.Title" xml:space="preserve"><value>NAU BOOKS 소개</value></data>
+  <data name="Information.About.Intro" xml:space="preserve"><value>책을 사랑하는 사람들과 매일 새로운 지식을 발견하는 여정을 위한 공간입니다.</value></data>
+  <data name="Information.About.MissionTitle" xml:space="preserve"><value>미션</value></data>
+  <data name="Information.About.MissionBody" xml:space="preserve"><value>NAU BOOKS는 유용한 책을 모든 독자에게 더 가까이 전하고, 책을 찾고 선택하는 과정을 편리하고 신뢰할 수 있게 만들고자 합니다.</value></data>
+  <data name="Information.About.VisionTitle" xml:space="preserve"><value>비전</value></data>
+  <data name="Information.About.VisionBody" xml:space="preserve"><value>누구나 독서와 평생 학습의 영감을 찾을 수 있는 친근한 온라인 서점이 되는 것입니다.</value></data>
+  <data name="Information.About.ValuesTitle" xml:space="preserve"><value>핵심 가치</value></data>
+  <data name="Information.About.ValuesBody" xml:space="preserve"><value>독자 중심, 명확한 정보, 신중한 도서 선정, 정성스러운 서비스, 지속적인 개선을 추구합니다.</value></data>
+  <data name="Information.About.CommitmentTitle" xml:space="preserve"><value>고객과의 약속</value></data>
+  <data name="Information.About.CommitmentBody" xml:space="preserve"><value>투명한 상품 정보를 제공하고 개인정보를 보호하며, 안내된 연락 채널을 통해 고객을 지원하기 위해 노력합니다.</value></data>
+  <data name="Information.Contact.Title" xml:space="preserve"><value>NAU BOOKS 문의</value></data>
+  <data name="Information.Contact.Intro" xml:space="preserve"><value>궁금한 점이나 의견을 보내주세요. NAU BOOKS 팀이 접수한 뒤 제공하신 연락처로 답변드립니다.</value></data>
+  <data name="Information.Contact.Name" xml:space="preserve"><value>성명</value></data>
+  <data name="Information.Contact.Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="Information.Contact.Phone" xml:space="preserve"><value>전화번호</value></data>
+  <data name="Information.Contact.Subject" xml:space="preserve"><value>제목</value></data>
+  <data name="Information.Contact.Message" xml:space="preserve"><value>문의 내용</value></data>
+  <data name="Information.Contact.Send" xml:space="preserve"><value>문의 보내기</value></data>
+  <data name="Information.Contact.Success" xml:space="preserve"><value>문의가 성공적으로 전송되었습니다. 감사합니다!</value></data>
+  <data name="Information.Contact.Failure" xml:space="preserve"><value>지금은 문의를 전송할 수 없습니다. 나중에 다시 시도하거나 이메일로 문의해 주세요.</value></data>
+  <data name="Information.Contact.EmailFallback" xml:space="preserve"><value>support@naubooks.vn</value></data>
+  <data name="Information.Contact.NotProvided" xml:space="preserve"><value>문의 양식 또는 이메일로 연락해 주세요.</value></data>
+  <data name="Information.Contact.Validation.Required" xml:space="preserve"><value>필수 입력 항목입니다.</value></data>
+  <data name="Information.Contact.Validation.NameLength" xml:space="preserve"><value>성명은 2자 이상 100자 이하여야 합니다.</value></data>
+  <data name="Information.Contact.Validation.Email" xml:space="preserve"><value>유효한 이메일 주소를 입력해 주세요.</value></data>
+  <data name="Information.Contact.Validation.Phone" xml:space="preserve"><value>올바른 전화번호를 입력해 주세요.</value></data>
+  <data name="Information.Contact.Validation.SubjectLength" xml:space="preserve"><value>제목은 3자 이상 120자 이하여야 합니다.</value></data>
+  <data name="Information.Contact.Validation.MessageLength" xml:space="preserve"><value>문의 내용은 10자 이상 4,000자 이하여야 합니다.</value></data>
+  <data name="Information.News.Title" xml:space="preserve"><value>소식과 독서 영감</value></data>
+  <data name="Information.News.Intro" xml:space="preserve"><value>독서 여정을 위한 이야기, 도서 추천, 작은 아이디어를 만나보세요.</value></data>
+  <data name="Information.News.ReadMore" xml:space="preserve"><value>더 읽기</value></data>
+  <data name="Information.News.Published" xml:space="preserve"><value>게시일</value></data>
+  <data name="Information.News.Previous" xml:space="preserve"><value>이전</value></data>
+  <data name="Information.News.Next" xml:space="preserve"><value>다음</value></data>
+  <data name="Information.News.Page" xml:space="preserve"><value>{0} / {1} 페이지</value></data>
+  <data name="Information.News.Article1.Title" xml:space="preserve"><value>목표에 맞는 책을 고르는 방법</value></data>
+  <data name="Information.News.Article1.Summary" xml:space="preserve"><value>관심사와 독서 시간, 원하는 독서 경험을 먼저 생각해 보세요.</value></data>
+  <data name="Information.News.Article1.Content" xml:space="preserve"><value>알아보고 싶은 주제를 정한 뒤 책 소개와 목차, 저자 정보를 확인하세요. 일부 내용을 미리 읽으면 문체를 파악하는 데 도움이 됩니다. 처음 접하는 주제라면 긴 목록보다 쉽게 시작할 수 있는 입문서가 더 적합할 수 있습니다. 카테고리를 둘러보거나 NAU BOOKS에 문의하셔도 좋습니다.</value></data>
+  <data name="Information.News.Article2.Title" xml:space="preserve"><value>짧은 시간으로 독서 습관 만들기</value></data>
+  <data name="Information.News.Article2.Summary" xml:space="preserve"><value>무리 없는 일정과 익숙한 독서 공간은 책을 즐기는 데 도움이 됩니다.</value></data>
+  <data name="Information.News.Article2.Content" xml:space="preserve"><value>큰 목표를 세우기보다 매일의 일정에 맞는 짧은 시간을 정해 보세요. 책을 손이 닿는 곳에 두고 마음에 든 생각을 기록하며, 주제가 맞지 않으면 다른 책으로 바꾸어도 괜찮습니다. 읽는 속도보다 꾸준함이 중요합니다.</value></data>
+  <data name="Information.News.Article3.Title" xml:space="preserve"><value>책을 오래 깨끗하게 보관하는 방법</value></data>
+  <data name="Information.News.Article3.Summary" xml:space="preserve"><value>올바른 보관 습관은 책의 표지와 페이지를 더 오래 좋은 상태로 유지해 줍니다.</value></data>
+  <data name="Information.News.Article3.Content" xml:space="preserve"><value>책은 건조하고 직사광선과 습기를 피할 수 있는 곳에 보관하세요. 읽기 전 손을 깨끗이 하고 페이지 모서리를 접지 않으며 책장에 너무 빽빽하게 꽂지 마세요. 외출할 때 책 커버를 사용하면 먼지와 긁힘을 줄일 수 있습니다. 책장을 주기적으로 정리하고 통풍을 유지하세요.</value></data>
+  <data name="Information.News.Article4.Title" xml:space="preserve"><value>다시 찾고 싶은 독서 공간 만들기</value></data>
+  <data name="Information.News.Article4.Summary" xml:space="preserve"><value>편안한 의자와 부드러운 조명, 좋아하는 책 몇 권이면 충분합니다.</value></data>
+  <data name="Information.News.Article4.Content" xml:space="preserve"><value>편안하게 읽을 수 있도록 조명이 충분한 조용한 장소를 선택하세요. 몸을 받쳐 주는 의자와 책, 음료를 놓을 작은 공간이 있으면 좋습니다. 복잡한 장식은 필요하지 않습니다. 읽고 있는 책을 가까이 두고 자신의 습관에 맞게 공간을 꾸며 보세요.</value></data>
+  <data name="Information.Guide.Title" xml:space="preserve"><value>구매 안내</value></data>
+  <data name="Information.Guide.Intro" xml:space="preserve"><value>책 검색부터 주문 배송 확인까지 NAU BOOKS 온라인 구매 단계를 안내합니다.</value></data>
+  <data name="Information.Guide.SearchTitle" xml:space="preserve"><value>1. 책 검색</value></data>
+  <data name="Information.Guide.SearchBody" xml:space="preserve"><value>책 제목이나 저자로 검색하거나 웹사이트의 카테고리를 둘러보세요.</value></data>
+  <data name="Information.Guide.DetailsTitle" xml:space="preserve"><value>2. 도서 상세 정보 확인</value></data>
+  <data name="Information.Guide.DetailsBody" xml:space="preserve"><value>구매하기 전에 설명, 저자, 가격, 재고 상태 및 관련 정보를 확인하세요.</value></data>
+  <data name="Information.Guide.CartTitle" xml:space="preserve"><value>3. 장바구니에 담기</value></data>
+  <data name="Information.Guide.CartBody" xml:space="preserve"><value>수량을 선택하고 장바구니에 담은 뒤 계속하기 전에 상품을 확인하세요.</value></data>
+  <data name="Information.Guide.OrderTitle" xml:space="preserve"><value>4. 주문하기</value></data>
+  <data name="Information.Guide.OrderBody" xml:space="preserve"><value>수령인 정보와 배송 주소를 정확히 입력하고 주문을 확인하기 전에 요약을 검토하세요.</value></data>
+  <data name="Information.Guide.PaymentTitle" xml:space="preserve"><value>5. 결제하기</value></data>
+  <data name="Information.Guide.PaymentBody" xml:space="preserve"><value>주문 단계에 표시된 결제 방법을 선택하고 화면 안내를 따르세요.</value></data>
+  <data name="Information.Guide.TrackTitle" xml:space="preserve"><value>6. 주문 확인</value></data>
+  <data name="Information.Guide.TrackBody" xml:space="preserve"><value>로그인 후 계정의 주문 메뉴에서 상태를 확인하세요. 도움이 필요하면 주문 번호와 함께 NAU BOOKS에 문의해 주세요.</value></data>
+  <data name="Information.Shipping.Title" xml:space="preserve"><value>배송 정책</value></data>
+  <data name="Information.Shipping.Intro" xml:space="preserve"><value>주문 확인부터 상품 수령까지 배송 정보를 안내합니다.</value></data>
+  <data name="Information.Shipping.ScopeTitle" xml:space="preserve"><value>배송 지역</value></data>
+  <data name="Information.Shipping.ScopeBody" xml:space="preserve"><value>NAU BOOKS는 배송 협력사가 서비스를 제공하는 지역의 주문을 접수합니다. 구체적인 주소의 배송 가능 여부는 주문 처리 시 확인됩니다.</value></data>
+  <data name="Information.Shipping.TimeTitle" xml:space="preserve"><value>배송 기간</value></data>
+  <data name="Information.Shipping.TimeBody" xml:space="preserve"><value>배송 기간은 수령 주소, 주문 확인 시점, 배송사의 일정에 따라 달라집니다. 주문 상태를 통해 업데이트를 확인할 수 있습니다.</value></data>
+  <data name="Information.Shipping.FeeTitle" xml:space="preserve"><value>배송비</value></data>
+  <data name="Information.Shipping.FeeBody" xml:space="preserve"><value>구매 완료 전에 주문과 지역에 따른 배송비를 안내합니다. 배송 혜택이 있는 경우 구매 시 공지된 조건이 적용됩니다.</value></data>
+  <data name="Information.Shipping.ProcessTitle" xml:space="preserve"><value>주문 처리 절차</value></data>
+  <data name="Information.Shipping.ProcessBody" xml:space="preserve"><value>주문 접수, 재고 확인, 포장 후 배송 협력사에 전달됩니다. 전화번호와 배송 주소를 정확히 입력해 주세요.</value></data>
+  <data name="Information.Shipping.DelayTitle" xml:space="preserve"><value>배송 지연</value></data>
+  <data name="Information.Shipping.DelayBody" xml:space="preserve"><value>주문 상태가 업데이트되지 않거나 예상보다 배송이 늦어지면 주문 번호와 함께 고객 지원에 문의해 주세요.</value></data>
+  <data name="Information.Returns.Title" xml:space="preserve"><value>교환 및 반품 정책</value></data>
+  <data name="Information.Returns.Intro" xml:space="preserve"><value>배송에 문제가 있거나 주문과 다른 책을 받은 경우 지원 요청을 검토합니다.</value></data>
+  <data name="SmartSearch.History" xml:space="preserve"><value>검색 기록</value></data>
+  <data name="SmartSearch.ClearHistory" xml:space="preserve"><value>모두 지우기</value></data>
+  <data name="SmartSearch.RemoveHistory" xml:space="preserve"><value>이 검색어 삭제</value></data>
+  <data name="SmartSearch.HotKeywords" xml:space="preserve"><value>인기 검색어</value></data>
+  <data name="SmartSearch.Categories" xml:space="preserve"><value>추천 카테고리</value></data>
+  <data name="SmartSearch.PopularBooks" xml:space="preserve"><value>베스트셀러</value></data>
+  <data name="SmartSearch.NewBooks" xml:space="preserve"><value>신간 도서</value></data>
+  <data name="SmartSearch.Searching" xml:space="preserve"><value>도서를 검색 중...</value></data>
+  <data name="SmartSearch.SearchResults" xml:space="preserve"><value>검색 결과</value></data>
+  <data name="SmartSearch.NoResults" xml:space="preserve"><value>조건에 맞는 도서를 찾을 수 없습니다.</value></data>
+  <data name="SmartSearch.RequestError" xml:space="preserve"><value>검색 제안을 불러올 수 없습니다. 다시 시도해 주세요.</value></data>
+  <data name="SmartSearch.InvalidQuery" xml:space="preserve"><value>검색어가 유효하지 않거나 100자를 초과했습니다.</value></data>
+  <data name="SmartSearch.Suggestions" xml:space="preserve"><value>도서 검색 제안</value></data>
+  <data name="Information.Returns.ConditionTitle" xml:space="preserve"><value>교환 및 반품 조건</value></data>
+  <data name="Information.Returns.ConditionBody" xml:space="preserve"><value>상품은 수령 당시 상태와 포장, 주문 정보를 유지해야 합니다. 손상되었거나 잘못 배송된 책은 상태를 그대로 보존하고 확인을 위한 사진을 제공해 주세요.</value></data>
+  <data name="Information.Returns.DeadlineTitle" xml:space="preserve"><value>요청 기간</value></data>
+  <data name="Information.Returns.DeadlineBody" xml:space="preserve"><value>상품 수령 후 가능한 한 빨리 NAU BOOKS에 문의해 주세요. 고객 지원팀이 주문 상태에 따라 적용 기간과 구체적인 조건을 안내합니다.</value></data>
+  <data name="Information.Returns.EligibleTitle" xml:space="preserve"><value>검토 대상 사례</value></data>
+  <data name="Information.Returns.EligibleBody" xml:space="preserve"><value>오배송, 누락 또는 배송 중 손상된 상품은 주문 정보와 제출된 자료를 바탕으로 확인합니다.</value></data>
+  <data name="Information.Returns.StepsTitle" xml:space="preserve"><value>교환 및 반품 신청 절차</value></data>
+  <data name="Information.Returns.StepsBody" xml:space="preserve"><value>문의 페이지를 통해 주문 번호, 문제 설명 및 관련 사진을 보내주세요. 상품을 반송하기 전에 고객 지원팀의 안내를 기다려 주세요.</value></data>
+  <data name="Information.Returns.RefundTitle" xml:space="preserve"><value>환불 안내</value></data>
+  <data name="Information.Returns.RefundBody" xml:space="preserve"><value>요청이 승인되고 필요한 경우 상품 확인이 완료되면 환불 또는 교환 방안을 안내합니다. 환불 소요 시간은 결제 방법과 처리 기관에 따라 다릅니다.</value></data>
+  <data name="Information.Returns.SupportTitle" xml:space="preserve"><value>고객 지원</value></data>
+  <data name="Information.Returns.SupportBody" xml:space="preserve"><value>도움을 받으려면 문의 양식 또는 고객 지원 이메일로 주문 번호와 함께 연락해 주세요.</value></data>
+  <data name="Information.Privacy.Title" xml:space="preserve"><value>개인정보 처리방침</value></data>
+  <data name="Information.Privacy.Intro" xml:space="preserve"><value>NAU BOOKS는 개인정보를 존중하며 쇼핑과 고객 지원을 위해 필요한 정보를 처리합니다.</value></data>
+  <data name="Information.Privacy.CollectedTitle" xml:space="preserve"><value>수집하는 정보</value></data>
+  <data name="Information.Privacy.CollectedBody" xml:space="preserve"><value>성명, 이메일, 전화번호, 배송 주소, 문의 내용, 주문 정보 및 웹사이트 이용에 필요한 기술 데이터가 포함될 수 있습니다.</value></data>
+  <data name="Information.Privacy.UseTitle" xml:space="preserve"><value>정보 이용 목적</value></data>
+  <data name="Information.Privacy.UseBody" xml:space="preserve"><value>정보는 주문 처리, 상품 배송, 고객 지원, 계정 보호, 웹사이트 운영 및 해당되는 법적 의무 이행에 사용됩니다.</value></data>
+  <data name="Information.Privacy.SecurityTitle" xml:space="preserve"><value>데이터 보호</value></data>
+  <data name="Information.Privacy.SecurityBody" xml:space="preserve"><value>무단 접근, 이용 또는 공개를 방지하기 위해 적절한 관리적·기술적 조치를 적용합니다. 전송이나 저장 방법이 절대적인 안전을 보장하지는 않습니다.</value></data>
+  <data name="Information.Privacy.RightsTitle" xml:space="preserve"><value>고객의 권리</value></data>
+  <data name="Information.Privacy.RightsBody" xml:space="preserve"><value>관련 규정에 따라 개인정보의 열람, 수정 또는 처리를 요청할 수 있습니다. 요청을 처리하기 전에 신원 확인이 필요할 수 있습니다.</value></data>
+  <data name="Information.Privacy.SharingTitle" xml:space="preserve"><value>제3자 제공</value></data>
+  <data name="Information.Privacy.SharingBody" xml:space="preserve"><value>서비스 제공에 필요한 배송, 결제 또는 서비스 업체와 정보를 공유하거나 법률에 따라 제공할 수 있습니다. 수신자는 관련 목적에 한해 정보를 사용해야 합니다.</value></data>
+  <data name="Information.Privacy.CookiesTitle" xml:space="preserve"><value>쿠키 및 유사 기술</value></data>
+  <data name="Information.Privacy.CookiesBody" xml:space="preserve"><value>웹사이트는 로그인 세션, 언어 설정 및 장바구니 기능을 유지하기 위해 필수 쿠키를 사용할 수 있습니다. 브라우저에서 쿠키를 관리할 수 있으며, 비활성화하면 일부 기능에 영향을 줄 수 있습니다.</value></data>
   <data name="Maintenance.Title" xml:space="preserve"><value>점검 중</value></data>
   <data name="Maintenance.Message" xml:space="preserve"><value>시스템을 업그레이드하고 있습니다. 잠시 후 다시 방문해 주세요.</value></data>
   <data name="Language.Current" xml:space="preserve"><value>한국어</value></data>
@@ -82,7 +200,7 @@
   <data name="Home.ViewAll" xml:space="preserve"><value>전체 보기</value></data>
   <data name="Home.QuickCategories" xml:space="preserve"><value>빠른 카테고리</value></data>
   <data name="Home.HolidayFest" xml:space="preserve"><value>Fahasa Holiday Fest</value></data>
-  <data name="Home.CheckInRewards" xml:space="preserve"><value>출석하고 혜택 받기</value></data>
+  <data name="Home.CheckInRewards" xml:space="preserve"><value>크리스마스 행운의 룰렛</value></data>
   <data name="Home.Computers" xml:space="preserve"><value>컴퓨터</value></data>
   <data name="Home.GiftCards" xml:space="preserve"><value>기프트 카드</value></data>
   <data name="Home.Discounts" xml:space="preserve"><value>할인 쿠폰</value></data>
@@ -589,4 +707,33 @@
   <data name="Books.CatalogError" xml:space="preserve"><value>도서 목록을 불러올 수 없습니다.</value></data>
   <data name="Books.DetailsError" xml:space="preserve"><value>도서 정보를 불러올 수 없습니다.</value></data>
   <data name="BookDetails.ReviewSaveError" xml:space="preserve"><value>리뷰를 저장할 수 없습니다. 나중에 다시 시도해 주세요.</value></data>
+  <data name="EventPromotion.PopupClose" xml:space="preserve"><value>닫기</value></data>
+  <data name="EventPromotion.PopupOpen" xml:space="preserve"><value>이벤트 보기</value></data>
+  <data name="EventPromotion.JoinNow" xml:space="preserve"><value>지금 참여하기</value></data>
+  <data name="EventPromotion.StartDate" xml:space="preserve"><value>시작</value></data>
+  <data name="EventPromotion.EndDate" xml:space="preserve"><value>종료</value></data>
+  <data name="EventPromotion.CountdownStarts" xml:space="preserve"><value>이벤트 시작까지 남은 시간</value></data>
+  <data name="EventPromotion.CountdownEnds" xml:space="preserve"><value>남은 시간</value></data>
+  <data name="EventPromotion.Days" xml:space="preserve"><value>일</value></data>
+  <data name="EventPromotion.Hours" xml:space="preserve"><value>시간</value></data>
+  <data name="EventPromotion.Minutes" xml:space="preserve"><value>분</value></data>
+  <data name="EventPromotion.Seconds" xml:space="preserve"><value>초</value></data>
+  <data name="EventPromotion.EndedBody" xml:space="preserve"><value>이벤트가 종료되었습니다. 다음 행사에서 다시 만나요!</value></data>
+  <data name="EventPromotion.RefreshToView" xml:space="preserve"><value>이벤트가 시작되었습니다. 최신 혜택을 보려면 페이지를 새로고침하세요.</value></data>
+  <data name="EventPromotion.BenefitsTitle" xml:space="preserve"><value>홀리데이 혜택</value></data>
+  <data name="EventPromotion.BenefitDiscount" xml:space="preserve"><value>설정된 혜택 최대 50% 할인</value></data>
+  <data name="EventPromotion.BenefitDailyDeals" xml:space="preserve"><value>매일 깜짝 할인</value></data>
+  <data name="EventPromotion.BenefitChristmas" xml:space="preserve"><value>크리스마스 시즌 특별 혜택</value></data>
+  <data name="EventPromotion.BenefitDiscover" xml:space="preserve"><value>NAU BOOKS와 함께 책의 세계를 만나보세요</value></data>
+  <data name="EventPromotion.ProductsTitle" xml:space="preserve"><value>현재 할인 중인 도서</value></data>
+  <data name="EventPromotion.ProductsIntro" xml:space="preserve"><value>현재 진행 중인 플래시 세일만 표시됩니다.</value></data>
+  <data name="EventPromotion.NoPromotions" xml:space="preserve"><value>현재 적용 가능한 혜택이 있는 도서가 없습니다. 나중에 다시 확인해 주세요.</value></data>
+  <data name="EventPromotion.ExploreBooks" xml:space="preserve"><value>도서 둘러보기</value></data>
+  <data name="EventPromotion.Remaining" xml:space="preserve"><value>남은 혜택 수: {0}</value></data>
+  <data name="EventPromotion.ViewBook" xml:space="preserve"><value>상세 보기</value></data>
+  <data name="EventPromotion.AddToCart" xml:space="preserve"><value>장바구니에 담기</value></data>
+  <data name="EventPromotion.Upcoming" xml:space="preserve"><value>아직 이벤트가 시작되지 않았습니다. 시작 후 다시 확인해 주세요.</value></data>
+  <data name="EventPromotion.EndedTitle" xml:space="preserve"><value>이벤트가 종료되었습니다</value></data>
+  <data name="EventPromotion.UnavailableTitle" xml:space="preserve"><value>현재 이용할 수 없는 이벤트</value></data>
+  <data name="EventPromotion.UnavailableBody" xml:space="preserve"><value>이벤트가 숨겨졌거나 종료되었을 수 있습니다. NAU BOOKS에서 현재 판매 중인 도서를 둘러보세요.</value></data>
 </root>

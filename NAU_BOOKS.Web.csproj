@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="MongoDB.Driver" Version="3.13.0" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
   </ItemGroup>
 
 </Project>

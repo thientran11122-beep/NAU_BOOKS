@@ -1,0 +1,56 @@
+@model NAU_BOOKS.Web.ViewModels.BookCatalogViewModel
+
+@{
+    ViewData["Title"] = Model.PageTitle ?? T["Books.Title"].Value;
+}
+
+<section class="store-section container">
+    <div class="store-section-heading">
+        <h1 class="h3 mb-0">@Model.PageTitle</h1>
+        <span class="text-muted">@Model.TotalItems @T["Common.Products"]</span>
+    </div>
+
+    @if (ViewData["CatalogError"] is string catalogError)
+    {
+        <div class="alert alert-warning">@catalogError</div>
+    }
+
+    @if (Model.Books.Count == 0)
+    {
+        <div class="alert alert-light border">@T["Books.NoResults"]</div>
+    }
+    else
+    {
+        <div class="product-grid">
+            @foreach (var book in Model.Books)
+            {
+                <div class="collection-book">
+                    <partial name="_BookCard" model="book" />
+                    @if (Model.DeliveredSalesByBook.TryGetValue(book.Id ?? string.Empty, out var soldCount))
+                    {
+                        <span class="collection-book-sales">
+                            <i class="bi bi-box-seam"></i>
+                            @soldCount @T["BestSellers.Sold"]
+                        </span>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4" aria-label="@T["Common.ProductPagination"]">
+            <ul class="pagination justify-content-center">
+                @for (var pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+                {
+                    <li class="page-item @(pageNumber == Model.Page ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="@(ViewContext.RouteData.Values["action"]?.ToString())"
+                           asp-route-page="@pageNumber">@pageNumber</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</section>

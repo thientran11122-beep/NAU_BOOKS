@@ -4,6 +4,8 @@
 @{
     ViewData["Title"] = "Thêm sự kiện";
     Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    var selectedVoucherIds = Model.PromotionVoucherIds ?? new List<string>();
+    var selectedBannerIds = Model.HomepageBannerIds ?? new List<string>();
 }
 
 <div class="container-fluid py-4">
@@ -30,7 +32,7 @@
                     <div class="col-md-4 mb-3">
                         <label asp-for="Slug" class="form-label fw-semibold">Đường dẫn trang sự kiện</label>
                         <div class="input-group">
-                            <span class="input-group-text">/Events/</span>
+                            <span class="input-group-text">/su-kien/</span>
                             <input asp-for="Slug" class="form-control" maxlength="80" required />
                         </div>
                         <span asp-validation-for="Slug" class="text-danger"></span>
@@ -67,11 +69,19 @@
                         <span asp-validation-for="SortOrder" class="text-danger"></span>
                     </div>
 
-                    <div class="col-md-8 mb-3">
-                        <label class="form-label fw-semibold">Ảnh sự kiện *</label>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ImageUrl" class="form-label fw-semibold">Banner sự kiện *</label>
+                        <select asp-for="ImageUrl" asp-items="ViewBag.EventImageOptions" class="form-select" required>
+                            <option value="">-- Chọn ảnh trong wwwroot/images --</option>
+                        </select>
+                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Hoặc tải banner mới</label>
                         <input type="file" name="imageFile" class="form-control"
-                               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required />
-                        <small class="text-muted">JPG, PNG hoặc WEBP. Tối đa 5MB.</small>
+                               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+                        <small class="text-muted">JPG, PNG hoặc WEBP. Tối đa 5MB. Ảnh tải lên sẽ thay lựa chọn phía trên.</small>
                     </div>
 
                     <div class="col-md-8 mb-3">
@@ -84,13 +94,98 @@
                     <div class="col-md-4 mb-3 d-flex align-items-end">
                         <div class="form-check form-switch mb-2">
                             <input asp-for="IsActive" class="form-check-input" type="checkbox" />
-                            <label asp-for="IsActive" class="form-check-label">Hiển thị sự kiện trên website</label>
+                            <label asp-for="IsActive" class="form-check-label">Hiển thị trang sự kiện</label>
                         </div>
                     </div>
+                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                        <div class="form-check form-switch mb-2">
+                            <input asp-for="PopupEnabled" class="form-check-input" type="checkbox" />
+                            <label asp-for="PopupEnabled" class="form-check-label">Bật popup quảng cáo</label>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label class="form-label fw-semibold">Sách tham gia chương trình</label>
+                        <div class="border rounded p-3" style="max-height:280px;overflow:auto;">
+                            @foreach (var book in (IEnumerable<NAU_BOOKS.Web.Models.Book>)ViewBag.AvailableBooks)
+                            {
+                                <label class="d-flex align-items-center gap-2 py-1">
+                                    <input type="checkbox" name="PromotionBookIds" value="@book.Id"
+                                           checked="@(Model.PromotionBookIds.Contains(book.Id ?? string.Empty))" />
+                                    <span>@book.Title <small class="text-muted">(@book.Author)</small></span>
+                                </label>
+                            }
+                        </div>
+                        <span asp-validation-for="PromotionBookIds" class="text-danger"></span>
+                        <small class="text-muted">Chỉ sách được chọn và có Flash Sale đang hoạt động với giá hợp lệ sẽ xuất hiện ở trang sự kiện.</small>
+                        <div><a asp-area="Admin" asp-controller="FlashSales" asp-action="Index">Quản lý giá giảm trong Flash Sale</a></div>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label class="form-label fw-semibold">Voucher công khai của sự kiện</label>
+                        <div class="border rounded p-3" style="max-height:280px;overflow:auto;">
+                            @{
+                                var availableVouchers = (IEnumerable<NAU_BOOKS.Web.Models.Voucher>)ViewBag.AvailableVouchers;
+                            }
+                            @if (!availableVouchers.Any())
+                            {
+                                <p class="text-muted mb-0">Chưa có voucher công khai hợp lệ để chọn.</p>
+                            }
+                            else
+                            {
+                                @foreach (var voucher in availableVouchers)
+                                {
+                                    <label class="d-flex align-items-start gap-2 py-1">
+                                        <input type="checkbox" name="PromotionVoucherIds" value="@voucher.Id"
+                                               checked="@selectedVoucherIds.Contains(voucher.Id ?? string.Empty)" />
+                                        <span>
+                                            <strong>@voucher.Code</strong> — @voucher.Name
+                                            <small class="d-block text-muted">
+                                                @voucher.DiscountType: @voucher.DiscountValue
+                                                · Đơn tối thiểu @voucher.MinimumOrderAmount.ToString("N0") ₫
+                                                · Hết hạn @voucher.EndsAtUtc.ToLocalTime().ToString("dd/MM/yyyy")
+                                            </small>
+                                        </span>
+                                    </label>
+                                }
+                            }
+                        </div>
+                        <span asp-validation-for="PromotionVoucherIds" class="text-danger"></span>
+                        <small class="text-muted">Chỉ voucher công khai, còn lượt và chưa hết hạn được đưa lên trang sự kiện.</small>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label class="form-label fw-semibold">Banner trang chủ liên kết đến sự kiện này</label>
+                        <div class="border rounded p-3" style="max-height:280px;overflow:auto;">
+                            @{
+                                var availableBanners = (IEnumerable<NAU_BOOKS.Web.Models.Banner>)ViewBag.AvailableBanners;
+                            }
+                            @if (!availableBanners.Any())
+                            {
+                                <p class="text-muted mb-0">Chưa có banner ở vị trí hero hoặc promo.</p>
+                            }
+                            else
+                            {
+                                @foreach (var banner in availableBanners)
+                                {
+                                    <label class="d-flex align-items-center gap-2 py-1">
+                                        <input type="checkbox" name="HomepageBannerIds" value="@banner.Id"
+                                               checked="@selectedBannerIds.Contains(banner.Id ?? string.Empty)" />
+                                        <span>
+                                            @banner.Title
+                                            <small class="text-muted">(@banner.Position)</small>
+                                        </span>
+                                    </label>
+                                }
+                            }
+                        </div>
+                        <span asp-validation-for="HomepageBannerIds" class="text-danger"></span>
+                        <small class="text-muted">Mọi slide chính/banner promo được chọn sẽ mở /su-kien/@Model.Slug.</small>
+                    </div>
+
                     <div class="col-12">
                         <p class="form-text mb-0">
-                            Ảnh trang trí, danh mục và sách Giáng Sinh được quản lý trong
-                            <a asp-area="Admin" asp-controller="Christmas" asp-action="Index">Không gian Giáng Sinh</a>.
+                            Bật/tắt trang sự kiện bằng “Hiển thị trang sự kiện”. Popup chỉ hiện trong thời gian sự kiện.
                         </p>
                     </div>
                 </div>

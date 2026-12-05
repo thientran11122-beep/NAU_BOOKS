@@ -16,5 +16,8 @@ namespace NAU_BOOKS.Web.ViewModels
         public FlashSaleCampaignViewModel? FlashSaleCampaign { get; set; }
         public ChristmasHomeViewModel? ChristmasCampaign { get; set; }
         public string ChristmasEventSlug { get; set; } = "Christmas";
+        public string? PromotionEventSlug { get; set; }
+        public HashSet<string> PromotionEventBannerIds { get; set; } =
+            new(StringComparer.Ordinal);
     }
 }

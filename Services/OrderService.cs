@@ -1,5 +1,6 @@
 
 using System.Collections.Concurrent;
+using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using MongoDB.Bson;
 using MongoDB.Driver;
@@ -17,6 +18,13 @@ namespace NAU_BOOKS.Web.Services
         private readonly IMongoCollection<Book> _books;
         private readonly CartService _cartService;
         private readonly FlashSaleService _flashSaleService;
+        private readonly VoucherService _voucherService;
+        private readonly SiteSettingsService _siteSettingsService;
+        private readonly CustomerVoucherService _customerVoucherService;
+        private readonly MembershipService _membershipService;
+        private readonly VietQrPaymentService _vietQrPaymentService;
+        private readonly ZaloPayPaymentService _zaloPayPaymentService;
+        private readonly MoMoPaymentService _moMoPaymentService;
         private readonly ILogger<OrderService> _logger;
         private readonly IStringLocalizer<SharedResource> _localizer;
         private readonly ConcurrentDictionary<string, SemaphoreSlim> _checkoutLocks =
@@ -26,6 +34,13 @@ namespace NAU_BOOKS.Web.Services
             MongoDbService mongoDbService,
             CartService cartService,
             FlashSaleService flashSaleService,
+            VoucherService voucherService,
+            SiteSettingsService siteSettingsService,
+            CustomerVoucherService customerVoucherService,
+            MembershipService membershipService,
+            VietQrPaymentService vietQrPaymentService,
+            ZaloPayPaymentService zaloPayPaymentService,
+            MoMoPaymentService moMoPaymentService,
             ILogger<OrderService> logger,
             IStringLocalizer<SharedResource> localizer)
         {
@@ -37,6 +52,13 @@ namespace NAU_BOOKS.Web.Services
 
             _cartService = cartService;
             _flashSaleService = flashSaleService;
+            _voucherService = voucherService;
+            _siteSettingsService = siteSettingsService;
+            _customerVoucherService = customerVoucherService;
+            _membershipService = membershipService;
+            _vietQrPaymentService = vietQrPaymentService;
+            _zaloPayPaymentService = zaloPayPaymentService;
+            _moMoPaymentService = moMoPaymentService;
             _logger = logger;
             _localizer = localizer;
         }
@@ -104,8 +126,38 @@ namespace NAU_BOOKS.Web.Services
                 );
             }
 
-            if (model.PaymentMethod != "COD" &&
-                model.PaymentMethod != "BankTransfer")
+            var siteSettings = await _siteSettingsService.GetAsync();
+            if (model.PaymentMethod == PaymentMethods.CashOnDelivery &&
+                siteSettings?.CashOnDeliveryEnabled != true)
+            {
+                return (false, "Thanh toán COD hiện không được bật.", null);
+            }
+
+            if (model.PaymentMethod == PaymentMethods.BankTransfer &&
+                !_vietQrPaymentService.IsConfigured(siteSettings))
+            {
+                return (
+                    false,
+                    "VietQR chưa được Admin bật hoặc cấu hình đầy đủ.",
+                    null);
+            }
+
+            if (model.PaymentMethod == PaymentMethods.MoMo &&
+                !_moMoPaymentService.IsPersonalQrAvailable(siteSettings))
+            {
+                return (false, "MoMo chưa được Admin bật hoặc chưa tải QR cá nhân.", null);
+            }
+
+            if (model.PaymentMethod == PaymentMethods.ZaloPay &&
+                !_zaloPayPaymentService.IsPersonalQrAvailable(siteSettings))
+            {
+                return (false, "ZaloPay chưa được Admin bật hoặc chưa tải QR cá nhân.", null);
+            }
+
+            if (model.PaymentMethod != PaymentMethods.CashOnDelivery &&
+                model.PaymentMethod != PaymentMethods.BankTransfer &&
+                model.PaymentMethod != PaymentMethods.MoMo &&
+                model.PaymentMethod != PaymentMethods.ZaloPay)
             {
                 return (
                     false,
@@ -138,7 +190,9 @@ namespace NAU_BOOKS.Web.Services
                 Note = model.Note?.Trim() ?? string.Empty,
 
                 PaymentMethod = model.PaymentMethod,
-                PaymentStatus = "Chưa thanh toán",
+                PaymentStatus = model.PaymentMethod == PaymentMethods.CashOnDelivery
+                    ? PaymentStatuses.Unpaid
+                    : PaymentStatuses.Pending,
                 Status = "Chờ xác nhận",
 
                 CreatedAt = DateTime.UtcNow,
@@ -210,6 +264,7 @@ namespace NAU_BOOKS.Web.Services
                     Title = book.Title,
                     Author = book.Author,
                     ImageUrl = book.ImageUrl,
+                    CategoryId = book.Category,
                     Price = offer?.FlashPrice ?? book.Price,
                     FlashSaleId = offer?.FlashSaleId,
                     FlashSaleName = offer?.Name,
@@ -217,9 +272,105 @@ namespace NAU_BOOKS.Web.Services
                 });
             }
 
-            order.TotalAmount = order.Items.Sum(
+            order.SubtotalAmount = order.Items.Sum(
                 x => x.Price * x.Quantity
             );
+            order.ShippingAmount = Math.Max(
+                0,
+                siteSettings?.ShippingFee ?? 0);
+
+            Voucher? voucherToReserve = null;
+            if (!string.IsNullOrWhiteSpace(cart.AppliedVoucherCode))
+            {
+                var voucherResult = await _voucherService.ValidateAsync(
+                    cart.AppliedVoucherCode,
+                    userId,
+                    order.Items.Select(item => new VoucherLineItem
+                    {
+                        BookId = item.BookId,
+                        CategoryId = item.CategoryId ?? string.Empty,
+                        UnitPrice = item.Price,
+                        Quantity = item.Quantity
+                    }).ToList());
+
+                if (!voucherResult.Success || voucherResult.Voucher == null)
+                {
+                    return (false, voucherResult.Message, null);
+                }
+
+                voucherToReserve = voucherResult.Voucher;
+                order.VoucherId = voucherToReserve.Id;
+                order.VoucherCode = voucherToReserve.Code;
+                order.VoucherName = voucherToReserve.Name;
+                order.VoucherDiscountAmount = voucherResult.DiscountAmount;
+            }
+
+            order.TotalAmount = Math.Max(
+                0,
+                order.SubtotalAmount +
+                order.ShippingAmount -
+                order.VoucherDiscountAmount);
+
+            if (model.PaymentMethod != PaymentMethods.CashOnDelivery)
+            {
+                if (model.PaymentMethod == PaymentMethods.BankTransfer)
+                {
+                    var payment = _vietQrPaymentService.CreatePendingPayment(
+                        order,
+                        siteSettings);
+                    if (!payment.Success || payment.Details == null)
+                        return (false, payment.Message, null);
+
+                    order.PaymentDetails = payment.Details;
+                }
+                else
+                {
+                    var now = DateTime.UtcNow;
+                    var isMoMo = model.PaymentMethod == PaymentMethods.MoMo;
+                    order.PaymentDetails = new OrderPaymentDetails
+                    {
+                        Provider = isMoMo ? "MoMoPersonalQr" : "ZaloPayPersonalQr",
+                        Amount = order.TotalAmount,
+                        Currency = "VND",
+                        BankAccountName = isMoMo
+                            ? siteSettings?.MoMoRecipientName
+                            : siteSettings?.ZaloPayRecipientName,
+                        TransferContent = order.OrderCode,
+                        QrImageUrl = isMoMo
+                            ? siteSettings?.MoMoQrImageUrl
+                            : siteSettings?.ZaloPayQrImageUrl,
+                        QrGenerationMode = "PersonalStaticQr",
+                        CreatedAtUtc = now,
+                        ExpiresAtUtc = now.AddHours(24)
+                    };
+                }
+
+                order.PaymentHistory.Add(new PaymentStatusHistoryEntry
+                {
+                    Status = PaymentStatuses.Pending,
+                    ChangedAtUtc = order.PaymentDetails.CreatedAtUtc,
+                    ChangedBy = "System",
+                    Note = "Đơn hàng chờ thanh toán."
+                });
+            }
+            else
+            {
+                var now = DateTime.UtcNow;
+                order.PaymentDetails = new OrderPaymentDetails
+                {
+                    Provider = "COD",
+                    Amount = order.TotalAmount,
+                    Currency = "VND",
+                    CreatedAtUtc = now
+                };
+                order.PaymentHistory.Add(new PaymentStatusHistoryEntry
+                {
+                    Status = PaymentStatuses.Unpaid,
+                    ChangedAtUtc = now,
+                    ChangedBy = "System",
+                    Note = "Đơn hàng thanh toán khi nhận hàng."
+                });
+            }
 
             // Danh sách sản phẩm đã trừ kho.
             var reservedItems = new List<OrderItem>();
@@ -227,6 +378,7 @@ namespace NAU_BOOKS.Web.Services
 
             // Đánh dấu đơn hàng đã lưu thành công.
             bool orderSaved = false;
+            bool voucherReservationAttempted = false;
 
             try
             {
@@ -333,9 +485,75 @@ namespace NAU_BOOKS.Web.Services
                     );
                 }
 
-                await InsertOrderWithRetryAsync(order);
+                if (voucherToReserve != null)
+                {
+                    voucherReservationAttempted = true;
+                    var voucherReserved = await _voucherService
+                        .TryReserveRedemptionAsync(
+                            voucherToReserve,
+                            userId,
+                            order.Id!,
+                            order.VoucherDiscountAmount);
+                    if (!voucherReserved)
+                    {
+                        var restored = await RestoreReservationsSafelyAsync(
+                            reservedItems,
+                            reservedFlashSaleItems,
+                            order.OrderCode);
+                        return restored
+                            ? (false, "Mã giảm giá vừa hết lượt hoặc thay đổi. Vui lòng kiểm tra lại.", null)
+                            : (false, _localizer["Order.Error.ReservationRollbackFailed"], null);
+                    }
+                }
+
+                await InsertOrderWithRetryAsync(order, siteSettings);
 
                 orderSaved = true;
+
+                if (order.PaymentMethod != PaymentMethods.CashOnDelivery)
+                {
+                    try
+                    {
+                        await CompletePaymentSetupAfterSaveAsync(
+                            order,
+                            siteSettings);
+                    }
+                    catch (Exception paymentSetupException)
+                    {
+                        _logger.LogError(
+                            paymentSetupException,
+                            "Đơn hàng {OrderCode} đã lưu nhưng không thể lưu thông tin QR thanh toán.",
+                            order.OrderCode);
+                        if (order.PaymentDetails?.Provider == "VietQR")
+                        {
+                            order.PaymentDetails.QrImageUrl =
+                                _vietQrPaymentService.BuildFallbackQrImageUrl(
+                                    order.PaymentDetails);
+                            order.PaymentDetails.QrGenerationMode = "VietQrFallback";
+                            order.PaymentDetails.SetupMessage =
+                                "Không thể lưu kết quả VietQR API. QR dự phòng có thể dùng để chuyển khoản; Admin cần xác nhận thủ công.";
+                        }
+                    }
+                }
+
+                if (voucherToReserve != null)
+                {
+                    try
+                    {
+                        await _customerVoucherService.MarkRedeemedAsync(
+                            userId,
+                            voucherToReserve.Id!,
+                            order.CreatedAt);
+                    }
+                    catch (Exception voucherWalletException)
+                    {
+                        _logger.LogError(
+                            voucherWalletException,
+                            "Đơn hàng {OrderCode} đã lưu nhưng không thể cập nhật ví voucher của {UserId}.",
+                            order.OrderCode,
+                            userId);
+                    }
+                }
 
                 // BƯỚC 3: Chỉ xóa giỏ hàng sau khi đơn hàng đã lưu.
                 try
@@ -385,6 +603,25 @@ namespace NAU_BOOKS.Web.Services
                                 order.Id
                             );
 
+                            if (persistedOrder.VoucherId != null)
+                            {
+                                try
+                                {
+                                    await _customerVoucherService.MarkRedeemedAsync(
+                                        userId,
+                                        persistedOrder.VoucherId,
+                                        persistedOrder.CreatedAt);
+                                }
+                                catch (Exception voucherWalletException)
+                                {
+                                    _logger.LogError(
+                                        voucherWalletException,
+                                        "Đơn hàng {OrderCode} đã lưu nhưng không thể cập nhật ví voucher của {UserId}.",
+                                        persistedOrder.OrderCode,
+                                        userId);
+                                }
+                            }
+
                             try
                             {
                                 await _cartService.ClearCartAsync(userId);
@@ -403,6 +640,23 @@ namespace NAU_BOOKS.Web.Services
                                 true,
                                 _localizer["Order.Success", persistedOrder.OrderCode],
                                 persistedOrder
+                            );
+                        }
+
+                        if (voucherReservationAttempted &&
+                            voucherToReserve?.Id != null &&
+                            !await _voucherService.ReleaseRedemptionAsync(
+                                voucherToReserve.Id,
+                                order.Id!))
+                        {
+                            _logger.LogCritical(
+                                "Không thể hoàn lượt voucher cho đơn hàng chưa lưu {OrderCode}, voucher {VoucherId}.",
+                                order.OrderCode,
+                                voucherToReserve.Id);
+                            return (
+                                false,
+                                _localizer["Order.Error.UncertainState"],
+                                null
                             );
                         }
 
@@ -501,7 +755,9 @@ namespace NAU_BOOKS.Web.Services
 
             return restored;
         }
-        private async Task InsertOrderWithRetryAsync(Order order)
+        private async Task InsertOrderWithRetryAsync(
+            Order order,
+            SiteSettings? siteSettings)
         {
             const int maxAttempts = 3;
 
@@ -551,6 +807,7 @@ namespace NAU_BOOKS.Web.Services
 
                     var previousCode = order.OrderCode;
                     order.OrderCode = GenerateOrderCode();
+                    RefreshPaymentSnapshotAfterOrderCodeChange(order, siteSettings);
 
                     _logger.LogWarning(
                         ex,
@@ -586,6 +843,7 @@ namespace NAU_BOOKS.Web.Services
 
                     var previousCode = order.OrderCode;
                     order.OrderCode = GenerateOrderCode();
+                    RefreshPaymentSnapshotAfterOrderCodeChange(order, siteSettings);
 
                     _logger.LogWarning(
                         ex,
@@ -596,6 +854,69 @@ namespace NAU_BOOKS.Web.Services
                         maxAttempts
                     );
                 }
+            }
+        }
+
+        private void RefreshPaymentSnapshotAfterOrderCodeChange(
+            Order order,
+            SiteSettings? siteSettings)
+        {
+            if (order.PaymentMethod == PaymentMethods.CashOnDelivery)
+                return;
+
+            if (order.PaymentMethod == PaymentMethods.BankTransfer)
+            {
+                var payment = _vietQrPaymentService.CreatePendingPayment(
+                    order,
+                    siteSettings);
+                if (!payment.Success || payment.Details == null)
+                    throw new InvalidOperationException(payment.Message);
+                order.PaymentDetails = payment.Details;
+            }
+            else if (order.PaymentDetails != null)
+            {
+                order.PaymentDetails.TransferContent = order.OrderCode;
+            }
+
+            if (order.PaymentHistory.Count > 0)
+                order.PaymentHistory[^1].ChangedAtUtc =
+                    order.PaymentDetails?.CreatedAtUtc ?? DateTime.UtcNow;
+        }
+
+        private async Task CompletePaymentSetupAfterSaveAsync(
+            Order order,
+            SiteSettings? siteSettings)
+        {
+            if (siteSettings == null)
+                throw new InvalidOperationException(
+                    "Payment configuration is unavailable.");
+
+            order.PaymentDetails = order.PaymentMethod switch
+            {
+                PaymentMethods.BankTransfer =>
+                    await _vietQrPaymentService.GenerateQrAfterOrderSavedAsync(order, siteSettings),
+                PaymentMethods.MoMo =>
+                    _moMoPaymentService.CreatePersonalQrPayment(order, siteSettings),
+                PaymentMethods.ZaloPay =>
+                    _zaloPayPaymentService.CreatePersonalQrPayment(order, siteSettings),
+                _ => throw new InvalidOperationException(
+                    "Unsupported payment method for payment setup.")
+            };
+
+            var update = await _orders.UpdateOneAsync(
+                Builders<Order>.Filter.And(
+                    Builders<Order>.Filter.Eq(existing => existing.Id, order.Id),
+                    Builders<Order>.Filter.Eq(
+                        existing => existing.PaymentStatus,
+                        PaymentStatuses.Pending),
+                    Builders<Order>.Filter.Ne(existing => existing.Status, "Đã hủy")),
+                Builders<Order>.Update
+                    .Set(existing => existing.PaymentDetails, order.PaymentDetails));
+
+            if (update.MatchedCount != 1)
+            {
+                throw new InvalidOperationException(
+                    "The saved order is no longer eligible for payment setup.");
             }
         }
 
@@ -717,9 +1038,13 @@ namespace NAU_BOOKS.Web.Services
         // ==========================================
         private static string GenerateOrderCode()
         {
-            return "NB" +
-                   DateTime.UtcNow.ToString("yyyyMMddHHmmss") +
-                   Guid.NewGuid().ToString("N")[..16].ToUpperInvariant();
+            const string alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            Span<char> code = stackalloc char[13];
+            code[0] = 'N';
+            code[1] = 'B';
+            for (var index = 2; index < code.Length; index++)
+                code[index] = alphabet[RandomNumberGenerator.GetInt32(alphabet.Length)];
+            return new string(code);
         }
 
         // ==========================================
@@ -883,10 +1208,9 @@ namespace NAU_BOOKS.Web.Services
                     order);
             }
 
-            if (!string.Equals(
-                    order.PaymentStatus,
-                    "Chưa thanh toán",
-                    StringComparison.OrdinalIgnoreCase))
+            if (order.PaymentStatus != PaymentStatuses.Unpaid &&
+                order.PaymentStatus != PaymentStatuses.Pending &&
+                order.PaymentStatus != PaymentStatuses.Expired)
             {
                 return (
                     false,
@@ -903,10 +1227,29 @@ namespace NAU_BOOKS.Web.Services
                 UpdatedAt = now
             };
 
-            var update = Builders<Order>.Update
+            var updates = new List<UpdateDefinition<Order>>
+            {
+                Builders<Order>.Update
                 .Set(x => x.Status, "Đã hủy")
                 .Set(x => x.UpdatedAt, now)
-                .Push(x => x.StatusHistory, history);
+                .Push(x => x.StatusHistory, history)
+            };
+            var markOnlinePaymentFailed =
+                order.PaymentMethod != PaymentMethods.CashOnDelivery &&
+                order.PaymentStatus != PaymentStatuses.Paid;
+            if (markOnlinePaymentFailed)
+            {
+                updates.Add(Builders<Order>.Update
+                    .Set(x => x.PaymentStatus, PaymentStatuses.Failed)
+                    .Push(x => x.PaymentHistory, new PaymentStatusHistoryEntry
+                    {
+                        Status = PaymentStatuses.Failed,
+                        ChangedAtUtc = now,
+                        ChangedBy = "Khách hàng",
+                        Note = "Khách hàng đã hủy đơn trước khi hoàn tất thanh toán."
+                    }));
+            }
+            var update = Builders<Order>.Update.Combine(updates);
 
             var unpaidFilter = Builders<Order>.Filter.Or(
                 Builders<Order>.Filter.Eq(
@@ -914,6 +1257,12 @@ namespace NAU_BOOKS.Web.Services
                     "Chưa thanh toán"),
                 Builders<Order>.Filter.Exists("paymentStatus", false),
                 Builders<Order>.Filter.Eq(x => x.PaymentStatus, string.Empty));
+            unpaidFilter |= Builders<Order>.Filter.Eq(
+                x => x.PaymentStatus,
+                PaymentStatuses.Pending);
+            unpaidFilter |= Builders<Order>.Filter.Eq(
+                x => x.PaymentStatus,
+                PaymentStatuses.Expired);
             var result = await _orders.UpdateOneAsync(
                 Builders<Order>.Filter.And(
                     Builders<Order>.Filter.Eq(x => x.Id, orderId),
@@ -932,8 +1281,82 @@ namespace NAU_BOOKS.Web.Services
 
             order.Status = "Đã hủy";
             order.UpdatedAt = now;
+            if (markOnlinePaymentFailed)
+            {
+                order.PaymentStatus = PaymentStatuses.Failed;
+                order.PaymentHistory ??= new List<PaymentStatusHistoryEntry>();
+                order.PaymentHistory.Add(new PaymentStatusHistoryEntry
+                {
+                    Status = PaymentStatuses.Failed,
+                    ChangedAtUtc = now,
+                    ChangedBy = "Khách hàng",
+                    Note = "Khách hàng đã hủy đơn trước khi hoàn tất thanh toán."
+                });
+            }
             order.StatusHistory ??= new List<OrderStatusHistory>();
             order.StatusHistory.Add(history);
+
+            try
+            {
+                await _membershipService.RecalculateUserAsync(
+                    userId,
+                    "Đơn hàng bị hủy",
+                    order.Id,
+                    invalidatedOrder: true);
+            }
+            catch (Exception membershipException)
+            {
+                _logger.LogError(
+                    membershipException,
+                    "Đơn hàng {OrderCode} đã hủy nhưng không thể đồng bộ hạng thành viên {UserId}.",
+                    order.OrderCode,
+                    userId);
+            }
+
+            var voucherReleaseFailed = false;
+            if (!string.IsNullOrWhiteSpace(order.VoucherId))
+            {
+                try
+                {
+                    if (!await _voucherService.ReleaseRedemptionAsync(
+                            order.VoucherId,
+                            order.Id!))
+                    {
+                        voucherReleaseFailed = true;
+                        _logger.LogError(
+                            "Không thể hoàn lượt voucher cho đơn hàng {OrderCode}, voucher {VoucherId}.",
+                            order.OrderCode,
+                            order.VoucherId);
+                    }
+                    else
+                    {
+                        try
+                        {
+                            await _customerVoucherService.MarkUnredeemedAsync(
+                                userId,
+                                order.VoucherId,
+                                order.CreatedAt);
+                        }
+                        catch (Exception walletException)
+                        {
+                            _logger.LogError(
+                                walletException,
+                                "Đã hoàn lượt voucher cho đơn hàng {OrderCode} nhưng không thể cập nhật ví của {UserId}.",
+                                order.OrderCode,
+                                userId);
+                        }
+                    }
+                }
+                catch (Exception voucherException)
+                {
+                    voucherReleaseFailed = true;
+                    _logger.LogError(
+                        voucherException,
+                        "Không thể hoàn lượt voucher cho đơn hàng {OrderCode}, voucher {VoucherId}.",
+                        order.OrderCode,
+                        order.VoucherId);
+                }
+            }
 
             try
             {
@@ -972,7 +1395,17 @@ namespace NAU_BOOKS.Web.Services
 
                 return (
                     true,
-                    _localizer["Order.Error.CancelledStockReview"],
+                    voucherReleaseFailed
+                        ? "Đơn hàng đã hủy nhưng cần kiểm tra việc hoàn lượt voucher và tồn kho."
+                        : _localizer["Order.Error.CancelledStockReview"].Value,
+                    order);
+            }
+
+            if (voucherReleaseFailed)
+            {
+                return (
+                    true,
+                    "Đơn hàng đã hủy nhưng chưa thể hoàn lượt voucher. Vui lòng liên hệ hỗ trợ.",
                     order);
             }
 

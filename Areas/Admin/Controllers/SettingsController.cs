@@ -48,6 +48,7 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
             ValidateSocialUrl(model.FacebookUrl, nameof(model.FacebookUrl));
             ValidateSocialUrl(model.ZaloUrl, nameof(model.ZaloUrl));
             ValidateSocialUrl(model.TikTokUrl, nameof(model.TikTokUrl));
+            ValidateBankTransferSettings(model);
 
             if (model.LogoFile is { Length: > 0 } &&
                 !await IsValidImageAsync(model.LogoFile, isFavicon: false))
@@ -98,6 +99,21 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
                     ShippingFee = model.ShippingFee,
                     MinimumOrderValue = model.MinimumOrderValue,
                     MaintenanceMode = model.MaintenanceMode,
+                    CashOnDeliveryEnabled = currentSettings?.CashOnDeliveryEnabled ?? true,
+                    BankTransferEnabled = model.BankTransferEnabled,
+                    BankName = model.BankName.Trim(),
+                    BankCode = currentSettings?.BankCode ?? "MB",
+                    BankBin = model.BankBin.Trim(),
+                    BankAccountNumber = model.BankAccountNumber.Trim(),
+                    BankAccountName = model.BankAccountName.Trim(),
+                    BankTransferContentTemplate = model.BankTransferContentTemplate.Trim(),
+                    VietQrUseOfficialApi = currentSettings?.VietQrUseOfficialApi ?? true,
+                    MoMoEnabled = currentSettings?.MoMoEnabled ?? false,
+                    MoMoQrImageUrl = currentSettings?.MoMoQrImageUrl ?? string.Empty,
+                    MoMoRecipientName = currentSettings?.MoMoRecipientName ?? "TRAN VAN THIEN",
+                    ZaloPayEnabled = currentSettings?.ZaloPayEnabled ?? false,
+                    ZaloPayQrImageUrl = currentSettings?.ZaloPayQrImageUrl ?? string.Empty,
+                    ZaloPayRecipientName = currentSettings?.ZaloPayRecipientName ?? "TRAN VAN THIEN",
                     LogoUrl = newLogoUrl ?? currentSettings?.LogoUrl ?? string.Empty,
                     FaviconUrl = newFaviconUrl ?? currentSettings?.FaviconUrl ?? string.Empty
                 };
@@ -188,6 +204,14 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
                 ShippingFee = settings.ShippingFee,
                 MinimumOrderValue = settings.MinimumOrderValue,
                 MaintenanceMode = settings.MaintenanceMode,
+                BankTransferEnabled = settings.BankTransferEnabled,
+                BankName = settings.BankName,
+                BankBin = settings.BankBin,
+                BankAccountNumber = settings.BankAccountNumber,
+                BankAccountName = settings.BankAccountName,
+                BankTransferContentTemplate = string.IsNullOrWhiteSpace(settings.BankTransferContentTemplate)
+                    ? "NAUBOOKS {OrderCode}"
+                    : settings.BankTransferContentTemplate,
                 LogoUrl = settings.LogoUrl,
                 FaviconUrl = settings.FaviconUrl
             };
@@ -205,6 +229,57 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
                     fieldName,
                     "Chỉ chấp nhận liên kết HTTPS."
                 );
+            }
+        }
+
+        private void ValidateBankTransferSettings(SiteSettingsEditViewModel model)
+        {
+            if (!model.BankTransferEnabled)
+                return;
+
+            if (string.IsNullOrWhiteSpace(model.BankName))
+                ModelState.AddModelError(nameof(model.BankName), "Vui lòng nhập tên ngân hàng.");
+
+            if (!System.Text.RegularExpressions.Regex.IsMatch(model.BankBin ?? string.Empty, @"^\d{6}$"))
+                ModelState.AddModelError(nameof(model.BankBin), "Mã BIN ngân hàng phải gồm 6 chữ số.");
+
+            if (!System.Text.RegularExpressions.Regex.IsMatch(
+                    model.BankAccountNumber ?? string.Empty,
+                    @"^[A-Za-z0-9-]{5,30}$"))
+            {
+                ModelState.AddModelError(
+                    nameof(model.BankAccountNumber),
+                    "Số tài khoản phải gồm 5–30 ký tự chữ, số hoặc dấu gạch ngang.");
+            }
+
+            if (string.IsNullOrWhiteSpace(model.BankAccountName))
+                ModelState.AddModelError(nameof(model.BankAccountName), "Vui lòng nhập tên chủ tài khoản.");
+
+            if (string.IsNullOrWhiteSpace(model.BankTransferContentTemplate) ||
+                !model.BankTransferContentTemplate.Contains(
+                    "{OrderCode}",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                ModelState.AddModelError(
+                    nameof(model.BankTransferContentTemplate),
+                    "Nội dung chuyển khoản phải có mã {OrderCode} để nhận diện đơn hàng.");
+            }
+            else
+            {
+                var sampleContent = model.BankTransferContentTemplate
+                    .Replace(
+                        "{OrderCode}",
+                        new string('A', 32),
+                        StringComparison.OrdinalIgnoreCase)
+                    .Trim();
+                if (!System.Text.RegularExpressions.Regex.IsMatch(
+                        sampleContent,
+                        @"^[\p{L}\p{N} _.-]{1,50}$"))
+                {
+                    ModelState.AddModelError(
+                        nameof(model.BankTransferContentTemplate),
+                        "Nội dung chuyển khoản sau khi thêm mã đơn phải gồm tối đa 50 ký tự hợp lệ.");
+                }
             }
         }
 
@@ -228,7 +303,22 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
                    persisted.FooterText == expected.FooterText &&
                    persisted.ShippingFee == expected.ShippingFee &&
                    persisted.MinimumOrderValue == expected.MinimumOrderValue &&
-                   persisted.MaintenanceMode == expected.MaintenanceMode;
+                   persisted.MaintenanceMode == expected.MaintenanceMode &&
+                   persisted.CashOnDeliveryEnabled == expected.CashOnDeliveryEnabled &&
+                   persisted.BankTransferEnabled == expected.BankTransferEnabled &&
+                   persisted.BankName == expected.BankName &&
+                   persisted.BankCode == expected.BankCode &&
+                   persisted.BankBin == expected.BankBin &&
+                   persisted.BankAccountNumber == expected.BankAccountNumber &&
+                   persisted.BankAccountName == expected.BankAccountName &&
+                   persisted.BankTransferContentTemplate == expected.BankTransferContentTemplate &&
+                   persisted.VietQrUseOfficialApi == expected.VietQrUseOfficialApi &&
+                   persisted.MoMoEnabled == expected.MoMoEnabled &&
+                   persisted.MoMoQrImageUrl == expected.MoMoQrImageUrl &&
+                   persisted.MoMoRecipientName == expected.MoMoRecipientName &&
+                   persisted.ZaloPayEnabled == expected.ZaloPayEnabled &&
+                   persisted.ZaloPayQrImageUrl == expected.ZaloPayQrImageUrl &&
+                   persisted.ZaloPayRecipientName == expected.ZaloPayRecipientName;
         }
 
         private static async Task<bool> IsValidImageAsync(

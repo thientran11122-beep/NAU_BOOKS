@@ -1,0 +1,177 @@
+.nau-membership-card {
+    overflow: hidden;
+    border: 1px solid #efe1d7;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff 0%, #fff8f1 100%);
+    box-shadow: 0 12px 30px rgba(90, 43, 19, .08);
+}
+
+.nau-membership-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 24px;
+}
+
+.nau-membership-avatar {
+    position: relative;
+    display: grid;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #f5e8df;
+    color: #a44f22;
+    font-size: 30px;
+}
+
+.nau-membership-avatar img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nau-membership-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.nau-membership-eyebrow {
+    color: #a44f22;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.nau-membership-copy h4 {
+    margin: 3px 0 5px;
+    color: #34251d;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.nau-membership-copy p,
+.nau-membership-copy small {
+    color: #70635d;
+}
+
+.nau-membership-badge {
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+
+.nau-membership-progress {
+    padding: 0 24px 20px;
+    color: #5e4d44;
+    font-size: .9rem;
+}
+
+.nau-membership-progress .progress {
+    height: 9px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #f0e2d7;
+}
+
+.nau-membership-progress .progress-bar {
+    border-radius: inherit;
+    background: linear-gradient(90deg, #d87b42, #aa3d25);
+    transition: width .45s ease;
+}
+
+.nau-membership-benefits {
+    padding: 18px 24px 22px;
+    border-top: 1px solid #f0e5dd;
+    background: rgba(255, 255, 255, .72);
+}
+
+.nau-membership-benefits h5 {
+    margin-bottom: 10px;
+    color: #482c1e;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.nau-membership-benefits ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: #66564d;
+}
+
+.nau-membership-benefits li + li {
+    margin-top: 6px;
+}
+
+.nau-membership-celebration {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #f2d89a;
+    background: linear-gradient(90deg, #fff5d8, #fffdf7, #fff5d8);
+    color: #80530d;
+    font-weight: 800;
+    animation: membership-glow 2.4s ease-in-out infinite;
+}
+
+.nau-membership-celebration i {
+    color: #d29a1d;
+    font-size: 1.25rem;
+}
+
+.nau-tier-badge {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+}
+
+.nau-tier-badge img,
+.nau-header-membership img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.nau-header-membership {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    color: #9c542b !important;
+    font-weight: 700;
+}
+
+@keyframes membership-glow {
+    0%, 100% { box-shadow: inset 0 0 0 rgba(220, 173, 64, 0); }
+    50% { box-shadow: inset 0 0 24px rgba(220, 173, 64, .18); }
+}
+
+@media (max-width: 575.98px) {
+    .nau-membership-main {
+        gap: 11px;
+        padding: 17px 15px;
+    }
+
+    .nau-membership-avatar {
+        flex-basis: 50px;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    .nau-membership-badge {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+    }
+
+    .nau-membership-progress,
+    .nau-membership-benefits {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+}

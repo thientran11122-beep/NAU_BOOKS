@@ -1,0 +1,37 @@
+@model NAU_BOOKS.Web.Areas.Admin.Models.CategoryEditViewModel
+
+@{
+    ViewData["Title"] = "Sửa danh mục";
+}
+
+<div class="page-heading mb-4">
+    <h1 class="h3 fw-bold mb-1">Sửa danh mục</h1>
+    <p class="text-muted mb-0">Thay đổi tên hoặc trạng thái danh mục hiển thị trên website.</p>
+</div>
+
+<div class="admin-card">
+    <form asp-area="Admin" asp-controller="Categories" asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Tên danh mục</label>
+            <input asp-for="Name" class="form-control" maxlength="100" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Mô tả</label>
+            <textarea asp-for="Description" class="form-control" rows="3" maxlength="500"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="form-check form-switch mb-4">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Hiển thị trên website</label>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Lưu thay đổi</button>
+            <a asp-area="Admin" asp-controller="Categories" asp-action="Index"
+               class="btn btn-outline-secondary">Hủy</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,211 @@
+@model NAU_BOOKS.Web.Models.Order
+
+@{
+    ViewData["Title"] = "Chi tiết thanh toán";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    var status = ViewBag.EffectivePaymentStatus as string ?? Model.PaymentStatus;
+    var payment = Model.PaymentDetails;
+    var canConfirm = Model.Status != "Đã hủy" &&
+        payment?.PaidAtUtc == null &&
+        (Model.PaymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.CashOnDelivery
+            ? status == NAU_BOOKS.Web.Models.PaymentStatuses.Unpaid &&
+              Model.Status == "Đã giao hàng"
+            : payment?.Provider == (Model.PaymentMethod switch
+              {
+                  NAU_BOOKS.Web.Models.PaymentMethods.BankTransfer => "VietQR",
+                  NAU_BOOKS.Web.Models.PaymentMethods.MoMo => "MoMoPersonalQr",
+                  NAU_BOOKS.Web.Models.PaymentMethods.ZaloPay => "ZaloPayPersonalQr",
+                  _ => null
+              }) &&
+              (status == NAU_BOOKS.Web.Models.PaymentStatuses.Pending ||
+               status == NAU_BOOKS.Web.Models.PaymentStatuses.Expired));
+}
+
+<div class="container-fluid">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Chi tiết thanh toán</h2>
+            <div class="text-muted">
+                Đơn hàng <strong class="text-danger">@Model.OrderCode</strong>
+            </div>
+        </div>
+        <a asp-area="Admin" asp-controller="Payments" asp-action="Index"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Quay lại giao dịch
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="row g-4">
+        <div class="col-xl-7">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Thông tin giao dịch</h5>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-5">Phương thức / nhà cung cấp</dt>
+                        <dd class="col-sm-7">
+                            @Model.PaymentMethod /
+                            @(payment?.Provider ??
+                              (Model.PaymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.CashOnDelivery
+                                  ? "COD"
+                                  : "Chi tiết giao dịch chưa có"))
+                        </dd>
+                        <dt class="col-sm-5">Trạng thái thanh toán</dt>
+                        <dd class="col-sm-7">@status</dd>
+                        <dt class="col-sm-5">Số tiền phải thanh toán</dt>
+                        <dd class="col-sm-7 fw-bold text-danger">
+                            @(payment?.Amount ?? Model.TotalAmount).ToString("N0") đ
+                        </dd>
+                        <dt class="col-sm-5">Thời điểm tạo giao dịch</dt>
+                        <dd class="col-sm-7">@(payment?.CreatedAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss") ?? Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss"))</dd>
+                        @if (payment != null &&
+                             Model.PaymentMethod != NAU_BOOKS.Web.Models.PaymentMethods.CashOnDelivery)
+                        {
+                            <dt class="col-sm-5">Hạn thanh toán</dt>
+                            <dd class="col-sm-7">@payment.ExpiresAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</dd>
+                        }
+                        <dt class="col-sm-5">Thời điểm thanh toán</dt>
+                        <dd class="col-sm-7">
+                            @(payment?.PaidAtUtc?.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss") ?? "Chưa thanh toán")
+                        </dd>
+                        @if (!string.IsNullOrWhiteSpace(payment?.GatewayTransactionId))
+                        {
+                            <dt class="col-sm-5">Mã giao dịch cổng</dt>
+                            <dd class="col-sm-7">@payment!.GatewayTransactionId</dd>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(payment?.BankTransactionReference))
+                        {
+                            <dt class="col-sm-5">Mã tham chiếu ngân hàng</dt>
+                            <dd class="col-sm-7">@payment!.BankTransactionReference</dd>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(payment?.ConfirmedByName))
+                        {
+                            <dt class="col-sm-5">Người xác nhận</dt>
+                            <dd class="col-sm-7">@payment!.ConfirmedByName</dd>
+                        }
+                        @if (payment?.ConfirmedAtUtc.HasValue == true)
+                        {
+                            <dt class="col-sm-5">Thời điểm xác nhận</dt>
+                            <dd class="col-sm-7">@payment!.ConfirmedAtUtc!.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+
+            @if (canConfirm)
+            {
+                <div class="card border-0 shadow-sm border-start border-4 border-warning">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-2">
+                            @(Model.PaymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.CashOnDelivery
+                                ? "Xác nhận thu tiền COD"
+                                : "Xác nhận thanh toán thủ công")
+                        </h5>
+                        <p class="text-muted">
+                            Chỉ xác nhận sau khi đã kiểm tra tiền thực nhận.
+                        </p>
+                        <form asp-area="Admin" asp-controller="Payments"
+                              asp-action="ConfirmManualPayment" method="post"
+                              onsubmit="return confirm('Bạn đã xác minh đã nhận tiền và muốn xác nhận thanh toán?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <div class="mb-3">
+                                <label class="form-label" for="transactionReference">Mã giao dịch/tham chiếu (nếu có)</label>
+                                <input class="form-control" id="transactionReference"
+                                       name="transactionReference" maxlength="100" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="note">Ghi chú</label>
+                                <textarea class="form-control" id="note" name="note"
+                                          rows="2" maxlength="500"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle me-1"></i>Xác nhận đã nhận tiền
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-xl-5">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Đơn hàng và khách hàng</h5>
+                    <div class="mb-2"><strong>Khách hàng:</strong> @Model.CustomerName</div>
+                    <div class="mb-2"><strong>Điện thoại:</strong> @Model.Phone</div>
+                    <div class="mb-2"><strong>Email:</strong> @Model.Email</div>
+                    <div class="mb-2"><strong>Trạng thái đơn:</strong> @Model.Status</div>
+                    <div class="mb-3"><strong>Tổng đơn:</strong> @Model.TotalAmount.ToString("N0") đ</div>
+                    <a asp-area="Admin" asp-controller="Orders" asp-action="Details"
+                       asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm">
+                        Mở chi tiết đơn hàng
+                    </a>
+                </div>
+            </div>
+
+            @if (payment?.Provider == "VietQR")
+            {
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Thông tin chuyển khoản</h5>
+                        <div class="mb-2"><strong>Ngân hàng:</strong> @payment!.BankName</div>
+                        <div class="mb-2"><strong>Chủ tài khoản:</strong> @payment!.BankAccountName</div>
+                        <div class="mb-2"><strong>Số tài khoản:</strong> @payment!.BankAccountNumber</div>
+                        <div class="mb-3"><strong>Nội dung:</strong> @payment!.TransferContent</div>
+                        @if (payment!.QrCode != null ||
+                             !string.IsNullOrWhiteSpace(payment.QrImageUrl))
+                        {
+                            <img src="@Url.Action("QrImage", "Payments", new { area = "Admin", id = Model.Id })"
+                                 alt="Mã QR VietQR"
+                                 class="img-fluid border rounded-3" style="max-width:280px" />
+                        }
+                    </div>
+                </div>
+            }
+            else if ((payment?.Provider is "MoMoPersonalQr" or "ZaloPayPersonalQr") &&
+                     !string.IsNullOrWhiteSpace(payment.QrImageUrl))
+            {
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">QR cá nhân</h5>
+                        <div class="mb-2"><strong>Người nhận:</strong> @payment.BankAccountName</div>
+                        <div class="mb-2"><strong>Mã đơn:</strong> @payment.TransferContent</div>
+                        <div class="mb-3"><strong>Số tiền:</strong> @payment.Amount.ToString("N0") đ</div>
+                        <img src="@payment.QrImageUrl" alt="QR thanh toán cá nhân"
+                             class="img-fluid border rounded-3"
+                             style="max-width:280px;max-height:360px;object-fit:contain" />
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (Model.PaymentHistory?.Count > 0)
+    {
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Lịch sử thanh toán</h5>
+                @foreach (var entry in Model.PaymentHistory.OrderByDescending(item => item.ChangedAtUtc))
+                {
+                    <div class="border-start border-2 border-danger ps-3 mb-3">
+                        <span class="badge bg-secondary">@entry.Status</span>
+                        <div class="mt-1">@entry.Note</div>
+                        <small class="text-muted">
+                            @entry.ChangedAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")
+                            · @entry.ChangedBy
+                        </small>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

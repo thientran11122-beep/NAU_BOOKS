@@ -17,15 +17,18 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
     {
         private readonly IMongoCollection<User> _users;
         private readonly OrderService _orderService;
+        private readonly MembershipService _membershipService;
 
         public CustomersController(
             MongoDbService mongoDbService,
-            OrderService orderService)
+            OrderService orderService,
+            MembershipService membershipService)
         {
             _users = mongoDbService.Database
                 .GetCollection<User>("Users");
 
             _orderService = orderService;
+            _membershipService = membershipService;
         }
 
         // DANH SÁCH TÀI KHOẢN
@@ -101,6 +104,8 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
                 Customer = customer,
                 Orders = orders ?? new List<Order>()
             };
+            ViewBag.MembershipTier =
+                await _membershipService.GetTierByKeyAsync(customer.MembershipTierKey);
 
             return View(model);
         }

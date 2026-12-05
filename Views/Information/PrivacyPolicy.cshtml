@@ -1,0 +1,38 @@
+@model NAU_BOOKS.Web.ViewModels.InformationPageViewModel
+
+<main class="information-page container">
+    <partial name="_InformationHeader" model="Model.Header" />
+    <section class="privacy-content">
+        <article class="information-card">
+            <span class="information-icon"><i class="bi bi-person-lines-fill"></i></span>
+            <h2>@T["Information.Privacy.CollectedTitle"]</h2>
+            <p>@T["Information.Privacy.CollectedBody"]</p>
+        </article>
+        <article class="information-card">
+            <span class="information-icon"><i class="bi bi-gear"></i></span>
+            <h2>@T["Information.Privacy.UseTitle"]</h2>
+            <p>@T["Information.Privacy.UseBody"]</p>
+        </article>
+        <article class="information-card">
+            <span class="information-icon"><i class="bi bi-shield-lock"></i></span>
+            <h2>@T["Information.Privacy.SecurityTitle"]</h2>
+            <p>@T["Information.Privacy.SecurityBody"]</p>
+        </article>
+        <article class="information-card">
+            <span class="information-icon"><i class="bi bi-person-check"></i></span>
+            <h2>@T["Information.Privacy.RightsTitle"]</h2>
+            <p>@T["Information.Privacy.RightsBody"]</p>
+        </article>
+        <article class="information-card">
+            <span class="information-icon"><i class="bi bi-share"></i></span>
+            <h2>@T["Information.Privacy.SharingTitle"]</h2>
+            <p>@T["Information.Privacy.SharingBody"]</p>
+        </article>
+        <article class="information-card">
+            <span class="information-icon"><i class="bi bi-cookie"></i></span>
+            <h2>@T["Information.Privacy.CookiesTitle"]</h2>
+            <p>@T["Information.Privacy.CookiesBody"]</p>
+        </article>
+    </section>
+    <partial name="_RelatedLinks" />
+</main>

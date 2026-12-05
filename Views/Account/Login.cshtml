@@ -50,6 +50,7 @@
         <form asp-controller="Account" asp-action="Login" method="post">
 
             @Html.AntiForgeryToken()
+            <input asp-for="ReturnUrl" type="hidden" />
 
             <div asp-validation-summary="ModelOnly" class="account-validation">
             </div>

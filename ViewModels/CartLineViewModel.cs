@@ -5,6 +5,8 @@ namespace NAU_BOOKS.Web.ViewModels
     {
         public string BookId { get; set; } = string.Empty;
 
+        public string CategoryId { get; set; } = string.Empty;
+
         public string Title { get; set; } = string.Empty;
 
         public string Author { get; set; } = string.Empty;

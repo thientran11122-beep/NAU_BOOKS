@@ -1,0 +1,25 @@
+@model NAU_BOOKS.Web.Models.Event
+
+@{
+    var sessionRevision = DateTime.SpecifyKind(Model.UpdatedAt, DateTimeKind.Utc).Ticks;
+    var sessionKey = $"nau-event-popup-{Model.Id ?? Model.Slug}-{sessionRevision}";
+    var eventUrl = Url.RouteUrl("PublicPromotionDetail", new { slug = Model.Slug })
+        ?? $"/su-kien/{Model.Slug}";
+}
+
+<div class="event-popup" data-event-popup data-session-key="@sessionKey" hidden>
+    <div class="event-popup__backdrop" data-popup-backdrop>
+        <section class="event-popup__dialog" role="dialog" aria-modal="true"
+                 aria-label="@Model.Title">
+            <button type="button" class="event-popup__close" data-popup-close
+                    aria-label="@T["EventPromotion.PopupClose"]">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+            <a class="event-popup__banner-link" href="@eventUrl"
+               aria-label="@T["EventPromotion.PopupOpen"]">
+                <img class="event-popup__banner" src="@Model.ImageUrl" alt="@Model.Title"
+                     decoding="async" />
+            </a>
+        </section>
+    </div>
+</div>

@@ -14,6 +14,11 @@ namespace NAU_BOOKS.Web.Models
         [BsonRepresentation(BsonType.ObjectId)]
         public string UserId { get; set; } = string.Empty;
 
+        [BsonElement("voucherId")]
+        [BsonRepresentation(BsonType.ObjectId)]
+        [BsonIgnoreIfNull]
+        public string? VoucherId { get; set; }
+
         [BsonElement("code")]
         public string Code { get; set; } = string.Empty;
 
@@ -37,6 +42,14 @@ namespace NAU_BOOKS.Web.Models
 
         [BsonElement("expiresAt")]
         public DateTime? ExpiresAt { get; set; }
+
+        [BsonElement("startsAt")]
+        [BsonIgnoreIfNull]
+        public DateTime? StartsAt { get; set; }
+
+        [BsonElement("bannerImage")]
+        [BsonIgnoreIfNull]
+        public string? BannerImage { get; set; }
 
         [BsonElement("isActive")]
         public bool IsActive { get; set; } = true;

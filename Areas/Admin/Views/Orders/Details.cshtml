@@ -14,6 +14,7 @@
     };
 
     var currentStep = Array.IndexOf(statusSteps, Model.Status);
+    var itemsSubtotal = Model.Items?.Sum(item => item.Subtotal) ?? 0m;
 
     var isFinished = Model.Status == "Đã giao hàng" ||
                      Model.Status == "Đã hủy";
@@ -237,6 +238,21 @@
                     }
 
                     <div class="d-flex justify-content-between align-items-center mt-4">
+                        <span>Tạm tính</span>
+                        <strong>@itemsSubtotal.ToString("N0") đ</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span>Phí vận chuyển</span>
+                        <strong>@Model.ShippingAmount.ToString("N0") đ</strong>
+                    </div>
+                    @if (Model.VoucherDiscountAmount > 0)
+                    {
+                        <div class="d-flex justify-content-between align-items-center mt-2 text-success">
+                            <span>Mã giảm giá (@Model.VoucherCode)</span>
+                            <strong>−@Model.VoucherDiscountAmount.ToString("N0") đ</strong>
+                        </div>
+                    }
+                    <div class="d-flex justify-content-between align-items-center mt-3">
                         <strong>Tổng thanh toán</strong>
 
                         <h4 class="fw-bold text-danger mb-0">

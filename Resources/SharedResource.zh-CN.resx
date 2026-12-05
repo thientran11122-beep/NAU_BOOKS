@@ -4,6 +4,124 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Information.Home" xml:space="preserve"><value>首页</value></data>
+  <data name="Information.Breadcrumb" xml:space="preserve"><value>面包屑导航</value></data>
+  <data name="Information.Related" xml:space="preserve"><value>了解更多</value></data>
+  <data name="Information.RelatedIntro" xml:space="preserve"><value>进一步了解 NAU BOOKS 及为您提供的服务。</value></data>
+  <data name="Information.About.Title" xml:space="preserve"><value>关于 NAU BOOKS</value></data>
+  <data name="Information.About.Intro" xml:space="preserve"><value>为爱书人士打造的友好空间，陪伴您每天探索新知。</value></data>
+  <data name="Information.About.MissionTitle" xml:space="preserve"><value>我们的使命</value></data>
+  <data name="Information.About.MissionBody" xml:space="preserve"><value>NAU BOOKS 希望让每位读者都能更方便地找到实用好书，让寻找和选择图书变得便捷可靠。</value></data>
+  <data name="Information.About.VisionTitle" xml:space="preserve"><value>我们的愿景</value></data>
+  <data name="Information.About.VisionBody" xml:space="preserve"><value>成为友好的网上书店，让每个人都能找到阅读与终身学习的灵感。</value></data>
+  <data name="Information.About.ValuesTitle" xml:space="preserve"><value>核心价值</value></data>
+  <data name="Information.About.ValuesBody" xml:space="preserve"><value>以读者为中心、信息透明、用心选书、真诚服务并持续改善体验。</value></data>
+  <data name="Information.About.CommitmentTitle" xml:space="preserve"><value>客户承诺</value></data>
+  <data name="Information.About.CommitmentBody" xml:space="preserve"><value>我们致力于提供清晰的商品信息、保护个人数据，并通过公布的联系渠道为客户提供支持。</value></data>
+  <data name="Information.Contact.Title" xml:space="preserve"><value>联系 NAU BOOKS</value></data>
+  <data name="Information.Contact.Intro" xml:space="preserve"><value>欢迎向我们发送问题或建议。NAU BOOKS 团队会接收信息并通过您提供的联系方式回复。</value></data>
+  <data name="Information.Contact.Name" xml:space="preserve"><value>姓名</value></data>
+  <data name="Information.Contact.Email" xml:space="preserve"><value>电子邮箱</value></data>
+  <data name="Information.Contact.Phone" xml:space="preserve"><value>电话号码</value></data>
+  <data name="Information.Contact.Subject" xml:space="preserve"><value>主题</value></data>
+  <data name="Information.Contact.Message" xml:space="preserve"><value>内容</value></data>
+  <data name="Information.Contact.Send" xml:space="preserve"><value>发送留言</value></data>
+  <data name="Information.Contact.Success" xml:space="preserve"><value>您的留言已成功发送，感谢您！</value></data>
+  <data name="Information.Contact.Failure" xml:space="preserve"><value>暂时无法发送留言，请稍后重试或通过电子邮件联系我们。</value></data>
+  <data name="Information.Contact.EmailFallback" xml:space="preserve"><value>support@naubooks.vn</value></data>
+  <data name="Information.Contact.NotProvided" xml:space="preserve"><value>请通过表单或电子邮件联系我们。</value></data>
+  <data name="Information.Contact.Validation.Required" xml:space="preserve"><value>请填写此项。</value></data>
+  <data name="Information.Contact.Validation.NameLength" xml:space="preserve"><value>姓名长度须为 2 至 100 个字符。</value></data>
+  <data name="Information.Contact.Validation.Email" xml:space="preserve"><value>请输入有效的电子邮箱地址。</value></data>
+  <data name="Information.Contact.Validation.Phone" xml:space="preserve"><value>请输入有效的电话号码。</value></data>
+  <data name="Information.Contact.Validation.SubjectLength" xml:space="preserve"><value>主题长度须为 3 至 120 个字符。</value></data>
+  <data name="Information.Contact.Validation.MessageLength" xml:space="preserve"><value>内容长度须为 10 至 4,000 个字符。</value></data>
+  <data name="Information.News.Title" xml:space="preserve"><value>新闻与阅读灵感</value></data>
+  <data name="Information.News.Intro" xml:space="preserve"><value>分享故事、选书建议和陪伴您阅读旅程的小点子。</value></data>
+  <data name="Information.News.ReadMore" xml:space="preserve"><value>阅读更多</value></data>
+  <data name="Information.News.Published" xml:space="preserve"><value>发布日期</value></data>
+  <data name="Information.News.Previous" xml:space="preserve"><value>上一页</value></data>
+  <data name="Information.News.Next" xml:space="preserve"><value>下一页</value></data>
+  <data name="Information.News.Page" xml:space="preserve"><value>第 {0} 页，共 {1} 页</value></data>
+  <data name="Information.News.Article1.Title" xml:space="preserve"><value>根据目标选择适合自己的书</value></data>
+  <data name="Information.News.Article1.Summary" xml:space="preserve"><value>从兴趣、可用阅读时间和希望获得的阅读体验开始选择。</value></data>
+  <data name="Information.News.Article1.Content" xml:space="preserve"><value>先确定想探索的主题，再查看简介、目录和作者信息。阅读一小段试读内容有助于感受写作风格。刚接触某个主题时，容易入门的书可能比长长的书单更适合作为起点。您也可以浏览分类或联系 NAU BOOKS 获取帮助。</value></data>
+  <data name="Information.News.Article2.Title" xml:space="preserve"><value>利用零散时间培养阅读习惯</value></data>
+  <data name="Information.News.Article2.Summary" xml:space="preserve"><value>适合自己的阅读安排和熟悉的阅读角落，能帮助您享受阅读。</value></data>
+  <data name="Information.News.Article2.Content" xml:space="preserve"><value>与其设定过高的目标，不如选择适合日常安排的短时间。把书放在容易拿到的地方，记下喜欢的想法；当主题不再适合时，也可以换一本书。坚持比阅读速度更重要。</value></data>
+  <data name="Information.News.Article3.Title" xml:space="preserve"><value>让书籍长久保持整洁的小建议</value></data>
+  <data name="Information.News.Article3.Summary" xml:space="preserve"><value>良好的收纳习惯有助于书页和封面保持良好状态。</value></data>
+  <data name="Information.News.Article3.Content" xml:space="preserve"><value>将书放在干燥处，避免阳光直射和潮湿。阅读前保持双手清洁，不要折书角，也不要把书挤得太紧。外出携带时可使用合适的书套，减少灰尘和磨损。定期整理书架，保持通风。</value></data>
+  <data name="Information.News.Article4.Title" xml:space="preserve"><value>打造一个让您愿意常去的阅读角</value></data>
+  <data name="Information.News.Article4.Summary" xml:space="preserve"><value>舒适的座椅、柔和的灯光和几本喜爱的书，就是简单的开始。</value></data>
+  <data name="Information.News.Article4.Content" xml:space="preserve"><value>选择安静且光线充足的地方，让阅读更舒适。一把合适的椅子和放书、饮水的小桌子就能让空间更放松。不需要复杂装饰，把正在阅读的书放在手边，并根据自己的习惯调整即可。</value></data>
+  <data name="Information.Guide.Title" xml:space="preserve"><value>购物指南</value></data>
+  <data name="Information.Guide.Intro" xml:space="preserve"><value>了解在 NAU BOOKS 网上购书的步骤，从搜索图书到跟踪订单。</value></data>
+  <data name="Information.Guide.SearchTitle" xml:space="preserve"><value>1. 搜索图书</value></data>
+  <data name="Information.Guide.SearchBody" xml:space="preserve"><value>按书名或作者搜索，也可以浏览网站上的图书分类。</value></data>
+  <data name="Information.Guide.DetailsTitle" xml:space="preserve"><value>2. 查看图书详情</value></data>
+  <data name="Information.Guide.DetailsBody" xml:space="preserve"><value>选购前请查看简介、作者、价格、库存状态及其他相关信息。</value></data>
+  <data name="Information.Guide.CartTitle" xml:space="preserve"><value>3. 加入购物车</value></data>
+  <data name="Information.Guide.CartBody" xml:space="preserve"><value>选择数量，将图书加入购物车，并在继续前核对商品。</value></data>
+  <data name="Information.Guide.OrderTitle" xml:space="preserve"><value>4. 提交订单</value></data>
+  <data name="Information.Guide.OrderBody" xml:space="preserve"><value>准确填写收件人和配送地址，并在确认前核对订单摘要。</value></data>
+  <data name="Information.Guide.PaymentTitle" xml:space="preserve"><value>5. 完成付款</value></data>
+  <data name="Information.Guide.PaymentBody" xml:space="preserve"><value>选择结账页面显示的付款方式，并按照屏幕提示操作。</value></data>
+  <data name="Information.Guide.TrackTitle" xml:space="preserve"><value>6. 跟踪订单</value></data>
+  <data name="Information.Guide.TrackBody" xml:space="preserve"><value>登录后打开账户订单查看状态更新。如需帮助，请提供订单号联系 NAU BOOKS。</value></data>
+  <data name="Information.Shipping.Title" xml:space="preserve"><value>配送政策</value></data>
+  <data name="Information.Shipping.Intro" xml:space="preserve"><value>了解订单从确认到送达的配送信息。</value></data>
+  <data name="Information.Shipping.ScopeTitle" xml:space="preserve"><value>配送范围</value></data>
+  <data name="Information.Shipping.ScopeBody" xml:space="preserve"><value>NAU BOOKS 接受配送合作伙伴服务范围内的订单。具体地址是否可配送将在处理订单时确认。</value></data>
+  <data name="Information.Shipping.TimeTitle" xml:space="preserve"><value>配送时间</value></data>
+  <data name="Information.Shipping.TimeBody" xml:space="preserve"><value>配送时间取决于收货地址、订单确认时间和承运方安排。您可通过订单状态查看更新。</value></data>
+  <data name="Information.Shipping.FeeTitle" xml:space="preserve"><value>配送费用</value></data>
+  <data name="Information.Shipping.FeeBody" xml:space="preserve"><value>完成购买前会根据订单和配送区域告知配送费用。如有配送优惠，须遵守购买时公布的条件。</value></data>
+  <data name="Information.Shipping.ProcessTitle" xml:space="preserve"><value>订单处理流程</value></data>
+  <data name="Information.Shipping.ProcessBody" xml:space="preserve"><value>订单将经过接收、库存检查、包装并交给配送合作伙伴。请确保电话号码和配送地址准确。</value></data>
+  <data name="Information.Shipping.DelayTitle" xml:space="preserve"><value>配送延迟</value></data>
+  <data name="Information.Shipping.DelayBody" xml:space="preserve"><value>如果订单状态未更新或配送晚于预期，请提供订单号联系客户支持以便查询。</value></data>
+  <data name="Information.Returns.Title" xml:space="preserve"><value>退换货政策</value></data>
+  <data name="Information.Returns.Intro" xml:space="preserve"><value>如果图书配送出现问题或与订单不符，我们可以受理相关支持请求。</value></data>
+  <data name="SmartSearch.History" xml:space="preserve"><value>搜索历史</value></data>
+  <data name="SmartSearch.ClearHistory" xml:space="preserve"><value>全部清除</value></data>
+  <data name="SmartSearch.RemoveHistory" xml:space="preserve"><value>删除此搜索词</value></data>
+  <data name="SmartSearch.HotKeywords" xml:space="preserve"><value>热门搜索</value></data>
+  <data name="SmartSearch.Categories" xml:space="preserve"><value>精选分类</value></data>
+  <data name="SmartSearch.PopularBooks" xml:space="preserve"><value>畅销书</value></data>
+  <data name="SmartSearch.NewBooks" xml:space="preserve"><value>新书上架</value></data>
+  <data name="SmartSearch.Searching" xml:space="preserve"><value>正在搜索图书...</value></data>
+  <data name="SmartSearch.SearchResults" xml:space="preserve"><value>搜索结果</value></data>
+  <data name="SmartSearch.NoResults" xml:space="preserve"><value>没有找到符合条件的图书。</value></data>
+  <data name="SmartSearch.RequestError" xml:space="preserve"><value>暂时无法加载搜索建议，请重试。</value></data>
+  <data name="SmartSearch.InvalidQuery" xml:space="preserve"><value>搜索词无效或超过 100 个字符。</value></data>
+  <data name="SmartSearch.Suggestions" xml:space="preserve"><value>图书搜索建议</value></data>
+  <data name="Information.Returns.ConditionTitle" xml:space="preserve"><value>退换条件</value></data>
+  <data name="Information.Returns.ConditionBody" xml:space="preserve"><value>商品应保持收到时的状态，并保留包装和订单信息。对于损坏或发错的图书，请保持现状并提供照片以供核实。</value></data>
+  <data name="Information.Returns.DeadlineTitle" xml:space="preserve"><value>申请时限</value></data>
+  <data name="Information.Returns.DeadlineBody" xml:space="preserve"><value>收到商品后请尽快联系 NAU BOOKS。客服会根据订单情况确认适用时限和具体条件。</value></data>
+  <data name="Information.Returns.EligibleTitle" xml:space="preserve"><value>受理情形</value></data>
+  <data name="Information.Returns.EligibleBody" xml:space="preserve"><value>错发、漏发或运输过程中损坏的商品，将结合订单信息和所提供的证据进行核查。</value></data>
+  <data name="Information.Returns.StepsTitle" xml:space="preserve"><value>申请退换步骤</value></data>
+  <data name="Information.Returns.StepsBody" xml:space="preserve"><value>通过联系页面发送订单号、问题说明和相关照片。请先等待客服指引，再寄回商品。</value></data>
+  <data name="Information.Returns.RefundTitle" xml:space="preserve"><value>退款规定</value></data>
+  <data name="Information.Returns.RefundBody" xml:space="preserve"><value>申请获批且必要时完成商品检查后，我们会确认退款或换货方案。到账时间取决于付款方式和处理机构。</value></data>
+  <data name="Information.Returns.SupportTitle" xml:space="preserve"><value>联系客服</value></data>
+  <data name="Information.Returns.SupportBody" xml:space="preserve"><value>请通过联系表单或客服邮箱联系 NAU BOOKS，并附上订单号以便获得帮助。</value></data>
+  <data name="Information.Privacy.Title" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="Information.Privacy.Intro" xml:space="preserve"><value>NAU BOOKS 尊重您的隐私，并为购物和客户服务目的处理个人信息。</value></data>
+  <data name="Information.Privacy.CollectedTitle" xml:space="preserve"><value>收集的信息</value></data>
+  <data name="Information.Privacy.CollectedBody" xml:space="preserve"><value>信息可能包括姓名、电子邮箱、电话号码、配送地址、联系内容、订单详情以及使用网站所需的技术数据。</value></data>
+  <data name="Information.Privacy.UseTitle" xml:space="preserve"><value>信息用途</value></data>
+  <data name="Information.Privacy.UseBody" xml:space="preserve"><value>信息用于处理订单、配送商品、提供客户支持、保护账户、维护网站运行，以及在适用时履行法律义务。</value></data>
+  <data name="Information.Privacy.SecurityTitle" xml:space="preserve"><value>数据保护</value></data>
+  <data name="Information.Privacy.SecurityBody" xml:space="preserve"><value>我们采取适当的管理和技术措施，帮助防止未经授权的访问、使用或披露。任何传输或存储方式都无法保证绝对安全。</value></data>
+  <data name="Information.Privacy.RightsTitle" xml:space="preserve"><value>您的权利</value></data>
+  <data name="Information.Privacy.RightsBody" xml:space="preserve"><value>您可根据适用规定联系我们，申请查阅、更正或处理个人信息。受理前我们可能需要核实您的身份。</value></data>
+  <data name="Information.Privacy.SharingTitle" xml:space="preserve"><value>与第三方共享</value></data>
+  <data name="Information.Privacy.SharingBody" xml:space="preserve"><value>仅在完成服务所需时与配送、付款或服务供应商共享信息，或依法提供信息。接收方应仅将信息用于相关目的。</value></data>
+  <data name="Information.Privacy.CookiesTitle" xml:space="preserve"><value>Cookie 及类似技术</value></data>
+  <data name="Information.Privacy.CookiesBody" xml:space="preserve"><value>网站可能使用必要 Cookie 来维持登录状态、语言设置和购物车功能。您可在浏览器中管理 Cookie；禁用后部分功能可能无法正常使用。</value></data>
   <data name="Maintenance.Title" xml:space="preserve"><value>系统维护中</value></data>
   <data name="Maintenance.Message" xml:space="preserve"><value>我们正在升级系统，请稍后再来。</value></data>
   <data name="Language.Current" xml:space="preserve"><value>简体中文</value></data>
@@ -82,7 +200,7 @@
   <data name="Home.ViewAll" xml:space="preserve"><value>查看全部</value></data>
   <data name="Home.QuickCategories" xml:space="preserve"><value>快捷分类</value></data>
   <data name="Home.HolidayFest" xml:space="preserve"><value>Fahasa Holiday Fest</value></data>
-  <data name="Home.CheckInRewards" xml:space="preserve"><value>签到赢奖励</value></data>
+  <data name="Home.CheckInRewards" xml:space="preserve"><value>圣诞幸运转盘</value></data>
   <data name="Home.Computers" xml:space="preserve"><value>电脑</value></data>
   <data name="Home.GiftCards" xml:space="preserve"><value>礼品卡</value></data>
   <data name="Home.Discounts" xml:space="preserve"><value>优惠券</value></data>
@@ -589,4 +707,33 @@
   <data name="Books.CatalogError" xml:space="preserve"><value>暂时无法加载图书列表。</value></data>
   <data name="Books.DetailsError" xml:space="preserve"><value>暂时无法加载图书信息。</value></data>
   <data name="BookDetails.ReviewSaveError" xml:space="preserve"><value>无法保存评价，请稍后重试。</value></data>
+  <data name="EventPromotion.PopupClose" xml:space="preserve"><value>关闭</value></data>
+  <data name="EventPromotion.PopupOpen" xml:space="preserve"><value>查看活动</value></data>
+  <data name="EventPromotion.JoinNow" xml:space="preserve"><value>立即参加</value></data>
+  <data name="EventPromotion.StartDate" xml:space="preserve"><value>开始时间</value></data>
+  <data name="EventPromotion.EndDate" xml:space="preserve"><value>结束时间</value></data>
+  <data name="EventPromotion.CountdownStarts" xml:space="preserve"><value>距离活动开始</value></data>
+  <data name="EventPromotion.CountdownEnds" xml:space="preserve"><value>活动剩余时间</value></data>
+  <data name="EventPromotion.Days" xml:space="preserve"><value>天</value></data>
+  <data name="EventPromotion.Hours" xml:space="preserve"><value>小时</value></data>
+  <data name="EventPromotion.Minutes" xml:space="preserve"><value>分钟</value></data>
+  <data name="EventPromotion.Seconds" xml:space="preserve"><value>秒</value></data>
+  <data name="EventPromotion.EndedBody" xml:space="preserve"><value>活动已结束，期待下次与您相见！</value></data>
+  <data name="EventPromotion.RefreshToView" xml:space="preserve"><value>活动已开始，请刷新页面查看最新优惠。</value></data>
+  <data name="EventPromotion.BenefitsTitle" xml:space="preserve"><value>节日优惠</value></data>
+  <data name="EventPromotion.BenefitDiscount" xml:space="preserve"><value>已配置优惠最高可享五折</value></data>
+  <data name="EventPromotion.BenefitDailyDeals" xml:space="preserve"><value>每日限时特惠</value></data>
+  <data name="EventPromotion.BenefitChristmas" xml:space="preserve"><value>圣诞季特别优惠</value></data>
+  <data name="EventPromotion.BenefitDiscover" xml:space="preserve"><value>与 NAU BOOKS 一起探索书籍世界</value></data>
+  <data name="EventPromotion.ProductsTitle" xml:space="preserve"><value>当前优惠图书</value></data>
+  <data name="EventPromotion.ProductsIntro" xml:space="preserve"><value>仅显示当前有效的限时优惠。</value></data>
+  <data name="EventPromotion.NoPromotions" xml:space="preserve"><value>目前没有符合条件的优惠图书，请稍后再来查看。</value></data>
+  <data name="EventPromotion.ExploreBooks" xml:space="preserve"><value>探索图书</value></data>
+  <data name="EventPromotion.Remaining" xml:space="preserve"><value>剩余优惠数量：{0}</value></data>
+  <data name="EventPromotion.ViewBook" xml:space="preserve"><value>查看详情</value></data>
+  <data name="EventPromotion.AddToCart" xml:space="preserve"><value>加入购物车</value></data>
+  <data name="EventPromotion.Upcoming" xml:space="preserve"><value>活动尚未开始，请在活动开始后再来查看。</value></data>
+  <data name="EventPromotion.EndedTitle" xml:space="preserve"><value>活动已结束</value></data>
+  <data name="EventPromotion.UnavailableTitle" xml:space="preserve"><value>活动暂不可用</value></data>
+  <data name="EventPromotion.UnavailableBody" xml:space="preserve"><value>活动可能已隐藏或已结束。欢迎浏览 NAU BOOKS 当前提供的图书。</value></data>
 </root>

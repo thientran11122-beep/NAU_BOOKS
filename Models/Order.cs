@@ -99,6 +99,28 @@ namespace NAU_BOOKS.Web.Models
         [BsonElement("totalAmount")]
         public decimal TotalAmount { get; set; }
 
+        [BsonElement("subtotalAmount")]
+        public decimal SubtotalAmount { get; set; }
+
+        [BsonElement("shippingAmount")]
+        public decimal ShippingAmount { get; set; }
+
+        [BsonElement("voucherId")]
+        [BsonRepresentation(BsonType.ObjectId)]
+        [BsonIgnoreIfNull]
+        public string? VoucherId { get; set; }
+
+        [BsonElement("voucherCode")]
+        [BsonIgnoreIfNull]
+        public string? VoucherCode { get; set; }
+
+        [BsonElement("voucherName")]
+        [BsonIgnoreIfNull]
+        public string? VoucherName { get; set; }
+
+        [BsonElement("voucherDiscountAmount")]
+        public decimal VoucherDiscountAmount { get; set; }
+
         [BsonElement("total")]
         [BsonIgnoreIfNull]
         public decimal? LegacyTotal
@@ -116,6 +138,13 @@ namespace NAU_BOOKS.Web.Models
 
         [BsonElement("paymentStatus")]
         public string PaymentStatus { get; set; } = "Chưa thanh toán";
+
+        [BsonElement("paymentDetails")]
+        [BsonIgnoreIfNull]
+        public OrderPaymentDetails? PaymentDetails { get; set; }
+
+        [BsonElement("paymentHistory")]
+        public List<PaymentStatusHistoryEntry> PaymentHistory { get; set; } = new();
 
         [BsonElement("status")]
         public string Status { get; set; } = "Chờ xác nhận";

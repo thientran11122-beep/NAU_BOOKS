@@ -4,6 +4,124 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Information.Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Information.Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
+  <data name="Information.Related" xml:space="preserve"><value>Explore more</value></data>
+  <data name="Information.RelatedIntro" xml:space="preserve"><value>Learn more about NAU BOOKS and the services available to you.</value></data>
+  <data name="Information.About.Title" xml:space="preserve"><value>About NAU BOOKS</value></data>
+  <data name="Information.About.Intro" xml:space="preserve"><value>A welcoming space for book lovers and everyday journeys of discovery.</value></data>
+  <data name="Information.About.MissionTitle" xml:space="preserve"><value>Our mission</value></data>
+  <data name="Information.About.MissionBody" xml:space="preserve"><value>NAU BOOKS aims to bring useful books closer to every reader and make finding and choosing books convenient and reliable.</value></data>
+  <data name="Information.About.VisionTitle" xml:space="preserve"><value>Our vision</value></data>
+  <data name="Information.About.VisionBody" xml:space="preserve"><value>To become a friendly online bookstore where everyone can discover inspiration for reading and lifelong learning.</value></data>
+  <data name="Information.About.ValuesTitle" xml:space="preserve"><value>Our values</value></data>
+  <data name="Information.About.ValuesBody" xml:space="preserve"><value>Readers first; clear information; thoughtful book choices; caring service; and continuous improvement.</value></data>
+  <data name="Information.About.CommitmentTitle" xml:space="preserve"><value>Our commitment</value></data>
+  <data name="Information.About.CommitmentBody" xml:space="preserve"><value>We strive to provide transparent product information, protect personal data, and support customers through our published contact channels.</value></data>
+  <data name="Information.Contact.Title" xml:space="preserve"><value>Contact NAU BOOKS</value></data>
+  <data name="Information.Contact.Intro" xml:space="preserve"><value>Send us a question or suggestion. Our team will receive it and respond using the contact details you provide.</value></data>
+  <data name="Information.Contact.Name" xml:space="preserve"><value>Full name</value></data>
+  <data name="Information.Contact.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Information.Contact.Phone" xml:space="preserve"><value>Phone number</value></data>
+  <data name="Information.Contact.Subject" xml:space="preserve"><value>Subject</value></data>
+  <data name="Information.Contact.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Information.Contact.Send" xml:space="preserve"><value>Send message</value></data>
+  <data name="Information.Contact.Success" xml:space="preserve"><value>Your message was sent successfully. Thank you!</value></data>
+  <data name="Information.Contact.Failure" xml:space="preserve"><value>Your message could not be sent right now. Please try again later or contact us by email.</value></data>
+  <data name="Information.Contact.EmailFallback" xml:space="preserve"><value>support@naubooks.vn</value></data>
+  <data name="Information.Contact.NotProvided" xml:space="preserve"><value>Please contact us using the form or email.</value></data>
+  <data name="Information.Contact.Validation.Required" xml:space="preserve"><value>This field is required.</value></data>
+  <data name="Information.Contact.Validation.NameLength" xml:space="preserve"><value>Name must be between 2 and 100 characters.</value></data>
+  <data name="Information.Contact.Validation.Email" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Information.Contact.Validation.Phone" xml:space="preserve"><value>Enter a valid phone number.</value></data>
+  <data name="Information.Contact.Validation.SubjectLength" xml:space="preserve"><value>Subject must be between 3 and 120 characters.</value></data>
+  <data name="Information.Contact.Validation.MessageLength" xml:space="preserve"><value>Message must be between 10 and 4,000 characters.</value></data>
+  <data name="Information.News.Title" xml:space="preserve"><value>News and reading inspiration</value></data>
+  <data name="Information.News.Intro" xml:space="preserve"><value>Stories, book recommendations, and small ideas for your reading journey.</value></data>
+  <data name="Information.News.ReadMore" xml:space="preserve"><value>Read more</value></data>
+  <data name="Information.News.Published" xml:space="preserve"><value>Published</value></data>
+  <data name="Information.News.Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Information.News.Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Information.News.Page" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="Information.News.Article1.Title" xml:space="preserve"><value>Choose books that fit your goals</value></data>
+  <data name="Information.News.Article1.Summary" xml:space="preserve"><value>Start with your curiosity, available reading time, and the kind of reading experience you want.</value></data>
+  <data name="Information.News.Article1.Content" xml:space="preserve"><value>Decide which subject you want to explore, then review the description, table of contents, and author information. A short sample can help you get a feel for the writing. If you are new to a topic, an accessible introduction may be a better starting point than a long reading list. You can also browse categories or contact NAU BOOKS for help.</value></data>
+  <data name="Information.News.Article2.Title" xml:space="preserve"><value>Build a reading habit in small moments</value></data>
+  <data name="Information.News.Article2.Summary" xml:space="preserve"><value>A manageable routine and a familiar reading spot can help you keep enjoying books.</value></data>
+  <data name="Information.News.Article2.Content" xml:space="preserve"><value>Instead of setting an ambitious target, choose a short period that fits your daily routine. Keep your book within reach, note one idea you enjoy, and allow yourself to switch books when a topic no longer feels right. Consistency matters more than reading speed.</value></data>
+  <data name="Information.News.Article3.Title" xml:space="preserve"><value>Simple ways to care for your books</value></data>
+  <data name="Information.News.Article3.Summary" xml:space="preserve"><value>Good storage habits help keep covers and pages in better condition over time.</value></data>
+  <data name="Information.News.Article3.Content" xml:space="preserve"><value>Store books in a dry place away from direct sunlight and excess moisture. Keep your hands clean while reading, avoid folding page corners, and do not pack books too tightly on a shelf. A suitable book sleeve can help prevent dust and scuffs when carrying a book. Check your shelves from time to time to keep them ventilated.</value></data>
+  <data name="Information.News.Article4.Title" xml:space="preserve"><value>Create a reading corner you return to</value></data>
+  <data name="Information.News.Article4.Summary" xml:space="preserve"><value>Comfortable seating, gentle light, and a few favorite books are a simple place to start.</value></data>
+  <data name="Information.News.Article4.Content" xml:space="preserve"><value>Choose a quiet spot with enough light for comfortable reading. A supportive chair and a small surface for your book and drink can make the space more relaxing. You do not need elaborate decorations; keep the books you are reading close and adapt the corner to your routine.</value></data>
+  <data name="Information.Guide.Title" xml:space="preserve"><value>Shopping guide</value></data>
+  <data name="Information.Guide.Intro" xml:space="preserve"><value>Follow these steps to order books online at NAU BOOKS, from discovery to delivery updates.</value></data>
+  <data name="Information.Guide.SearchTitle" xml:space="preserve"><value>1. Find a book</value></data>
+  <data name="Information.Guide.SearchBody" xml:space="preserve"><value>Search by book title or author, or browse the categories available on the website.</value></data>
+  <data name="Information.Guide.DetailsTitle" xml:space="preserve"><value>2. Review book details</value></data>
+  <data name="Information.Guide.DetailsBody" xml:space="preserve"><value>Check the description, author, price, stock status, and other relevant information before choosing a book.</value></data>
+  <data name="Information.Guide.CartTitle" xml:space="preserve"><value>3. Add books to your cart</value></data>
+  <data name="Information.Guide.CartBody" xml:space="preserve"><value>Select the quantity, add the book to your cart, and review the items before continuing.</value></data>
+  <data name="Information.Guide.OrderTitle" xml:space="preserve"><value>4. Place your order</value></data>
+  <data name="Information.Guide.OrderBody" xml:space="preserve"><value>Enter accurate recipient and delivery details, then review the order summary before confirming.</value></data>
+  <data name="Information.Guide.PaymentTitle" xml:space="preserve"><value>5. Make payment</value></data>
+  <data name="Information.Guide.PaymentBody" xml:space="preserve"><value>Choose a payment method shown during checkout and follow the on-screen instructions.</value></data>
+  <data name="Information.Guide.TrackTitle" xml:space="preserve"><value>6. Track your order</value></data>
+  <data name="Information.Guide.TrackBody" xml:space="preserve"><value>Sign in and open your account orders to view status updates. Contact NAU BOOKS with your order number if you need help.</value></data>
+  <data name="Information.Shipping.Title" xml:space="preserve"><value>Shipping policy</value></data>
+  <data name="Information.Shipping.Intro" xml:space="preserve"><value>Shipping information helps you follow your order from confirmation through delivery.</value></data>
+  <data name="Information.Shipping.ScopeTitle" xml:space="preserve"><value>Delivery coverage</value></data>
+  <data name="Information.Shipping.ScopeBody" xml:space="preserve"><value>NAU BOOKS accepts orders for areas served by our delivery partners. Delivery to a specific address is confirmed while the order is processed.</value></data>
+  <data name="Information.Shipping.TimeTitle" xml:space="preserve"><value>Delivery time</value></data>
+  <data name="Information.Shipping.TimeBody" xml:space="preserve"><value>Delivery time depends on the destination, order confirmation time, and the carrier's schedule. Updates are provided through the order status.</value></data>
+  <data name="Information.Shipping.FeeTitle" xml:space="preserve"><value>Shipping fees</value></data>
+  <data name="Information.Shipping.FeeBody" xml:space="preserve"><value>Shipping charges are communicated for the order and destination before the purchase is completed. Any shipping promotion is subject to the terms published at the time of purchase.</value></data>
+  <data name="Information.Shipping.ProcessTitle" xml:space="preserve"><value>Order handling</value></data>
+  <data name="Information.Shipping.ProcessBody" xml:space="preserve"><value>Orders are received, checked for stock, packed, and handed to a delivery partner. Please make sure your phone number and delivery address are accurate.</value></data>
+  <data name="Information.Shipping.DelayTitle" xml:space="preserve"><value>Delayed deliveries</value></data>
+  <data name="Information.Shipping.DelayBody" xml:space="preserve"><value>If your order status is not updating or delivery is later than expected, contact support with your order number so we can check it.</value></data>
+  <data name="Information.Returns.Title" xml:space="preserve"><value>Returns and exchanges</value></data>
+  <data name="Information.Returns.Intro" xml:space="preserve"><value>We can review support requests when a book has a delivery issue or does not match your order.</value></data>
+  <data name="SmartSearch.History" xml:space="preserve"><value>Search history</value></data>
+  <data name="SmartSearch.ClearHistory" xml:space="preserve"><value>Clear all</value></data>
+  <data name="SmartSearch.RemoveHistory" xml:space="preserve"><value>Remove this search</value></data>
+  <data name="SmartSearch.HotKeywords" xml:space="preserve"><value>Popular searches</value></data>
+  <data name="SmartSearch.Categories" xml:space="preserve"><value>Featured categories</value></data>
+  <data name="SmartSearch.PopularBooks" xml:space="preserve"><value>Best sellers</value></data>
+  <data name="SmartSearch.NewBooks" xml:space="preserve"><value>New arrivals</value></data>
+  <data name="SmartSearch.Searching" xml:space="preserve"><value>Searching books...</value></data>
+  <data name="SmartSearch.SearchResults" xml:space="preserve"><value>Search results</value></data>
+  <data name="SmartSearch.NoResults" xml:space="preserve"><value>No matching books found.</value></data>
+  <data name="SmartSearch.RequestError" xml:space="preserve"><value>Search suggestions could not be loaded. Please try again.</value></data>
+  <data name="SmartSearch.InvalidQuery" xml:space="preserve"><value>The search term is invalid or longer than 100 characters.</value></data>
+  <data name="SmartSearch.Suggestions" xml:space="preserve"><value>Book search suggestions</value></data>
+  <data name="Information.Returns.ConditionTitle" xml:space="preserve"><value>Return condition</value></data>
+  <data name="Information.Returns.ConditionBody" xml:space="preserve"><value>Items should remain in the condition received, with their packaging and order details. For damaged or incorrect books, keep the item as is and provide photos for review.</value></data>
+  <data name="Information.Returns.DeadlineTitle" xml:space="preserve"><value>Request timeframe</value></data>
+  <data name="Information.Returns.DeadlineBody" xml:space="preserve"><value>Please contact NAU BOOKS as soon as possible after delivery. Our support team will confirm the applicable timeframe and specific conditions based on the order.</value></data>
+  <data name="Information.Returns.EligibleTitle" xml:space="preserve"><value>Cases considered</value></data>
+  <data name="Information.Returns.EligibleBody" xml:space="preserve"><value>Wrong items, missing items, or products damaged during delivery are reviewed against the order details and the evidence provided.</value></data>
+  <data name="Information.Returns.StepsTitle" xml:space="preserve"><value>How to request a return</value></data>
+  <data name="Information.Returns.StepsBody" xml:space="preserve"><value>Send your order number, a description of the issue, and relevant photos through the contact page. Wait for support instructions before sending an item back.</value></data>
+  <data name="Information.Returns.RefundTitle" xml:space="preserve"><value>Refunds</value></data>
+  <data name="Information.Returns.RefundBody" xml:space="preserve"><value>Once a request is approved and the item is checked when necessary, we will confirm whether a refund or exchange applies. Refund timing depends on the payment method and processor.</value></data>
+  <data name="Information.Returns.SupportTitle" xml:space="preserve"><value>Support</value></data>
+  <data name="Information.Returns.SupportBody" xml:space="preserve"><value>Contact NAU BOOKS using the contact form or support email and include your order number for assistance.</value></data>
+  <data name="Information.Privacy.Title" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="Information.Privacy.Intro" xml:space="preserve"><value>NAU BOOKS respects your privacy and handles personal information to support shopping and customer service.</value></data>
+  <data name="Information.Privacy.CollectedTitle" xml:space="preserve"><value>Information we collect</value></data>
+  <data name="Information.Privacy.CollectedBody" xml:space="preserve"><value>This may include your name, email, phone number, delivery address, contact messages, order details, and technical data needed to use the website.</value></data>
+  <data name="Information.Privacy.UseTitle" xml:space="preserve"><value>How information is used</value></data>
+  <data name="Information.Privacy.UseBody" xml:space="preserve"><value>Information is used to process orders, deliver purchases, assist customers, protect accounts, operate the website, and meet legal obligations where applicable.</value></data>
+  <data name="Information.Privacy.SecurityTitle" xml:space="preserve"><value>Data protection</value></data>
+  <data name="Information.Privacy.SecurityBody" xml:space="preserve"><value>We use appropriate administrative and technical safeguards to help prevent unauthorized access, use, or disclosure. No method of transmission or storage can guarantee absolute security.</value></data>
+  <data name="Information.Privacy.RightsTitle" xml:space="preserve"><value>Your rights</value></data>
+  <data name="Information.Privacy.RightsBody" xml:space="preserve"><value>You may contact us to request access to, correction of, or handling of your personal information under applicable rules. We may verify your identity before processing a request.</value></data>
+  <data name="Information.Privacy.SharingTitle" xml:space="preserve"><value>Sharing with third parties</value></data>
+  <data name="Information.Privacy.SharingBody" xml:space="preserve"><value>Information is shared only with delivery, payment, or service providers needed to fulfill a service, or when required by law. Recipients are expected to use it only for the relevant purpose.</value></data>
+  <data name="Information.Privacy.CookiesTitle" xml:space="preserve"><value>Cookies and similar technologies</value></data>
+  <data name="Information.Privacy.CookiesBody" xml:space="preserve"><value>The website may use essential cookies to maintain sign-in sessions, language preferences, and cart functionality. You can manage cookies in your browser; disabling them may affect some features.</value></data>
   <data name="Maintenance.Title" xml:space="preserve"><value>Under maintenance</value></data>
   <data name="Maintenance.Message" xml:space="preserve"><value>We are upgrading the system. Please check back soon.</value></data>
   <data name="Language.Current" xml:space="preserve"><value>English</value></data>
@@ -82,7 +200,7 @@
   <data name="Home.ViewAll" xml:space="preserve"><value>View all</value></data>
   <data name="Home.QuickCategories" xml:space="preserve"><value>Quick categories</value></data>
   <data name="Home.HolidayFest" xml:space="preserve"><value>Fahasa Holiday Fest</value></data>
-  <data name="Home.CheckInRewards" xml:space="preserve"><value>Check-in rewards</value></data>
+  <data name="Home.CheckInRewards" xml:space="preserve"><value>Christmas Lucky Wheel</value></data>
   <data name="Home.Computers" xml:space="preserve"><value>Computers</value></data>
   <data name="Home.GiftCards" xml:space="preserve"><value>Gift cards</value></data>
   <data name="Home.Discounts" xml:space="preserve"><value>Discount vouchers</value></data>
@@ -589,4 +707,33 @@
   <data name="Books.CatalogError" xml:space="preserve"><value>Book listings are temporarily unavailable.</value></data>
   <data name="Books.DetailsError" xml:space="preserve"><value>Book information is temporarily unavailable.</value></data>
   <data name="BookDetails.ReviewSaveError" xml:space="preserve"><value>We couldn't save your review. Please try again later.</value></data>
+  <data name="EventPromotion.PopupClose" xml:space="preserve"><value>Close</value></data>
+  <data name="EventPromotion.PopupOpen" xml:space="preserve"><value>Open event</value></data>
+  <data name="EventPromotion.JoinNow" xml:space="preserve"><value>JOIN NOW</value></data>
+  <data name="EventPromotion.StartDate" xml:space="preserve"><value>Starts</value></data>
+  <data name="EventPromotion.EndDate" xml:space="preserve"><value>Ends</value></data>
+  <data name="EventPromotion.CountdownStarts" xml:space="preserve"><value>Time until the event starts</value></data>
+  <data name="EventPromotion.CountdownEnds" xml:space="preserve"><value>Time remaining</value></data>
+  <data name="EventPromotion.Days" xml:space="preserve"><value>Days</value></data>
+  <data name="EventPromotion.Hours" xml:space="preserve"><value>Hours</value></data>
+  <data name="EventPromotion.Minutes" xml:space="preserve"><value>Minutes</value></data>
+  <data name="EventPromotion.Seconds" xml:space="preserve"><value>Seconds</value></data>
+  <data name="EventPromotion.EndedBody" xml:space="preserve"><value>This event has ended. We hope to see you at the next one!</value></data>
+  <data name="EventPromotion.RefreshToView" xml:space="preserve"><value>The event has started. Refresh the page to see the latest offers.</value></data>
+  <data name="EventPromotion.BenefitsTitle" xml:space="preserve"><value>Holiday offers</value></data>
+  <data name="EventPromotion.BenefitDiscount" xml:space="preserve"><value>Up to 50% off on configured offers</value></data>
+  <data name="EventPromotion.BenefitDailyDeals" xml:space="preserve"><value>Daily flash deals</value></data>
+  <data name="EventPromotion.BenefitChristmas" xml:space="preserve"><value>Special Christmas-season offers</value></data>
+  <data name="EventPromotion.BenefitDiscover" xml:space="preserve"><value>Explore the world of books with NAU BOOKS</value></data>
+  <data name="EventPromotion.ProductsTitle" xml:space="preserve"><value>Books with current offers</value></data>
+  <data name="EventPromotion.ProductsIntro" xml:space="preserve"><value>Only currently active Flash Sale offers are shown.</value></data>
+  <data name="EventPromotion.NoPromotions" xml:space="preserve"><value>No books currently have an eligible offer. Please check back soon.</value></data>
+  <data name="EventPromotion.ExploreBooks" xml:space="preserve"><value>Explore books</value></data>
+  <data name="EventPromotion.Remaining" xml:space="preserve"><value>{0} offers remaining</value></data>
+  <data name="EventPromotion.ViewBook" xml:space="preserve"><value>View details</value></data>
+  <data name="EventPromotion.AddToCart" xml:space="preserve"><value>Add to cart</value></data>
+  <data name="EventPromotion.Upcoming" xml:space="preserve"><value>This event has not started yet. Please check back when it begins.</value></data>
+  <data name="EventPromotion.EndedTitle" xml:space="preserve"><value>This event has ended</value></data>
+  <data name="EventPromotion.UnavailableTitle" xml:space="preserve"><value>Event currently unavailable</value></data>
+  <data name="EventPromotion.UnavailableBody" xml:space="preserve"><value>This event may be hidden or no longer running. Explore the books currently available at NAU BOOKS.</value></data>
 </root>

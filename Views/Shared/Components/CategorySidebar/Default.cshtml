@@ -1,0 +1,53 @@
+@model IReadOnlyList<NAU_BOOKS.Web.Models.Category>
+
+@{
+    var controller = Context.Request.RouteValues["controller"]?.ToString();
+    var action = Context.Request.RouteValues["action"]?.ToString();
+    var selectedCategoryId = Context.Request.Query["categoryId"].ToString();
+    var isAllCategoriesCurrent = controller == "Books" &&
+        (action == "Categories" ||
+         (action == "Index" &&
+          string.IsNullOrWhiteSpace(selectedCategoryId) &&
+          string.IsNullOrWhiteSpace(Context.Request.Query["keyword"])));
+}
+
+<a asp-controller="Books"
+   asp-action="Categories"
+   class="sidebar-category @(isAllCategoriesCurrent ? "active" : "")"
+   aria-current="@(isAllCategoriesCurrent ? "page" : null)">
+    <span class="sidebar-category-icon"><i class="bi bi-grid"></i></span>
+    <span>@T["Sidebar.AllCategories"]</span>
+</a>
+
+@foreach (var category in Model.Where(item => !string.IsNullOrWhiteSpace(item.Id)))
+{
+    var isCurrent = controller == "Books" &&
+                    action == "Index" &&
+                    string.Equals(selectedCategoryId, category.Id, StringComparison.Ordinal);
+    <a asp-controller="Books"
+       asp-action="Index"
+       asp-route-categoryId="@category.Id"
+       class="sidebar-category @(isCurrent ? "active" : "")"
+       aria-current="@(isCurrent ? "page" : null)">
+        <span class="sidebar-category-icon"><i class="bi bi-journal-bookmark"></i></span>
+        <span>@category.Name</span>
+    </a>
+}
+
+<div class="sidebar-category-divider" role="separator"></div>
+
+<a asp-controller="Books"
+   asp-action="NewArrivals"
+   class="sidebar-category @(controller == "Books" && action == "NewArrivals" ? "active" : "")"
+   aria-current="@(controller == "Books" && action == "NewArrivals" ? "page" : null)">
+    <span class="sidebar-category-icon"><i class="bi bi-stars"></i></span>
+    <span>@T["Sidebar.NewBooks"]</span>
+</a>
+
+<a asp-controller="Books"
+   asp-action="BestSellers"
+   class="sidebar-category @(controller == "Books" && action == "BestSellers" ? "active" : "")"
+   aria-current="@(controller == "Books" && action == "BestSellers" ? "page" : null)">
+    <span class="sidebar-category-icon"><i class="bi bi-fire"></i></span>
+    <span>@T["Sidebar.BestSellers"]</span>
+</a>

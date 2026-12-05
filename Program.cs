@@ -92,6 +92,7 @@ builder.Services.Configure<MongoDbSettings>(
 // ==========================================
 builder.Services.AddSingleton<MongoDbService>();
 builder.Services.AddSingleton<SiteSettingsService>();
+builder.Services.AddSingleton<ContactMessageService>();
 
 // ==========================================
 // 5. ĐĂNG KÝ CÁC SERVICE NỘI DUNG WEBSITE
@@ -100,6 +101,7 @@ builder.Services.AddSingleton<BannerService>();
 builder.Services.AddSingleton<EventService>();
 builder.Services.AddSingleton<ChristmasService>();
 builder.Services.AddSingleton<ChristmasImageService>();
+builder.Services.AddSingleton<ChristmasWheelService>();
 
 // ==========================================
 // 6. ĐĂNG KÝ CÁC SERVICE QUẢN LÝ SẢN PHẨM
@@ -107,6 +109,13 @@ builder.Services.AddSingleton<ChristmasImageService>();
 builder.Services.AddSingleton<BookService>();
 builder.Services.AddSingleton<CategoryService>();
 builder.Services.AddSingleton<FlashSaleService>();
+builder.Services.AddHttpClient(nameof(VietQrPaymentService), client =>
+    client.Timeout = TimeSpan.FromSeconds(15));
+builder.Services.AddHttpClient();
+builder.Services.AddSingleton<VietQrPaymentService>();
+builder.Services.AddSingleton<ZaloPayPaymentService>();
+builder.Services.AddSingleton<MoMoPaymentService>();
+builder.Services.AddSingleton<OrderPaymentService>();
 
 // ==========================================
 // 7. ĐĂNG KÝ TÀI KHOẢN VÀ BẢO MẬT
@@ -115,6 +124,8 @@ builder.Services.AddSingleton<PasswordHasher<User>>();
 builder.Services.AddSingleton<AccountService>();
 builder.Services.AddSingleton<FavoriteService>();
 builder.Services.AddSingleton<CustomerVoucherService>();
+builder.Services.AddSingleton<VoucherService>();
+builder.Services.AddSingleton<MembershipService>();
 builder.Services.AddSingleton<BookReviewService>();
 
 // ==========================================

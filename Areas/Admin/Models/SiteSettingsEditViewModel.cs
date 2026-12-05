@@ -52,6 +52,24 @@ namespace NAU_BOOKS.Web.Areas.Admin.Models
 
         public bool MaintenanceMode { get; set; }
 
+        public bool BankTransferEnabled { get; set; }
+
+        [StringLength(100)]
+        public string BankName { get; set; } = string.Empty;
+
+        [RegularExpression(@"^\d{6}$", ErrorMessage = "Mã BIN ngân hàng phải gồm 6 chữ số.")]
+        public string BankBin { get; set; } = string.Empty;
+
+        [RegularExpression(@"^[A-Za-z0-9-]{5,30}$",
+            ErrorMessage = "Số tài khoản phải gồm 5–30 ký tự chữ, số hoặc dấu gạch ngang.")]
+        public string BankAccountNumber { get; set; } = string.Empty;
+
+        [StringLength(120)]
+        public string BankAccountName { get; set; } = string.Empty;
+
+        [StringLength(80)]
+        public string BankTransferContentTemplate { get; set; } = "NAUBOOKS {OrderCode}";
+
         [ValidateNever]
         public string LogoUrl { get; set; } = string.Empty;
 

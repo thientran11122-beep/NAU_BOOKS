@@ -52,6 +52,18 @@ namespace NAU_BOOKS.Web.Models
         [BsonElement("isActive")]
         public bool IsActive { get; set; } = true;
 
+        [BsonElement("popupEnabled")]
+        public bool PopupEnabled { get; set; }
+
+        [BsonElement("promotionBookIds")]
+        public List<string> PromotionBookIds { get; set; } = new();
+
+        [BsonElement("promotionVoucherIds")]
+        public List<string> PromotionVoucherIds { get; set; } = new();
+
+        [BsonElement("homepageBannerIds")]
+        public List<string> HomepageBannerIds { get; set; } = new();
+
         [BsonElement("createdAt")]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

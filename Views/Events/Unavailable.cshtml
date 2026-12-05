@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = T["EventPromotion.UnavailableTitle"];
+}
+
+<main class="holiday-event-page">
+    <div class="container holiday-event-container">
+        <section class="holiday-event-unavailable">
+            <i class="bi bi-calendar-x" aria-hidden="true"></i>
+            <h1>@T["EventPromotion.UnavailableTitle"]</h1>
+            <p>@T["EventPromotion.UnavailableBody"]</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-danger">
+                @T["Information.Home"]
+            </a>
+        </section>
+    </div>
+</main>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/event-promotion.css" asp-append-version="true" />
+}

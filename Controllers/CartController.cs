@@ -5,6 +5,7 @@ using Microsoft.Extensions.Localization;
 using NAU_BOOKS.Web;
 using NAU_BOOKS.Web.Services;
 using NAU_BOOKS.Web.ViewModels;
+using NAU_BOOKS.Web.Models;
 
 namespace NAU_BOOKS.Web.Controllers
 {
@@ -13,17 +14,23 @@ namespace NAU_BOOKS.Web.Controllers
         private readonly CartService _cartService;
         private readonly BookService _bookService;
         private readonly FlashSaleService _flashSaleService;
+        private readonly VoucherService _voucherService;
+        private readonly SiteSettingsService _siteSettingsService;
         private readonly IStringLocalizer<SharedResource> _localizer;
 
         public CartController(
             CartService cartService,
             BookService bookService,
             FlashSaleService flashSaleService,
+            VoucherService voucherService,
+            SiteSettingsService siteSettingsService,
             IStringLocalizer<SharedResource> localizer)
         {
             _cartService = cartService;
             _bookService = bookService;
             _flashSaleService = flashSaleService;
+            _voucherService = voucherService;
+            _siteSettingsService = siteSettingsService;
             _localizer = localizer;
         }
 
@@ -45,10 +52,15 @@ namespace NAU_BOOKS.Web.Controllers
 
         // 1. Xem giỏ hàng
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? voucherCode)
         {
             if (User.Identity?.IsAuthenticated != true)
-                return RequireLogin("/Cart");
+            {
+                var returnUrl = string.IsNullOrWhiteSpace(voucherCode)
+                    ? "/Cart"
+                    : "/Cart?voucherCode=" + Uri.EscapeDataString(voucherCode);
+                return RequireLogin(returnUrl);
+            }
 
             var userId = GetUserId();
 
@@ -57,37 +69,93 @@ namespace NAU_BOOKS.Web.Controllers
 
             var cart = await _cartService.GetCartAsync(userId);
 
-            var model = new CartViewModel();
-
-            foreach (var item in cart.Items)
+            if (!string.IsNullOrWhiteSpace(voucherCode))
             {
-                var book = await _bookService.GetByIdAsync(item.BookId);
-
-                // Bỏ qua sách không còn tồn tại hoặc đã ngừng kinh doanh
-                if (book == null || !book.IsActive)
-                    continue;
-
-                var offer = await _flashSaleService.GetActiveOfferForBookAsync(
-                    book.Id!,
-                    book.Price,
-                    DateTime.UtcNow);
-
-                model.Items.Add(new CartLineViewModel
+                var lines = await BuildCartLinesAsync(cart);
+                var validation = await _voucherService.ValidateAsync(
+                    voucherCode,
+                    userId,
+                    ToVoucherLines(lines));
+                if (validation.Success)
                 {
-                    BookId = book.Id!,
-                    Title = book.Title,
-                    Author = book.Author,
-                    ImageUrl = book.ImageUrl,
-                    Price = offer?.FlashPrice ?? book.Price,
-                    OriginalPrice = offer != null ? book.Price : book.OriginalPrice,
-                    Stock = book.Stock,
-                    Quantity = item.Quantity,
-                    IsFlashSale = offer != null,
-                    RemainingFlashSaleQuantity = offer?.RemainingQuantity
-                });
+                    await _cartService.SetAppliedVoucherCodeAsync(
+                        userId,
+                        validation.Voucher!.Code);
+                    cart = await _cartService.GetCartAsync(userId);
+                }
+                else
+                {
+                    TempData["CartError"] = validation.Message;
+                }
             }
 
+            var model = new CartViewModel();
+            model.Items = await BuildCartLinesAsync(cart);
+            await PopulateVoucherSummaryAsync(model, cart.AppliedVoucherCode, userId);
+
             return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ApplyVoucher(string code)
+        {
+            if (User.Identity?.IsAuthenticated != true)
+                return Unauthorized();
+
+            var userId = GetUserId();
+            if (string.IsNullOrWhiteSpace(userId))
+                return Challenge();
+
+            var cart = await _cartService.GetCartAsync(userId);
+            var lines = await BuildCartLinesAsync(cart);
+            var validation = await _voucherService.ValidateAsync(
+                code,
+                userId,
+                ToVoucherLines(lines));
+
+            if (validation.Success)
+            {
+                await _cartService.SetAppliedVoucherCodeAsync(
+                    userId,
+                    validation.Voucher!.Code);
+                cart = await _cartService.GetCartAsync(userId);
+            }
+
+            var model = new CartViewModel
+            {
+                Items = lines,
+                VoucherMessage = validation.Message
+            };
+            await PopulateVoucherSummaryAsync(model, cart.AppliedVoucherCode, userId);
+            model.VoucherMessage = validation.Message;
+
+            return Json(ToApplyResponse(
+                model,
+                validation.Success,
+                validation.Message));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RemoveVoucher()
+        {
+            if (User.Identity?.IsAuthenticated != true)
+                return Unauthorized();
+
+            var userId = GetUserId();
+            if (string.IsNullOrWhiteSpace(userId))
+                return Challenge();
+
+            await _cartService.SetAppliedVoucherCodeAsync(userId, null);
+            var cart = await _cartService.GetCartAsync(userId);
+            var model = new CartViewModel
+            {
+                Items = await BuildCartLinesAsync(cart)
+            };
+            await PopulateVoucherSummaryAsync(model, null, userId);
+
+            return Json(ToApplyResponse(model, true, "Đã xóa mã giảm giá."));
         }
 
         // 2. Thêm sách vào giỏ
@@ -207,8 +275,8 @@ public async Task<IActionResult> Update(string bookId, int quantity)
 
             TempData[success ? "CartSuccess" : "CartError"] =
                 success
-                    ? _localizer["Cart.Success.Removed"]
-                    : _localizer["Cart.Error.RemoveFailed"];
+                    ? _localizer["Cart.Success.Removed"].Value
+                    : _localizer["Cart.Error.RemoveFailed"].Value;
 
             return RedirectToAction(nameof(Index));
         }
@@ -228,9 +296,88 @@ public async Task<IActionResult> Update(string bookId, int quantity)
 
             await _cartService.ClearCartAsync(userId);
 
-            TempData["CartSuccess"] = _localizer["Cart.Success.Cleared"];
+            TempData["CartSuccess"] = _localizer["Cart.Success.Cleared"].Value;
 
             return RedirectToAction(nameof(Index));
         }
+
+        private async Task<List<CartLineViewModel>> BuildCartLinesAsync(Cart cart)
+        {
+            var lines = new List<CartLineViewModel>();
+            foreach (var item in cart.Items ?? new List<CartItem>())
+            {
+                var book = await _bookService.GetByIdAsync(item.BookId);
+                if (book == null || !book.IsActive)
+                    continue;
+
+                var offer = await _flashSaleService.GetActiveOfferForBookAsync(
+                    book.Id!,
+                    book.Price,
+                    DateTime.UtcNow);
+                lines.Add(new CartLineViewModel
+                {
+                    BookId = book.Id!,
+                    CategoryId = book.Category,
+                    Title = book.Title,
+                    Author = book.Author,
+                    ImageUrl = book.ImageUrl,
+                    Price = offer?.FlashPrice ?? book.Price,
+                    OriginalPrice = offer != null ? book.Price : book.OriginalPrice,
+                    Stock = book.Stock,
+                    Quantity = item.Quantity,
+                    IsFlashSale = offer != null,
+                    RemainingFlashSaleQuantity = offer?.RemainingQuantity
+                });
+            }
+
+            return lines;
+        }
+
+        private async Task PopulateVoucherSummaryAsync(
+            CartViewModel model,
+            string? code,
+            string userId)
+        {
+            var settings = await _siteSettingsService.GetAsync();
+            model.ShippingFee = Math.Max(0, settings?.ShippingFee ?? 0);
+            model.VoucherCode = code;
+            model.VoucherDiscount = 0;
+            if (string.IsNullOrWhiteSpace(code))
+                return;
+
+            var result = await _voucherService.ValidateAsync(
+                code,
+                userId,
+                ToVoucherLines(model.Items));
+            if (result.Success)
+                model.VoucherDiscount = result.DiscountAmount;
+            else
+                model.VoucherMessage = result.Message;
+        }
+
+        private static List<VoucherLineItem> ToVoucherLines(
+            IEnumerable<CartLineViewModel> items) =>
+            items.Select(item => new VoucherLineItem
+            {
+                BookId = item.BookId,
+                CategoryId = item.CategoryId,
+                UnitPrice = item.Price,
+                Quantity = item.Quantity
+            }).ToList();
+
+        private static VoucherApplyResponse ToApplyResponse(
+            CartViewModel model,
+            bool success,
+            string message) =>
+            new()
+            {
+                Success = success,
+                Message = message,
+                VoucherCode = model.VoucherCode,
+                Subtotal = model.TotalPrice,
+                ShippingFee = model.ShippingFee,
+                Discount = model.VoucherDiscount,
+                Total = model.FinalAmount
+            };
     }
 }

@@ -1,0 +1,156 @@
+@model NAU_BOOKS.Web.Areas.Admin.Models.VoucherEditViewModel
+@{
+    var isEdit = !string.IsNullOrWhiteSpace(Model.Id);
+}
+
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">@(isEdit ? "Chỉnh sửa mã giảm giá" : "Tạo mã giảm giá")</h1>
+        <p class="text-muted mb-0">Thời gian nhập theo giờ Việt Nam (UTC+7); mức giảm được máy chủ tính lại khi đặt hàng.</p>
+    </div>
+    <a asp-area="Admin" asp-controller="Vouchers" asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+</div>
+
+<form asp-area="Admin" asp-controller="Vouchers"
+      asp-action="@(isEdit ? "Edit" : "Create")"
+      asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    @if (isEdit)
+    {
+        <input asp-for="ExpectedUpdatedAtTicks" type="hidden" />
+    }
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+    <section class="admin-card p-4 mb-4">
+        <h2 class="h5 fw-bold mb-3">Thông tin chương trình</h2>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="Code" class="form-label">Mã giảm giá</label>
+                <input asp-for="Code" class="form-control text-uppercase" maxlength="50" autocomplete="off" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+            <div class="col-md-8">
+                <label asp-for="Name" class="form-label">Tên chương trình</label>
+                <input asp-for="Name" class="form-control" maxlength="120" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Description" class="form-label">Mô tả / điều kiện hiển thị</label>
+                <textarea asp-for="Description" class="form-control" rows="2" maxlength="1000"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label asp-for="DiscountType" class="form-label">Loại giảm giá</label>
+                <select asp-for="DiscountType" class="form-select">
+                    <option value="Percentage">Phần trăm</option>
+                    <option value="FixedAmount">Số tiền cố định</option>
+                </select>
+                <span asp-validation-for="DiscountType" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label asp-for="DiscountValue" class="form-label">Giá trị giảm</label>
+                <input asp-for="DiscountValue" type="number" min="0.01" step="0.01" class="form-control" />
+                <span asp-validation-for="DiscountValue" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label asp-for="MinimumOrderAmount" class="form-label">Đơn hàng tối thiểu (đ)</label>
+                <input asp-for="MinimumOrderAmount" type="number" min="0" step="0.01" class="form-control" />
+                <span asp-validation-for="MinimumOrderAmount" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label asp-for="MaximumDiscountAmount" class="form-label">Giảm tối đa (đ, tùy chọn)</label>
+                <input asp-for="MaximumDiscountAmount" type="number" min="0" step="0.01" class="form-control" />
+                <span asp-validation-for="MaximumDiscountAmount" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="StartsAtLocal" class="form-label">Bắt đầu</label>
+                <input asp-for="StartsAtLocal" type="datetime-local" class="form-control" />
+                <span asp-validation-for="StartsAtLocal" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="EndsAtLocal" class="form-label">Kết thúc</label>
+                <input asp-for="EndsAtLocal" type="datetime-local" class="form-control" />
+                <span asp-validation-for="EndsAtLocal" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="UsageLimit" class="form-label">Tổng lượt dùng (để trống = không giới hạn)</label>
+                <input asp-for="UsageLimit" type="number" min="1" class="form-control" />
+                <span asp-validation-for="UsageLimit" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="PerUserLimit" class="form-label">Lượt dùng mỗi tài khoản</label>
+                <input asp-for="PerUserLimit" type="number" min="1" class="form-control" />
+                <span asp-validation-for="PerUserLimit" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DisplayOrder" class="form-label">Thứ tự hiển thị</label>
+                <input asp-for="DisplayOrder" type="number" min="0" class="form-control" />
+                <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DisplayGroup" class="form-label">Nhóm hiển thị</label>
+                <select asp-for="DisplayGroup" class="form-select">
+                    <option value="Hot">Hot theo khung giờ</option>
+                    <option value="Partner">Ưu đãi đối tác</option>
+                    <option value="Storewide">Áp dụng toàn sàn</option>
+                    <option value="CustomerExclusive">Dành riêng khách hàng</option>
+                </select>
+                <span asp-validation-for="DisplayGroup" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check form-switch mb-2">
+                    <input asp-for="IsActive" class="form-check-input" role="switch" />
+                    <label asp-for="IsActive" class="form-check-label">Đang bật</label>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check form-switch mb-2">
+                    <input asp-for="IsPublic" class="form-check-input" role="switch" />
+                    <label asp-for="IsPublic" class="form-check-label">Công khai</label>
+                </div>
+            </div>
+            <div class="col-12">
+                <label asp-for="BannerImage" class="form-label">Ảnh chương trình (URL nội bộ hoặc HTTPS, tùy chọn)</label>
+                <input asp-for="BannerImage" class="form-control" maxlength="500" placeholder="/images/voucher-banner.jpg" />
+                <span asp-validation-for="BannerImage" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="ApplicableUserIds" class="form-label">Khách hàng được dùng (chỉ áp dụng khi mã riêng tư)</label>
+                <select asp-for="ApplicableUserIds" asp-items="Model.CustomerOptions"
+                        class="form-select" multiple size="6"></select>
+                <span asp-validation-for="ApplicableUserIds" class="text-danger"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-card p-4 mb-4">
+        <h2 class="h5 fw-bold mb-2">Phạm vi sản phẩm</h2>
+        <p class="small text-muted">Nếu chọn danh mục và/hoặc sách áp dụng, voucher áp dụng cho các sách khớp một trong các lựa chọn; sách loại trừ luôn bị bỏ qua.</p>
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <label asp-for="ApplicableCategories" class="form-label">Danh mục áp dụng</label>
+                <select asp-for="ApplicableCategories" asp-items="Model.CategoryOptions"
+                        class="form-select" multiple size="8"></select>
+                <span asp-validation-for="ApplicableCategories" class="text-danger"></span>
+            </div>
+            <div class="col-lg-4">
+                <label asp-for="ApplicableBookIds" class="form-label">Sách áp dụng</label>
+                <select asp-for="ApplicableBookIds" asp-items="Model.BookOptions"
+                        class="form-select" multiple size="8"></select>
+                <span asp-validation-for="ApplicableBookIds" class="text-danger"></span>
+            </div>
+            <div class="col-lg-4">
+                <label asp-for="ExcludedBookIds" class="form-label">Sách loại trừ</label>
+                <select asp-for="ExcludedBookIds" asp-items="Model.BookOptions"
+                        class="form-select" multiple size="8"></select>
+                <span asp-validation-for="ExcludedBookIds" class="text-danger"></span>
+            </div>
+        </div>
+    </section>
+
+    <div class="d-flex justify-content-end gap-2 mb-5">
+        <a asp-area="Admin" asp-controller="Vouchers" asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        <button type="submit" class="btn btn-danger px-4">@(isEdit ? "Lưu thay đổi" : "Tạo mã")</button>
+    </div>
+</form>

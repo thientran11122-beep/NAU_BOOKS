@@ -1,0 +1,64 @@
+@model NAU_BOOKS.Web.ViewModels.MembershipCustomersViewModel
+@{
+    ViewData["Title"] = $"Thành viên hạng {Model.TierName}";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <img src="@Model.BadgeImage" alt="" width="56" height="56" />
+            <div>
+                <h2 class="fw-bold mb-1">Thành viên hạng @Model.TierName</h2>
+                <p class="text-muted mb-0">@Model.Customers.Count khách hàng theo số đơn hợp lệ hiện tại</p>
+            </div>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Quay lại cấu hình
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Khách hàng</th>
+                        <th>Email</th>
+                        <th>Số điện thoại</th>
+                        <th>Đơn hợp lệ</th>
+                        <th>Ngày đạt hạng</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Customers.Count == 0)
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-5">Chưa có khách hàng thuộc hạng này.</td></tr>
+                    }
+                    @foreach (var row in Model.Customers)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="@row.BadgeImage" alt="" width="34" height="34" />
+                                    <strong>@row.FullName</strong>
+                                </div>
+                            </td>
+                            <td>@row.Email</td>
+                            <td>@row.Phone</td>
+                            <td><span class="badge text-bg-primary">@row.CompletedOrderCount</span></td>
+                            <td>@(row.AchievedAtUtc?.ToLocalTime().ToString("dd/MM/yyyy") ?? "Chưa ghi nhận")</td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="Customers" asp-action="Details"
+                                   asp-route-id="@row.CustomerId" class="btn btn-sm btn-outline-danger">
+                                    Chi tiết
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

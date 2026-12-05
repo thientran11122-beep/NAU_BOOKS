@@ -1,0 +1,200 @@
+@model NAU_BOOKS.Web.Models.Order
+
+@{
+    var payment = Model.PaymentDetails;
+    var paymentStatus = NAU_BOOKS.Web.Services.OrderPaymentService
+        .GetEffectiveStatus(Model);
+    var paymentMethod = Model.PaymentMethod;
+    var isVietQr = paymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.BankTransfer &&
+                   payment?.Provider == "VietQR";
+    var isMoMo = paymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.MoMo &&
+                 payment?.Provider == "MoMoPersonalQr";
+    var isZaloPay = paymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.ZaloPay &&
+                    payment?.Provider == "ZaloPayPersonalQr";
+    var hasPaymentDetails = isVietQr || isMoMo || isZaloPay;
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+@if (hasPaymentDetails && payment != null)
+{
+    <script>
+        document.addEventListener("click", async function (event) {
+            const button = event.target.closest("[data-copy-button]");
+            if (!button) return;
+
+            const input = button.closest(".input-group")?.querySelector("[data-copy-value]");
+            if (!input) return;
+
+            try {
+                await navigator.clipboard.writeText(input.value);
+            } catch {
+                input.select();
+                if (!document.execCommand("copy")) return;
+            }
+
+            const originalText = button.textContent;
+            button.textContent = "Đã sao chép";
+            window.setTimeout(() => { button.textContent = originalText; }, 1500);
+        });
+    </script>
+}
+
+@if (hasPaymentDetails && payment != null)
+{
+    <section class="card border-0 shadow-sm rounded-4 mt-4"
+             aria-labelledby="payment-instructions-title">
+        <div class="card-body p-4">
+            <h2 id="payment-instructions-title" class="h5 fw-bold mb-3">
+                <i class="bi bi-qr-code text-danger me-2"></i>
+                Thanh toán bằng @(isVietQr ? "VietQR" : isMoMo ? "MoMo" : "ZaloPay")
+            </h2>
+
+            <div class="alert @(paymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Paid
+                ? "alert-success"
+                : paymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Expired ||
+                  paymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Failed
+                    ? "alert-danger"
+                    : "alert-warning")"
+                 role="status" data-payment-status>
+                Trạng thái thanh toán: <strong>@paymentStatus</strong>
+                @if (paymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Pending)
+                {
+                    <span> — mã QR hết hạn lúc @payment.ExpiresAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm").</span>
+                }
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(payment.SetupMessage))
+            {
+                <div class="small text-muted mb-3">@payment.SetupMessage</div>
+            }
+
+            @if (paymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Pending &&
+                 Model.Status != "Đã hủy")
+            {
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-5 text-center">
+                        @if (isVietQr)
+                        {
+                            <img src="@Url.Action("QrImage", "Checkout", new { id = Model.Id })"
+                                 alt="Mã QR thanh toán đơn hàng @Model.OrderCode"
+                                 class="img-fluid border rounded-3 bg-white p-2"
+                                 style="width:min(100%, 300px);aspect-ratio:1;object-fit:contain" />
+                        }
+                        else if (!string.IsNullOrWhiteSpace(payment.QrImageUrl))
+                        {
+                            <img src="@payment.QrImageUrl"
+                                 alt="Mã QR @(isMoMo ? "MoMo" : "ZaloPay") đơn hàng @Model.OrderCode"
+                                 class="img-fluid border rounded-3 bg-white p-2"
+                                 style="width:min(100%, 300px);max-height:360px;object-fit:contain" />
+                        }
+                        @if (isVietQr)
+                        {
+                            <div class="mt-2">
+                                <a asp-controller="Checkout"
+                                   asp-action="DownloadQr"
+                                   asp-route-id="@Model.Id"
+                                   class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-download me-1"></i>Tải ảnh QR
+                                </a>
+                            </div>
+                        }
+                    </div>
+                    <div class="col-md-7">
+                        @if (isVietQr)
+                        {
+                            <div class="mb-3">
+                                <div class="small text-muted">Ngân hàng</div>
+                                <strong>@payment.BankName</strong>
+                            </div>
+                            <div class="mb-3">
+                                <div class="small text-muted">Chủ tài khoản</div>
+                                <strong>@payment.BankAccountName</strong>
+                            </div>
+                            <div class="mb-3">
+                                <div class="small text-muted">Số tài khoản</div>
+                                <div class="input-group">
+                                    <input class="form-control" readonly value="@payment.BankAccountNumber"
+                                           data-copy-value />
+                                    <button type="button" class="btn btn-outline-secondary" data-copy-button>
+                                        Sao chép
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mb-3">
+                                <div class="small text-muted">Người nhận</div>
+                                <strong>@payment.BankAccountName</strong>
+                            </div>
+                            <p class="small text-muted">
+                                Quét QR cá nhân, tự nhập chính xác số tiền và mã đơn hàng bên dưới.
+                                QR tĩnh không tự điền số tiền và website không tự xác nhận giao dịch.
+                            </p>
+                        }
+
+                        <div class="mb-3">
+                            <div class="small text-muted">Nội dung / mã đơn hàng</div>
+                            <div class="input-group">
+                                <input class="form-control" readonly value="@payment.TransferContent"
+                                       data-copy-value />
+                                <button type="button" class="btn btn-outline-secondary" data-copy-button>
+                                    Sao chép
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="small text-muted">Số tiền cần thanh toán</div>
+                            <div class="input-group">
+                                <input class="form-control fw-bold text-danger fs-5" readonly
+                                       value="@payment.Amount.ToString("N0")" data-copy-value />
+                                <span class="input-group-text">đ</span>
+                                <button type="button" class="btn btn-outline-secondary" data-copy-button>
+                                    Sao chép
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (paymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Paid)
+            {
+                <p class="mb-3">
+                    Đã nhận thanh toán
+                    @if (payment.PaidAtUtc.HasValue)
+                    {
+                        <span>lúc @payment.PaidAtUtc.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm").</span>
+                    }
+                </p>
+            }
+
+            <form asp-controller="Checkout" asp-action="RefreshPaymentStatus"
+                  method="post" class="mt-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button type="submit" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Kiểm tra trạng thái thanh toán
+                </button>
+                <span class="small text-muted ms-2">
+                    Chỉ cập nhật thành công sau khi Admin xác nhận đã nhận tiền.
+                </span>
+            </form>
+
+            <p class="small text-muted mt-3 mb-0">
+                Không chuyển khoản sau thời hạn hiển thị. Nếu đã thanh toán, vui lòng chờ Admin đối soát.
+            </p>
+        </div>
+    </section>
+}
+else if (paymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.CashOnDelivery)
+{
+    <section class="alert alert-info mt-4" role="status">
+        <strong>Thanh toán khi nhận hàng (COD)</strong><br />
+        Trạng thái thanh toán: @paymentStatus. Bạn thanh toán khi đơn được giao.
+        @if (paymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Paid)
+        {
+            <span> COD đã được Admin xác nhận đã thu tiền.</span>
+        }
+    </section>
+}

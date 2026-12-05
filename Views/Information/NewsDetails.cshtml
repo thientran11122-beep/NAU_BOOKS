@@ -1,0 +1,28 @@
+@model NAU_BOOKS.Web.ViewModels.NewsDetailsViewModel
+
+<main class="information-page container">
+    <partial name="_InformationHeader" model="Model.Header" />
+
+    <article class="news-detail information-card">
+        <img src="@Model.Article.ImageUrl"
+             class="news-detail-image"
+             alt="@Model.Article.Title" />
+        <div class="news-detail-content">
+            <time class="news-date"
+                  datetime="@Model.Article.PublishedAt.ToString("yyyy-MM-dd")">
+                <i class="bi bi-calendar3 me-1"></i>
+                @T["Information.News.Published"]: @Model.Article.PublishedAt.ToString("D")
+            </time>
+            <h2>@Model.Article.Title</h2>
+            <p class="news-detail-summary">@Model.Article.Summary</p>
+            <p class="news-detail-body">@Model.Article.Content</p>
+            <a class="btn btn-outline-danger mt-3"
+               asp-controller="Information"
+               asp-action="News">
+                <i class="bi bi-arrow-left me-2"></i>@T["Footer.News"]
+            </a>
+        </div>
+    </article>
+
+    <partial name="_RelatedLinks" />
+</main>

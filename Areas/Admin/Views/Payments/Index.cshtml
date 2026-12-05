@@ -1,0 +1,200 @@
+@model NAU_BOOKS.Web.ViewModels.AdminPaymentsViewModel
+
+@{
+    ViewData["Title"] = "Quản lý thanh toán";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Quản lý thanh toán</h2>
+            <p class="text-muted mb-0">Tra cứu giao dịch và xác nhận thanh toán đã đối soát.</p>
+        </div>
+        <a asp-area="Admin" asp-controller="Payments" asp-action="Configuration"
+           class="btn btn-outline-danger">
+            <i class="bi bi-gear me-1"></i>Cấu hình phương thức
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Giao dịch hiển thị</div>
+                    <div class="fs-3 fw-bold">@Model.TotalCount</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Chờ thanh toán</div>
+                    <div class="fs-3 fw-bold text-warning">@Model.PendingCount</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Tổng tiền giao dịch đã thanh toán</div>
+                    <div class="fs-3 fw-bold text-success">@Model.PaidAmount.ToString("N0") đ</div>
+                    <small class="text-muted">@Model.PaidCount giao dịch</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <form asp-area="Admin" asp-controller="Payments" asp-action="Index"
+                  method="get" class="row g-3 align-items-end">
+                <div class="col-lg-5">
+                    <label class="form-label fw-semibold" for="keyword">Tìm kiếm</label>
+                    <input id="keyword" name="keyword" value="@Model.Keyword"
+                           class="form-control"
+                           placeholder="Mã đơn, khách hàng, mã giao dịch..." />
+                </div>
+                <div class="col-lg-3">
+                    <label class="form-label fw-semibold" for="paymentMethod">Phương thức</label>
+                    <select id="paymentMethod" name="paymentMethod" class="form-select">
+                        <option value="">Tất cả</option>
+                        @foreach (var method in new[]
+                        {
+                            NAU_BOOKS.Web.Models.PaymentMethods.BankTransfer,
+                            NAU_BOOKS.Web.Models.PaymentMethods.ZaloPay,
+                            NAU_BOOKS.Web.Models.PaymentMethods.MoMo,
+                            NAU_BOOKS.Web.Models.PaymentMethods.CashOnDelivery
+                        })
+                        {
+                            <option value="@method" selected="@(Model.PaymentMethod == method)">
+                                @(method == NAU_BOOKS.Web.Models.PaymentMethods.BankTransfer
+                                    ? "VietQR"
+                                    : method)
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-lg-2">
+                    <label class="form-label fw-semibold" for="paymentStatus">Trạng thái</label>
+                    <select id="paymentStatus" name="paymentStatus" class="form-select">
+                        <option value="">Tất cả</option>
+                        @foreach (var status in new[]
+                        {
+                            NAU_BOOKS.Web.Models.PaymentStatuses.Unpaid,
+                            NAU_BOOKS.Web.Models.PaymentStatuses.Pending,
+                            NAU_BOOKS.Web.Models.PaymentStatuses.Paid,
+                            NAU_BOOKS.Web.Models.PaymentStatuses.Failed,
+                            NAU_BOOKS.Web.Models.PaymentStatuses.Expired,
+                            NAU_BOOKS.Web.Models.PaymentStatuses.Refunded
+                        })
+                        {
+                            <option value="@status" selected="@(Model.PaymentStatus == status)">
+                                @status
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-lg-2 d-flex gap-2">
+                    <button class="btn btn-danger flex-fill" type="submit">
+                        <i class="bi bi-search me-1"></i>Tìm
+                    </button>
+                    <a asp-area="Admin" asp-controller="Payments" asp-action="Index"
+                       class="btn btn-outline-secondary" aria-label="Xóa bộ lọc">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3">Mã đơn / giao dịch</th>
+                        <th>Khách hàng</th>
+                        <th>Phương thức</th>
+                        <th>Số tiền</th>
+                        <th>Trạng thái thanh toán</th>
+                        <th>Ngày tạo</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Payments.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-5">
+                                Chưa có giao dịch phù hợp.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var row in Model.Payments)
+                        {
+                            <tr>
+                                <td class="ps-3">
+                                    <a asp-area="Admin" asp-controller="Payments" asp-action="Details"
+                                       asp-route-id="@row.Order.Id" class="fw-bold text-danger">
+                                        @row.Order.OrderCode
+                                    </a>
+                                    @if (!string.IsNullOrWhiteSpace(row.Order.PaymentDetails?.GatewayTransactionId))
+                                    {
+                                        <div class="small text-muted">
+                                            GD: @row.Order.PaymentDetails.GatewayTransactionId
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(row.Order.PaymentDetails?.BankTransactionReference))
+                                    {
+                                        <div class="small text-muted">
+                                            NH: @row.Order.PaymentDetails.BankTransactionReference
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">@row.Order.CustomerName</div>
+                                    <small class="text-muted">@row.Order.Phone</small>
+                                </td>
+                                <td>
+                                    @(row.Order.PaymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.BankTransfer
+                                        ? "VietQR"
+                                        : row.Order.PaymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.CashOnDelivery
+                                            ? "COD"
+                                            : row.Order.PaymentMethod)
+                                </td>
+                                <td class="fw-semibold">@row.Order.TotalAmount.ToString("N0") đ</td>
+                                <td>@row.Status</td>
+                                <td>@(row.Order.PaymentDetails?.CreatedAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                      ?? row.Order.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm"))</td>
+                                <td class="text-end pe-3">
+                                    <a asp-area="Admin" asp-controller="Payments" asp-action="Details"
+                                       asp-route-id="@row.Order.Id" class="btn btn-sm btn-outline-danger">
+                                        Chi tiết
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

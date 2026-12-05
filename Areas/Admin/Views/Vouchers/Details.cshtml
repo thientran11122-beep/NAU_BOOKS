@@ -1,0 +1,95 @@
+@model NAU_BOOKS.Web.Areas.Admin.Models.VoucherAdminDetailsViewModel
+@{
+    ViewData["Title"] = "Chi tiết mã giảm giá";
+    var voucher = Model.Voucher;
+    var isPercent = voucher.DiscountType is "Percentage" or "Percent";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Chi tiết mã giảm giá</h1>
+        <div class="text-danger fw-bold">@voucher.Code · @voucher.Name</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-area="Admin" asp-controller="Vouchers" asp-action="Edit"
+           asp-route-id="@voucher.Id" class="btn btn-outline-primary">Chỉnh sửa</a>
+        <a asp-area="Admin" asp-controller="Vouchers" asp-action="Index"
+           class="btn btn-outline-secondary">Quay lại</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="admin-card p-3 h-100">
+            <small class="text-muted">Mức ưu đãi</small>
+            <div class="h4 text-danger fw-bold mt-1">
+                @(isPercent ? $"Giảm {voucher.DiscountValue:0.##}%" : $"Giảm {voucher.DiscountValue:N0} đ")
+            </div>
+            <div>Đơn tối thiểu: @voucher.MinimumOrderAmount.ToString("N0") đ</div>
+            @if (isPercent && voucher.MaximumDiscountAmount.HasValue)
+            {
+                <div>Giảm tối đa: @voucher.MaximumDiscountAmount.Value.ToString("N0") đ</div>
+            }
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="admin-card p-3 h-100">
+            <small class="text-muted">Lượt sử dụng</small>
+            <div class="h4 fw-bold mt-1">@voucher.UsedCount / @(voucher.UsageLimit?.ToString() ?? "Không giới hạn")</div>
+            <div>Giới hạn mỗi tài khoản: @voucher.PerUserLimit</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="admin-card p-3 h-100">
+            <small class="text-muted">Tổng tiền đã giảm theo đơn hàng</small>
+            <div class="h4 text-danger fw-bold mt-1">@Model.TotalDiscountAmount.ToString("N0") đ</div>
+            <div>@Model.Orders.Count đơn đã sử dụng mã</div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card p-4 mb-4">
+    <h2 class="h5 fw-bold">Điều kiện và thời hạn</h2>
+    <p class="mb-1">@voucher.Description</p>
+    <div>Thời gian: @voucher.StartsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm") – @voucher.EndsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm") (UTC+7)</div>
+    <div>Trạng thái: @(voucher.IsActive ? "Đang bật" : "Đã tắt") · @(voucher.IsPublic ? "Công khai" : "Riêng tư")</div>
+    <div>Nhóm: @voucher.DisplayGroup</div>
+    <div>Danh mục áp dụng: @(voucher.ApplicableCategories.Count == 0 ? "Toàn bộ" : $"{voucher.ApplicableCategories.Count} danh mục")</div>
+    <div>Sách áp dụng: @(voucher.ApplicableBookIds.Count == 0 ? "Toàn bộ" : $"{voucher.ApplicableBookIds.Count} sách") · Sách loại trừ: @voucher.ExcludedBookIds.Count</div>
+    @if (voucher.ApplicableUserIds.Count > 0)
+    {
+        <div>Khách hàng được gán: @voucher.ApplicableUserIds.Count</div>
+    }
+</div>
+
+<div class="admin-card p-0 overflow-hidden">
+    <div class="p-3 border-bottom">
+        <h2 class="h5 fw-bold mb-0">Đơn hàng đã sử dụng mã</h2>
+    </div>
+    @if (Model.Orders.Count == 0)
+    {
+        <p class="text-muted p-3 mb-0">Chưa có đơn hàng sử dụng voucher này.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Mã đơn</th><th>Khách hàng</th><th>Ngày đặt</th><th>Giảm giá</th><th>Tổng thanh toán</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.Orders)
+                    {
+                        <tr>
+                            <td><a asp-area="Admin" asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">@order.OrderCode</a></td>
+                            <td>@order.CustomerName <small class="d-block text-muted">@order.UserId</small></td>
+                            <td>@order.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="text-danger fw-semibold">@order.VoucherDiscountAmount.ToString("N0") đ</td>
+                            <td>@order.TotalAmount.ToString("N0") đ</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

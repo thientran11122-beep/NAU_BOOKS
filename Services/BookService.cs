@@ -43,6 +43,34 @@ namespace NAU_BOOKS.Web.Services
             .Limit(Math.Clamp(limit, 1, 48))
             .ToListAsync();
 
+        public async Task<(List<Book> Books, long TotalCount, int Page)>
+            GetNewArrivalsPageAsync(int page, int pageSize)
+        {
+            var filter = Builders<Book>.Filter.And(
+                Builders<Book>.Filter.Eq(book => book.IsActive, true),
+                Builders<Book>.Filter.Eq(book => book.IsNew, true));
+            var totalCount = await _books.CountDocumentsAsync(filter);
+            if (totalCount == 0)
+                return (new List<Book>(), 0, 1);
+
+            var boundedPageSize = Math.Clamp(pageSize, 1, 48);
+            var totalPages = (int)Math.Min(
+                Math.Ceiling(totalCount / (double)boundedPageSize),
+                int.MaxValue);
+            var selectedPage = Math.Clamp(page, 1, totalPages);
+            var skip = (int)Math.Min(
+                (long)(selectedPage - 1) * boundedPageSize,
+                int.MaxValue);
+            var books = await _books
+                .Find(filter)
+                .SortByDescending(book => book.CreatedAt)
+                .Skip(skip)
+                .Limit(boundedPageSize)
+                .ToListAsync();
+
+            return (books, totalCount, selectedPage);
+        }
+
         // 2. Lấy sách theo ID
         public async Task<Book?> GetByIdAsync(string id)
         {
@@ -169,6 +197,114 @@ namespace NAU_BOOKS.Web.Services
                 .ToListAsync();
         }
 
+        public async Task<(List<Book> Books, long TotalCount, int Page)> SearchCatalogAsync(
+            string keyword,
+            string? categoryId,
+            IReadOnlyCollection<string> matchingCategoryIds,
+            int page,
+            int pageSize)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+                return (new List<Book>(), 0, 1);
+
+            var validCategoryIds = matchingCategoryIds
+                .Where(id => ObjectId.TryParse(id, out _))
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+            var filters = new List<FilterDefinition<Book>>
+            {
+                Builders<Book>.Filter.Eq(book => book.IsActive, true)
+            };
+
+            if (!string.IsNullOrWhiteSpace(categoryId))
+            {
+                if (!ObjectId.TryParse(categoryId, out _))
+                    return (new List<Book>(), 0, 1);
+
+                filters.Add(Builders<Book>.Filter.Eq(book => book.Category, categoryId));
+            }
+
+            var regexPattern = VietnameseSearchPattern.Create(keyword);
+            var regex = new MongoDB.Bson.BsonRegularExpression(regexPattern, "i");
+            var searchFilters = new List<FilterDefinition<Book>>
+            {
+                Builders<Book>.Filter.Regex(book => book.Title, regex),
+                Builders<Book>.Filter.Regex(book => book.Author, regex),
+                Builders<Book>.Filter.Regex(book => book.Publisher, regex),
+                Builders<Book>.Filter.Regex(book => book.ISBN, regex)
+            };
+            if (validCategoryIds.Count > 0)
+            {
+                searchFilters.Add(
+                    Builders<Book>.Filter.In(book => book.Category, validCategoryIds));
+            }
+
+            filters.Add(Builders<Book>.Filter.Or(searchFilters));
+            var filter = Builders<Book>.Filter.And(filters);
+            var totalCount = await _books.CountDocumentsAsync(filter);
+            if (totalCount == 0)
+                return (new List<Book>(), 0, 1);
+
+            var titleMatch = RegexMatch("$title", regexPattern);
+            var authorMatch = RegexMatch("$author", regexPattern);
+            var categoryMatch = validCategoryIds.Count == 0
+                ? new MongoDB.Bson.BsonDocument("$eq", new MongoDB.Bson.BsonArray { 1, 0 })
+                : new MongoDB.Bson.BsonDocument(
+                    "$in",
+                    new MongoDB.Bson.BsonArray
+                    {
+                        "$category",
+                        new MongoDB.Bson.BsonArray(validCategoryIds)
+                    });
+            var priority = new MongoDB.Bson.BsonDocument(
+                "$switch",
+                new MongoDB.Bson.BsonDocument
+                {
+                    {
+                        "branches",
+                        new MongoDB.Bson.BsonArray
+                        {
+                            new MongoDB.Bson.BsonDocument
+                            {
+                                { "case", titleMatch },
+                                { "then", 0 }
+                            },
+                            new MongoDB.Bson.BsonDocument
+                            {
+                                { "case", authorMatch },
+                                { "then", 1 }
+                            },
+                            new MongoDB.Bson.BsonDocument
+                            {
+                                { "case", categoryMatch },
+                                { "then", 2 }
+                            }
+                        }
+                    },
+                    { "default", 3 }
+                });
+            var boundedPageSize = Math.Clamp(pageSize, 1, 50);
+            var totalPages = (int)Math.Ceiling(totalCount / (double)boundedPageSize);
+            var selectedPage = Math.Clamp(page, 1, totalPages);
+            var skip = (long)(selectedPage - 1) * boundedPageSize;
+            var books = await _books.Aggregate()
+                .Match(filter)
+                .AppendStage<Book>(
+                    new MongoDB.Bson.BsonDocument(
+                        "$addFields",
+                        new MongoDB.Bson.BsonDocument("__searchPriority", priority)))
+                .Sort(new MongoDB.Bson.BsonDocument
+                {
+                    { "__searchPriority", 1 },
+                    { "title", 1 }
+                })
+                .Skip(skip)
+                .Limit(boundedPageSize)
+                .ToListAsync();
+
+            return (books, totalCount, selectedPage);
+        }
+
         public async Task<List<Book>> GetByIdsAsync(IEnumerable<string> ids)
         {
             var validIds = ids
@@ -266,5 +402,22 @@ namespace NAU_BOOKS.Web.Services
                 Builders<Book>.Filter.Empty
             );
         }
+
+        private static MongoDB.Bson.BsonDocument RegexMatch(
+            string field,
+            string pattern) =>
+            new(
+                "$regexMatch",
+                new MongoDB.Bson.BsonDocument
+                {
+                    {
+                        "input",
+                        new MongoDB.Bson.BsonDocument(
+                            "$ifNull",
+                            new MongoDB.Bson.BsonArray { field, string.Empty })
+                    },
+                    { "regex", pattern },
+                    { "options", "i" }
+                });
     }
 }

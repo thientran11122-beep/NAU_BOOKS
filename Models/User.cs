@@ -38,6 +38,24 @@ namespace NAU_BOOKS.Web.Models
 
         public string AvatarUrl { get; set; } = string.Empty;
 
+        [BsonElement("membershipTierKey")]
+        public string MembershipTierKey { get; set; } = "bronze";
+
+        [BsonElement("membershipTierAchievedAtUtc")]
+        public DateTime? MembershipTierAchievedAtUtc { get; set; }
+
+        [BsonElement("membershipCompletedOrderCount")]
+        public int MembershipCompletedOrderCount { get; set; }
+
+        [BsonElement("membershipTierInitialized")]
+        public bool MembershipTierInitialized { get; set; }
+
+        [BsonElement("membershipCelebrationPending")]
+        public bool MembershipCelebrationPending { get; set; }
+
+        [BsonElement("membershipCelebrationTierKey")]
+        public string? MembershipCelebrationTierKey { get; set; }
+
         public List<CustomerAddress> Addresses { get; set; } = new();
 
         public InvoiceInformation? InvoiceInformation { get; set; }

@@ -15,6 +15,7 @@ namespace NAU_BOOKS.Web.Controllers
         private const int PageSize = 12;
         private readonly BookService _bookService;
         private readonly CategoryService _categoryService;
+        private readonly BestSellerService _bestSellerService;
         private readonly BookReviewService _bookReviewService;
         private readonly ILogger<BooksController> _logger;
         private readonly IStringLocalizer<SharedResource> _localizer;
@@ -22,12 +23,14 @@ namespace NAU_BOOKS.Web.Controllers
         public BooksController(
             BookService bookService,
             CategoryService categoryService,
+            BestSellerService bestSellerService,
             BookReviewService bookReviewService,
             ILogger<BooksController> logger,
             IStringLocalizer<SharedResource> localizer)
         {
             _bookService = bookService;
             _categoryService = categoryService;
+            _bestSellerService = bestSellerService;
             _bookReviewService = bookReviewService;
             _logger = logger;
             _localizer = localizer;
@@ -36,10 +39,14 @@ namespace NAU_BOOKS.Web.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(string? keyword, string? categoryId, int page = 1)
         {
-            page = Math.Max(1, page);
+            keyword = keyword?.Trim();
+            if (keyword?.Length > 100 || keyword?.Any(char.IsControl) == true)
+                return BadRequest(_localizer["SmartSearch.InvalidQuery"].Value);
+
+            page = Math.Clamp(page, 1, 100000);
             var model = new BookCatalogViewModel
             {
-                Keyword = keyword?.Trim(),
+                Keyword = keyword,
                 CategoryId = categoryId,
                 Page = page,
                 PageSize = PageSize
@@ -48,39 +55,233 @@ namespace NAU_BOOKS.Web.Controllers
             try
             {
                 var categories = await _categoryService.GetActiveAsync();
-                var books = await _bookService.GetActiveAsync();
-                PopulateCategoryNames(books, categories);
-
-                if (!string.IsNullOrWhiteSpace(categoryId))
-                    books = books.Where(book => book.Category == categoryId).ToList();
-
                 if (!string.IsNullOrWhiteSpace(model.Keyword))
                 {
-                    books = books.Where(book =>
-                        book.Title.Contains(model.Keyword, StringComparison.CurrentCultureIgnoreCase) ||
-                        book.Author.Contains(model.Keyword, StringComparison.CurrentCultureIgnoreCase) ||
-                        book.CategoryName.Contains(model.Keyword, StringComparison.CurrentCultureIgnoreCase))
+                    var matchingCategories = await _categoryService.SearchActiveAsync(
+                        model.Keyword,
+                        100);
+                    var searchResult = await _bookService.SearchCatalogAsync(
+                        model.Keyword,
+                        categoryId,
+                        matchingCategories
+                            .Select(category => category.Id)
+                            .OfType<string>()
+                            .ToList(),
+                        model.Page,
+                        PageSize);
+
+                    PopulateCategoryNames(searchResult.Books, categories);
+                    model.Books = searchResult.Books;
+                    model.Page = searchResult.Page;
+                    model.TotalItems = (int)Math.Min(searchResult.TotalCount, int.MaxValue);
+                }
+                else
+                {
+                    var books = await _bookService.GetActiveAsync();
+                    PopulateCategoryNames(books, categories);
+
+                    if (!string.IsNullOrWhiteSpace(categoryId))
+                        books = books.Where(book => book.Category == categoryId).ToList();
+
+                    model.TotalItems = books.Count;
+                    model.Books = books
+                        .Skip((model.Page - 1) * PageSize)
+                        .Take(PageSize)
                         .ToList();
                 }
 
                 model.Categories = categories;
-                model.TotalItems = books.Count;
                 model.TotalPages = (int)Math.Ceiling(model.TotalItems / (double)PageSize);
                 if (model.TotalPages > 0 && model.Page > model.TotalPages)
                     model.Page = model.TotalPages;
-
-                model.Books = books
-                    .Skip((model.Page - 1) * PageSize)
-                    .Take(PageSize)
-                    .ToList();
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Không thể tải danh sách sách phía khách hàng.");
-                ViewData["CatalogError"] = _localizer["Books.CatalogError"];
+                ViewData["CatalogError"] = _localizer["Books.CatalogError"].Value;
             }
 
             return View(model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Categories()
+        {
+            try
+            {
+                return View(await _categoryService.GetActiveAsync());
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Không thể tải danh sách danh mục sách.");
+                Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+                ViewData["CatalogError"] = _localizer["Books.CatalogError"].Value;
+                return View(new List<Category>());
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> NewArrivals(int page = 1)
+        {
+            page = Math.Clamp(page, 1, 100000);
+            var model = new BookCatalogViewModel
+            {
+                PageTitle = _localizer["Sidebar.NewBooks"].Value,
+                Page = page,
+                PageSize = PageSize
+            };
+
+            try
+            {
+                var result = await _bookService.GetNewArrivalsPageAsync(page, PageSize);
+                var categories = await _categoryService.GetActiveAsync();
+                PopulateCategoryNames(result.Books, categories);
+
+                model.Books = result.Books;
+                model.Page = result.Page;
+                model.Categories = categories;
+                model.TotalItems = (int)Math.Min(result.TotalCount, int.MaxValue);
+                model.TotalPages = (int)Math.Ceiling(
+                    result.TotalCount / (double)PageSize);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Không thể tải trang sách mới phát hành.");
+                Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+                ViewData["CatalogError"] = _localizer["Books.CatalogError"].Value;
+            }
+
+            return View("Collection", model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> BestSellers(int page = 1)
+        {
+            page = Math.Clamp(page, 1, 100000);
+            var model = new BookCatalogViewModel
+            {
+                PageTitle = _localizer["Sidebar.BestSellers"].Value,
+                Page = page,
+                PageSize = PageSize
+            };
+
+            try
+            {
+                var result = await _bestSellerService.GetPublicPageAsync(page, PageSize);
+                var categories = await _categoryService.GetActiveAsync();
+                var books = result.Books
+                    .Select(item => item.Book)
+                    .ToList();
+                PopulateCategoryNames(books, categories);
+
+                model.Books = books;
+                model.Categories = categories;
+                model.Page = result.Page;
+                model.TotalItems = result.TotalCount;
+                model.TotalPages = (int)Math.Ceiling(
+                    result.TotalCount / (double)PageSize);
+                model.DeliveredSalesByBook = result.Books
+                    .Where(item => !string.IsNullOrWhiteSpace(item.Book.Id))
+                    .ToDictionary(
+                        item => item.Book.Id!,
+                        item => item.SoldCount,
+                        StringComparer.Ordinal);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Không thể tải trang sách bán chạy.");
+                Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+                ViewData["CatalogError"] = _localizer["Books.CatalogError"].Value;
+            }
+
+            return View("Collection", model);
+        }
+
+        [HttpGet]
+        [ResponseCache(
+            NoStore = true,
+            Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> Suggestions(string? q)
+        {
+            var keyword = q?.Trim() ?? string.Empty;
+            if (keyword.Length > 100 || keyword.Any(char.IsControl))
+            {
+                return BadRequest(new
+                {
+                    error = _localizer["SmartSearch.InvalidQuery"].Value
+                });
+            }
+
+            try
+            {
+                var hotCategories = await _categoryService.GetSuggestionCategoriesAsync();
+                var matchingCategories = string.IsNullOrWhiteSpace(keyword)
+                    ? hotCategories
+                    : await _categoryService.SearchActiveAsync(keyword, 100);
+
+                List<Book> books;
+                List<Book> popularBooks = new();
+                List<Book> newBooks = new();
+                long totalResults = 0;
+
+                if (string.IsNullOrWhiteSpace(keyword))
+                {
+                    popularBooks = (await _bookService.GetBestSellersAsync(4))
+                        .Where(IsSuggestionBook)
+                        .ToList();
+                    newBooks = (await _bookService.GetNewArrivalsAsync(4))
+                        .Where(IsSuggestionBook)
+                        .ToList();
+                    books = new List<Book>();
+                }
+                else
+                {
+                    var searchResult = await _bookService.SearchCatalogAsync(
+                        keyword,
+                        categoryId: null,
+                        matchingCategoryIds: matchingCategories
+                            .Select(category => category.Id)
+                            .OfType<string>()
+                            .ToList(),
+                        page: 1,
+                        pageSize: 8);
+                    books = searchResult.Books;
+                    totalResults = searchResult.TotalCount;
+                }
+
+                return Json(new
+                {
+                    books = books.Select(CreateBookSuggestion),
+                    categories = matchingCategories
+                        .Take(6)
+                        .Select(category => new
+                        {
+                            name = category.Name,
+                            url = Url.Action(
+                                nameof(Index),
+                                "Books",
+                                new { categoryId = category.Id })
+                        }),
+                    hotKeywords = hotCategories.Select(category => new
+                    {
+                        text = category.Name,
+                        url = Url.Action(
+                            nameof(Index),
+                            "Books",
+                            new { keyword = category.Name })
+                    }),
+                    popularBooks = popularBooks.Select(CreateBookSuggestion),
+                    newBooks = newBooks.Select(CreateBookSuggestion),
+                    totalResults
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Không thể tải gợi ý tìm kiếm sách.");
+                return StatusCode(
+                    StatusCodes.Status503ServiceUnavailable,
+                    new { error = _localizer["SmartSearch.RequestError"].Value });
+            }
         }
 
         [HttpGet]
@@ -271,6 +472,25 @@ namespace NAU_BOOKS.Web.Controllers
                 .Where(line => line.Length > 0)
                 .ToList();
         }
+
+        private object CreateBookSuggestion(Book book) => new
+        {
+            id = book.Id,
+            title = book.Title,
+            author = book.Author,
+            imageUrl = string.IsNullOrWhiteSpace(book.ImageUrl)
+                ? Url.Content("~/assets/naubooks-logo.png")
+                : book.ImageUrl,
+            price = book.Price,
+            originalPrice = book.OriginalPrice,
+            url = Url.Action(nameof(Details), "Books", new { id = book.Id })
+        };
+
+        private static bool IsSuggestionBook(Book book) =>
+            book.IsActive &&
+            !string.IsNullOrWhiteSpace(book.Id) &&
+            !string.IsNullOrWhiteSpace(book.Title) &&
+            book.Price > 0;
 
         private IActionResult BookNotFound()
         {

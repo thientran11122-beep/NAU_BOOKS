@@ -1,0 +1,138 @@
+@model IReadOnlyList<NAU_BOOKS.Web.Areas.Admin.Models.VoucherAdminListEntry>
+@{
+    ViewData["Title"] = "Mã giảm giá";
+    var status = ViewBag.SelectedStatus as string ?? string.Empty;
+}
+
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Quản lý mã giảm giá</h1>
+        <p class="text-muted mb-0">Tạo chương trình, kiểm soát lượt dùng và theo dõi tiền giảm trên đơn hàng.</p>
+    </div>
+    <a asp-area="Admin" asp-controller="Vouchers" asp-action="Create" class="btn btn-danger">
+        <i class="bi bi-plus-lg me-1"></i> Tạo mã giảm giá
+    </a>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<form asp-area="Admin" asp-controller="Vouchers" asp-action="Index"
+      method="get" class="admin-card p-3 mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-6">
+            <label for="keyword" class="form-label">Tìm theo mã hoặc tên chương trình</label>
+            <input id="keyword" name="keyword" value="@ViewBag.Keyword"
+                   class="form-control" maxlength="100" />
+        </div>
+        <div class="col-md-4">
+            <label for="status" class="form-label">Trạng thái</label>
+            <select id="status" name="status" class="form-select">
+                <option value="">Tất cả</option>
+                <option value="Active" selected="@(status == "Active")">Đang diễn ra</option>
+                <option value="Upcoming" selected="@(status == "Upcoming")">Sắp diễn ra</option>
+                <option value="Expired" selected="@(status == "Expired")">Đã hết hạn</option>
+                <option value="Exhausted" selected="@(status == "Exhausted")">Hết lượt</option>
+                <option value="Disabled" selected="@(status == "Disabled")">Đã tắt</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-outline-danger">
+                <i class="bi bi-search me-1"></i> Lọc
+            </button>
+        </div>
+    </div>
+</form>
+
+<div class="admin-card p-0 overflow-hidden">
+    @if (Model.Count == 0)
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-ticket-perforated display-5 text-muted"></i>
+            <h2 class="h5 mt-3">Chưa có mã giảm giá</h2>
+            <p class="text-muted mb-0">Tạo voucher để hiển thị trong kho mã NAU BOOKS.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã / chương trình</th>
+                        <th>Giá trị</th>
+                        <th>Thời gian</th>
+                        <th>Lượt dùng</th>
+                        <th>Tổng tiền giảm</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var entry in Model)
+                    {
+                        var voucher = entry.Voucher;
+                        var now = DateTime.UtcNow;
+                        var currentStatus = !voucher.IsActive
+                            ? "Đã tắt"
+                            : voucher.UsageLimit.HasValue && voucher.UsedCount >= voucher.UsageLimit
+                                ? "Hết lượt"
+                                : voucher.EndsAtUtc <= now
+                                    ? "Đã hết hạn"
+                                    : voucher.StartsAtUtc > now
+                                        ? "Sắp diễn ra"
+                                        : "Đang diễn ra";
+                        var discount = voucher.DiscountType is "Percentage" or "Percent"
+                            ? $"Giảm {voucher.DiscountValue:0.##}%"
+                            : $"Giảm {voucher.DiscountValue:N0} đ";
+
+                        <tr>
+                            <td>
+                                <strong class="text-danger">@voucher.Code</strong>
+                                <div>@voucher.Name</div>
+                                <small class="text-muted">@(voucher.IsPublic ? "Công khai" : "Riêng tư")</small>
+                            </td>
+                            <td>@discount</td>
+                            <td>
+                                <div>@voucher.StartsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</div>
+                                <small class="text-muted">đến @voucher.EndsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</small>
+                            </td>
+                            <td>@voucher.UsedCount / @(voucher.UsageLimit?.ToString() ?? "∞")</td>
+                            <td>@entry.TotalDiscountAmount.ToString("N0") đ</td>
+                            <td><span class="badge @(currentStatus == "Đang diễn ra" ? "text-bg-success" : currentStatus == "Sắp diễn ra" ? "text-bg-warning" : "text-bg-secondary")">@currentStatus</span></td>
+                            <td>
+                                <div class="d-flex flex-wrap justify-content-end gap-1">
+                                    <a asp-area="Admin" asp-controller="Vouchers" asp-action="Details"
+                                       asp-route-id="@voucher.Id" class="btn btn-sm btn-outline-secondary">Chi tiết</a>
+                                    <a asp-area="Admin" asp-controller="Vouchers" asp-action="Edit"
+                                       asp-route-id="@voucher.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                                    <form asp-area="Admin" asp-controller="Vouchers"
+                                          asp-action="ToggleStatus" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@voucher.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-warning">
+                                            @(voucher.IsActive ? "Tắt" : "Bật")
+                                        </button>
+                                    </form>
+                                    <form asp-area="Admin" asp-controller="Vouchers"
+                                          asp-action="Delete" method="post"
+                                          onsubmit="return confirm('Xóa hoặc vô hiệu hóa mã này?')">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@voucher.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,13 +1,18 @@
 ﻿@using System.Security.Claims
 @using System.Globalization
 @inject NAU_BOOKS.Web.Services.CartService CartService
+@inject NAU_BOOKS.Web.Services.AccountService AccountService
 @inject NAU_BOOKS.Web.Services.SiteSettingsService SiteSettingsService
 @inject NAU_BOOKS.Web.Services.NotificationService NotificationService
+@inject NAU_BOOKS.Web.Services.MembershipService MembershipService
 
 @{
     var cartCount = 0;
     var unreadNotificationCount = 0;
     var latestNotifications = new List<NAU_BOOKS.Web.Models.Notification>();
+    NAU_BOOKS.Web.Models.User? currentAccount = null;
+    NAU_BOOKS.Web.Models.MembershipTier? currentMembershipTier = null;
+    var currentAccountName = User.Identity?.Name ?? T["Common.Customer"].Value;
     var siteSettings = await SiteSettingsService.GetAsync();
     var siteName = string.IsNullOrWhiteSpace(siteSettings?.WebsiteName)
         ? "NAU BOOKS"
@@ -15,13 +20,15 @@
     var siteSlogan = string.IsNullOrWhiteSpace(siteSettings?.Slogan)
         ? T["Footer.Tagline"].Value
         : siteSettings.Slogan;
+    var vietnamNow = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7));
+    var isChristmasSeason = vietnamNow.Month == 12;
     var cultureName = CultureInfo.CurrentUICulture.Name;
     var languageOptions = new[]
     {
-        (Culture: "vi-VN", Label: T["Language.Vietnamese"].Value, Flag: "🇻🇳", Short: "VI"),
-        (Culture: "en-US", Label: T["Language.English"].Value, Flag: "🇺🇸", Short: "EN"),
-        (Culture: "zh-CN", Label: T["Language.Chinese"].Value, Flag: "🇨🇳", Short: "中文"),
-        (Culture: "ko-KR", Label: T["Language.Korean"].Value, Flag: "🇰🇷", Short: "KO")
+        (Culture: "vi-VN", Label: T["Language.Vietnamese"].Value, Flag: "🇻🇳"),
+        (Culture: "en-US", Label: T["Language.English"].Value, Flag: "🇺🇸"),
+        (Culture: "zh-CN", Label: T["Language.Chinese"].Value, Flag: "🇨🇳"),
+        (Culture: "ko-KR", Label: T["Language.Korean"].Value, Flag: "🇰🇷")
     };
     var currentLanguage = languageOptions.FirstOrDefault(
         option => string.Equals(option.Culture, cultureName, StringComparison.OrdinalIgnoreCase));
@@ -37,6 +44,15 @@
         if (!string.IsNullOrWhiteSpace(currentUserId) &&
             MongoDB.Bson.ObjectId.TryParse(currentUserId, out _))
         {
+            currentAccount = await AccountService.GetByIdAsync(currentUserId);
+            if (!string.IsNullOrWhiteSpace(currentAccount?.FullName))
+                currentAccountName = currentAccount.FullName;
+            if (currentAccount?.Role == "Customer")
+            {
+                currentMembershipTier = await MembershipService.GetTierByKeyAsync(
+                    currentAccount.MembershipTierKey);
+            }
+
             cartCount = await CartService.GetItemCountAsync(currentUserId);
             latestNotifications = await NotificationService.GetLatestAsync(
                 currentUserId,
@@ -86,7 +102,15 @@
           asp-append-version="true" />
 
     <link rel="stylesheet"
+          href="~/css/information.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
           href="~/css/account.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/membership.css"
           asp-append-version="true" />
 
     <link rel="stylesheet"
@@ -94,6 +118,10 @@
           asp-append-version="true" />
 
     @await RenderSectionAsync("Styles", required: false)
+
+    <link rel="stylesheet"
+          href="~/css/page-transitions.css"
+          asp-append-version="true" />
 
     <!-- CSS MODAL TÀI KHOẢN -->
     <style>
@@ -320,6 +348,9 @@
 </head>
 
 <body>
+    <div class="nau-page-loading" data-page-loading aria-hidden="true">
+        <span></span>
+    </div>
 
     <!-- TOP PROMOTION BANNER -->
     <div class="top-promotion-banner">
@@ -334,7 +365,7 @@
     </div>
 
     <!-- MAIN HEADER -->
-    <header class="store-header">
+    <header class="store-header @(isChristmasSeason ? "store-header--christmas" : null)">
 
         <div class="store-header-inner">
 
@@ -361,6 +392,8 @@
                     type="button"
                     data-bs-toggle="offcanvas"
                     data-bs-target="#categorySidebar"
+                    aria-controls="categorySidebar"
+                    aria-expanded="false"
                     aria-label="@T["Header.CategoryMenu"]">
 
                 <i class="bi bi-list"></i>
@@ -370,16 +403,45 @@
             <form class="store-search"
                   asp-controller="Books"
                   asp-action="Index"
-                  method="get">
+                  method="get"
+                  autocomplete="off"
+                  data-suggestions-url="@Url.Action("Suggestions", "Books")"
+                  data-searching-text="@T["SmartSearch.Searching"]"
+                  data-search-results-text="@T["SmartSearch.SearchResults"]"
+                  data-no-results-text="@T["SmartSearch.NoResults"]"
+                  data-request-error-text="@T["SmartSearch.RequestError"]"
+                  data-history-text="@T["SmartSearch.History"]"
+                  data-clear-history-text="@T["SmartSearch.ClearHistory"]"
+                  data-remove-history-text="@T["SmartSearch.RemoveHistory"]"
+                  data-hot-keywords-text="@T["SmartSearch.HotKeywords"]"
+                  data-categories-text="@T["SmartSearch.Categories"]"
+                  data-popular-books-text="@T["SmartSearch.PopularBooks"]"
+                  data-new-books-text="@T["SmartSearch.NewBooks"]"
+                  data-suggestions-label="@T["SmartSearch.Suggestions"]">
 
                 <input type="search"
+                       id="storeSearchInput"
                        name="keyword"
+                       maxlength="100"
+                       autocomplete="off"
+                       aria-autocomplete="list"
+                       aria-controls="storeSearchSuggestions"
+                       aria-expanded="false"
                        placeholder="@T["Header.SearchPlaceholder"]"
                        aria-label="@T["Header.SearchBooks"]" />
 
                 <button type="submit" aria-label="@T["Header.SearchBooks"]">
                     <i class="bi bi-search"></i>
                 </button>
+
+                <div id="storeSearchSuggestions"
+                     class="store-search-suggestions"
+                     role="region"
+                     aria-label="@T["SmartSearch.Suggestions"]"
+                     hidden>
+                    <div class="store-search-status" role="status" aria-live="polite"></div>
+                    <div class="store-search-content"></div>
+                </div>
             </form>
 
             <!-- HEADER ACTIONS -->
@@ -487,18 +549,43 @@
                                 data-bs-toggle="dropdown"
                                 aria-expanded="false">
 
-                            <i class="bi bi-person nau-header-account-icon"></i>
+                            <span class="nau-header-account-avatar" aria-hidden="true">
+                                <i class="bi bi-person-fill"></i>
+                                @if (!string.IsNullOrWhiteSpace(currentAccount?.AvatarUrl))
+                                {
+                                    <img src="@currentAccount.AvatarUrl" alt=""
+                                         data-user-avatar />
+                                }
+                            </span>
 
                             <span class="nau-header-account-name">
-                                @User.Identity.Name
+                                @currentAccountName
                             </span>
                         </button>
 
                         <ul class="dropdown-menu dropdown-menu-end nau-header-account-menu">
 
                             <li class="nau-account-menu-user">
-                                <strong>@User.Identity.Name</strong>
-                                <small>@T["Header.Member"]</small>
+                                <span class="nau-account-menu-user-avatar" aria-hidden="true">
+                                    <i class="bi bi-person-fill"></i>
+                                    @if (!string.IsNullOrWhiteSpace(currentAccount?.AvatarUrl))
+                                    {
+                                        <img src="@currentAccount.AvatarUrl" alt=""
+                                             data-user-avatar />
+                                    }
+                                </span>
+                                <strong>@currentAccountName</strong>
+                                @if (currentMembershipTier != null)
+                                {
+                                    <small class="nau-header-membership">
+                                        <img src="@currentMembershipTier.BadgeImage" alt="" />
+                                        @currentMembershipTier.Name
+                                    </small>
+                                }
+                                else
+                                {
+                                    <small>@T["Header.Member"]</small>
+                                }
                             </li>
 
                             <li>
@@ -584,7 +671,6 @@
                                 aria-label="@T["Language.Select"]"
                                 title="@T["Language.Select"]">
                             <span class="language-flag" aria-hidden="true">@currentLanguage.Flag</span>
-                            <span class="language-short">@currentLanguage.Short</span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end language-menu">
                             @foreach (var language in languageOptions)
@@ -619,104 +705,25 @@
     <!-- CATEGORY SIDEBAR -->
     <div class="offcanvas offcanvas-start"
          tabindex="-1"
-         id="categorySidebar">
+         id="categorySidebar"
+         aria-labelledby="categorySidebarLabel">
 
         <div class="offcanvas-header">
 
-            <h5>
+            <h5 id="categorySidebarLabel">
                 <i class="bi bi-book-half"></i>
                 @T["Header.CategoryMenu"]
             </h5>
 
             <button type="button"
                     class="btn-close"
-                    data-bs-dismiss="offcanvas">
+                    data-bs-dismiss="offcanvas"
+                    aria-label="@T["Common.Close"]">
             </button>
         </div>
 
         <div class="offcanvas-body">
-
-            <a asp-controller="Home"
-               asp-action="Index"
-               asp-fragment="danh-muc"
-               class="sidebar-category">
-
-                <i class="bi bi-grid"></i>
-                @T["Sidebar.AllCategories"]
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Index"
-               asp-fragment="sach-van-hoc"
-               class="sidebar-category">
-
-                <i class="bi bi-journal-bookmark"></i>
-                @T["Sidebar.Literature"]
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Index"
-               asp-fragment="sach-kinh-te"
-               class="sidebar-category">
-
-                <i class="bi bi-graph-up"></i>
-                @T["Sidebar.Business"]
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Index"
-               asp-fragment="sach-ky-nang"
-               class="sidebar-category">
-
-                <i class="bi bi-lightbulb"></i>
-                @T["Sidebar.LifeSkills"]
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Index"
-               asp-fragment="sach-thieu-nhi"
-               class="sidebar-category">
-
-                <i class="bi bi-balloon"></i>
-                @T["Sidebar.Children"]
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Index"
-               asp-fragment="sach-cong-nghe"
-               class="sidebar-category">
-
-                <i class="bi bi-cpu"></i>
-                @T["Sidebar.Technology"]
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Index"
-               asp-fragment="sach-giao-duc"
-               class="sidebar-category">
-
-                <i class="bi bi-mortarboard"></i>
-                @T["Sidebar.Education"]
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Index"
-               asp-fragment="sach-moi"
-               class="sidebar-category">
-
-                <i class="bi bi-stars"></i>
-                @T["Sidebar.NewBooks"]
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Index"
-               asp-fragment="sach-ban-chay"
-               class="sidebar-category">
-
-                <i class="bi bi-fire"></i>
-                @T["Sidebar.BestSellers"]
-            </a>
-
+            @await Component.InvokeAsync("CategorySidebar")
         </div>
     </div>
 
@@ -1003,7 +1010,7 @@
     </div>
 
     <!-- MAIN CONTENT -->
-    <main class="store-main">
+    <main class="store-main nau-page-content">
         @RenderBody()
     </main>
 
@@ -1038,19 +1045,19 @@
 
                     <h5>@T["Footer.About"]</h5>
 
-                    <a href="#">@T["Footer.Introduction"]</a>
-                    <a href="#">@T["Footer.Contact"]</a>
-                    <a href="#">@T["Footer.News"]</a>
+                    <a href="/gioi-thieu">@T["Footer.Introduction"]</a>
+                    <a href="/lien-he">@T["Footer.Contact"]</a>
+                    <a href="/tin-tuc">@T["Footer.News"]</a>
                 </div>
 
                 <div class="col-md-3">
 
                     <h5>@T["Footer.CustomerSupport"]</h5>
 
-                    <a href="#">@T["Footer.PurchaseGuide"]</a>
-                    <a href="#">@T["Footer.ShippingPolicy"]</a>
-                    <a href="#">@T["Footer.ReturnPolicy"]</a>
-                    <a href="#">@T["Footer.PrivacyPolicy"]</a>
+                    <a href="/huong-dan-mua-hang">@T["Footer.PurchaseGuide"]</a>
+                    <a href="/chinh-sach-van-chuyen">@T["Footer.ShippingPolicy"]</a>
+                    <a href="/chinh-sach-doi-tra">@T["Footer.ReturnPolicy"]</a>
+                    <a href="/chinh-sach-bao-mat">@T["Footer.PrivacyPolicy"]</a>
                 </div>
 
                 <div class="col-md-3">
@@ -1122,8 +1129,19 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="~/js/site.js" asp-append-version="true"></script>
-
+    <script src="~/js/page-transitions.js" asp-append-version="true"></script>
     <script>
+        document.addEventListener("error", function (event) {
+            if (event.target instanceof HTMLImageElement &&
+                event.target.hasAttribute("data-user-avatar")) {
+                event.target.style.display = "none";
+            }
+        }, true);
+        document.querySelectorAll("img[data-user-avatar]").forEach(function (image) {
+            if (image.complete && image.naturalWidth === 0)
+                image.style.display = "none";
+        });
+
         function switchAccountTab(tabId) {
             const tabButton = document.getElementById(tabId);
 

@@ -11,6 +11,11 @@ namespace NAU_BOOKS.Web.Models
         [BsonRepresentation(BsonType.ObjectId)]
         public string BookId { get; set; } = string.Empty;
 
+        [BsonElement("categoryId")]
+        [BsonRepresentation(BsonType.ObjectId)]
+        [BsonIgnoreIfNull]
+        public string? CategoryId { get; set; }
+
         [BsonElement("book")]
         [BsonRepresentation(BsonType.ObjectId)]
         [BsonIgnoreIfNull]

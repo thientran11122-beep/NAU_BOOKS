@@ -1,7 +1,24 @@
+@using System.Security.Claims
+@inject NAU_BOOKS.Web.Services.AccountService AccountService
+@inject NAU_BOOKS.Web.Services.MembershipService MembershipService
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    var accountName = ViewBag.AccountName as string ?? User.Identity?.Name ?? T["Common.Customer"].Value;
-    var avatarUrl = ViewBag.AccountAvatarUrl as string;
+}
+@{
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var currentAccount = !string.IsNullOrWhiteSpace(userId) &&
+                         MongoDB.Bson.ObjectId.TryParse(userId, out _)
+        ? await AccountService.GetByIdAsync(userId)
+        : null;
+    var accountName = currentAccount?.FullName ??
+                      ViewBag.AccountName as string ??
+                      User.Identity?.Name ??
+                      T["Common.Customer"].Value;
+    var avatarUrl = currentAccount?.AvatarUrl ??
+                    ViewBag.AccountAvatarUrl as string;
+    var membershipTier = currentAccount?.Role != "Customer"
+        ? null
+        : await MembershipService.GetTierByKeyAsync(currentAccount.MembershipTierKey);
     var active = ViewBag.ActiveAccountSection as string ?? string.Empty;
 }
 
@@ -15,17 +32,24 @@
         <aside class="nau-account-sidebar">
             <div class="nau-member-card">
                 <div class="nau-avatar">
+                    <i class="bi bi-person-fill" aria-hidden="true"></i>
                     @if (!string.IsNullOrWhiteSpace(avatarUrl))
                     {
-                        <img src="@avatarUrl" alt="@T["Account.Avatar"]" />
-                    }
-                    else
-                    {
-                        <i class="bi bi-person-fill"></i>
+                        <img src="@avatarUrl" alt="" data-user-avatar />
                     }
                 </div>
                 <h3>@accountName</h3>
-                <span class="nau-member-badge">@T["Account.Member"]</span>
+                @if (membershipTier != null)
+                {
+                    <span class="nau-member-badge nau-tier-badge">
+                        <img src="@membershipTier.BadgeImage" alt="" />
+                        @membershipTier.Name
+                    </span>
+                }
+                else
+                {
+                    <span class="nau-member-badge">@T["Account.Member"]</span>
+                }
                 <p>@T["Account.WelcomeBack"]</p>
             </div>
 

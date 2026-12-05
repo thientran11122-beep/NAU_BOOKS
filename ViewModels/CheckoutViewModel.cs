@@ -30,10 +30,21 @@ namespace NAU_BOOKS.Web.ViewModels
         [Required(ErrorMessage = "Validation.Required")]
         public string PaymentMethod { get; set; } = "COD";
 
+        public string? VoucherCode { get; set; }
+
+        public decimal VoucherDiscount { get; set; }
+
+        public decimal ShippingFee { get; set; }
+
+        public string? VoucherMessage { get; set; }
+
         // Dữ liệu chỉ dùng để hiển thị, không nhận giá từ trình duyệt
         public List<CartLineViewModel> Items { get; set; } = new();
 
-        public decimal TotalAmount => Items.Sum(x => x.Subtotal);
+        public decimal Subtotal => Items.Sum(x => x.Subtotal);
+
+        public decimal TotalAmount =>
+            Math.Max(0, Subtotal + ShippingFee - VoucherDiscount);
         public int TotalQuantity => Items.Sum(x => x.Quantity);
     }
 }

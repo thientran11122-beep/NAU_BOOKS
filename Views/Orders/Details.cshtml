@@ -445,6 +445,19 @@
                 </div>
 
                 <div class="order-total-row">
+                    <span>Phí vận chuyển</span>
+                    <strong>@Model.ShippingAmount.ToString("N0") đ</strong>
+                </div>
+
+                @if (Model.VoucherDiscountAmount > 0)
+                {
+                    <div class="order-total-row">
+                        <span>Mã giảm giá (@Model.VoucherCode)</span>
+                        <strong class="text-success">−@Model.VoucherDiscountAmount.ToString("N0") đ</strong>
+                    </div>
+                }
+
+                <div class="order-total-row">
                     <span>@T["Checkout.PaymentMethod"]</span>
                     <strong>
                         @(Model.PaymentMethod == "COD"
@@ -455,7 +468,7 @@
 
                 <div class="order-total-row">
                     <span>@T["Orders.PaymentStatus"]</span>
-                    <strong>@Model.PaymentStatus</strong>
+                    <strong>@NAU_BOOKS.Web.Services.OrderPaymentService.GetEffectiveStatus(Model)</strong>
                 </div>
 
                 <div class="order-total-row border-0 pt-3">
@@ -494,6 +507,8 @@
             }
         </div>
 
+        <partial name="_OrderPaymentInstructions" model="Model" />
+
         <!-- NÚT ĐIỀU HƯỚNG -->
         <div class="d-flex flex-wrap gap-2 justify-content-between">
             <a asp-controller="Orders"
@@ -510,7 +525,9 @@
                 @T["Cart.ContinueShopping"]
             </a>
             @if (Model.Status == "Chờ xác nhận" &&
-                 string.Equals(Model.PaymentStatus, "Chưa thanh toán", StringComparison.OrdinalIgnoreCase))
+                 (Model.PaymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Unpaid ||
+                  Model.PaymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Pending ||
+                  Model.PaymentStatus == NAU_BOOKS.Web.Models.PaymentStatuses.Expired))
             {
                 <form asp-controller="Orders" asp-action="Cancel" method="post"
                       onsubmit="return confirm('@T["Orders.ConfirmCancel"]');">

@@ -156,6 +156,39 @@
                     <div class="card-body p-4">
                         <h2 class="h5 fw-bold mb-4">@T["Cart.OrderSummary"]</h2>
 
+                        <section class="mb-4 p-3 border rounded-3 bg-light"
+                                 data-voucher-panel
+                                 data-apply-url="@Url.Action("ApplyVoucher", "Cart")"
+                                 data-remove-url="@Url.Action("RemoveVoucher", "Cart")">
+                            <h3 class="h6 fw-bold">Bạn có mã giảm giá?</h3>
+                            <form method="post" data-voucher-form>
+                                @Html.AntiForgeryToken()
+                                <div class="input-group">
+                                    <input name="code" value="@Model.VoucherCode"
+                                           class="form-control text-uppercase"
+                                           maxlength="50" placeholder="Nhập mã giảm giá"
+                                           autocomplete="off" />
+                                    <button type="submit" class="btn btn-outline-danger">Áp dụng</button>
+                                </div>
+                            </form>
+                            <div class="d-flex justify-content-between align-items-center gap-2 mt-2">
+                                <span class="small text-muted" data-voucher-current>
+                                    @(string.IsNullOrWhiteSpace(Model.VoucherCode)
+                                        ? "Chưa áp dụng mã"
+                                        : $"Đang áp dụng: {Model.VoucherCode}")
+                                </span>
+                                <button type="button" class="btn btn-sm btn-link text-danger p-0"
+                                        data-voucher-remove
+                                        @(string.IsNullOrWhiteSpace(Model.VoucherCode) ? "disabled" : null)>
+                                    Xóa mã
+                                </button>
+                            </div>
+                            <div class="small mt-2 @(string.IsNullOrWhiteSpace(Model.VoucherMessage) ? "text-muted" : Model.VoucherDiscount > 0 ? "text-success" : "text-danger")"
+                                 data-voucher-message aria-live="polite">
+                                @Model.VoucherMessage
+                            </div>
+                        </section>
+
                         <div class="d-flex justify-content-between mb-3">
                             <span class="text-muted">@T["Cart.TotalQuantity"]</span>
                             <strong>@T["Common.ProductCount", Model.TotalQuantity]</strong>
@@ -163,7 +196,18 @@
 
                         <div class="d-flex justify-content-between mb-3">
                             <span class="text-muted">@T["Cart.Subtotal"]</span>
-                            <strong>@Model.TotalPrice.ToString("N0") đ</strong>
+                            <strong data-voucher-subtotal>@Model.TotalPrice.ToString("N0") đ</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Phí vận chuyển</span>
+                            <strong data-voucher-shipping>@Model.ShippingFee.ToString("N0") đ</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3 @(Model.VoucherDiscount > 0 ? "" : "d-none")"
+                             data-voucher-discount-row>
+                            <span class="text-muted">Mã giảm giá</span>
+                            <strong class="text-success" data-voucher-discount>−@Model.VoucherDiscount.ToString("N0") đ</strong>
                         </div>
 
                         <hr />
@@ -171,7 +215,7 @@
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <span class="fw-bold">@T["Cart.Total"]</span>
                             <span class="h4 fw-bold text-danger mb-0">
-                                @Model.TotalPrice.ToString("N0") đ
+                                <span data-voucher-total>@Model.FinalAmount.ToString("N0") đ</span>
                             </span>
                         </div>
 
@@ -189,5 +233,9 @@
                 </div>
             </div>
         </div>
+    }
+
+    @section Scripts {
+        <script src="~/js/voucher-apply.js" asp-append-version="true"></script>
     }
 </section>

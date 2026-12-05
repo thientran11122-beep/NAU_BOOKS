@@ -1,0 +1,219 @@
+@model ChristmasWheelProgramEditViewModel
+@using NAU_BOOKS.Web.ViewModels
+
+@{
+    var editing = !string.IsNullOrWhiteSpace(Model.Id);
+    var action = editing ? "Edit" : "Create";
+    var activeProbability = Model.Prizes
+        .Where(prize => prize.IsActive)
+        .Sum(prize => prize.ProbabilityPercent);
+}
+
+<section class="wheel-admin-page">
+    <header class="wheel-admin-heading">
+        <div>
+            <h1><i class="bi bi-gift-fill"></i> @(editing ? "Cấu hình chương trình" : "Tạo chương trình vòng quay")</h1>
+            <p>Nhập thời gian theo giờ Việt Nam (UTC+7). Chương trình chưa tự tạo phần thưởng trong cơ sở dữ liệu.</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+    </header>
+
+    <form asp-action="@action" asp-route-id="@Model.Id" method="post" class="wheel-admin-form" id="wheel-admin-form">
+        @Html.AntiForgeryToken()
+        @if (editing)
+        {
+            <input asp-for="Id" type="hidden" />
+            <input asp-for="ExpectedUpdatedAtTicks" type="hidden" />
+        }
+        <div asp-validation-summary="All" class="alert alert-danger"></div>
+        <section class="wheel-admin-card">
+            <h2>Thông tin chương trình</h2>
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <label asp-for="Name" class="form-label">Tên chương trình</label>
+                    <input asp-for="Name" class="form-control" maxlength="100" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col-lg-5">
+                    <label asp-for="DailySpinsPerUser" class="form-label">Lượt miễn phí mỗi ngày</label>
+                    <input asp-for="DailySpinsPerUser" class="form-control" min="1" max="100" />
+                    <span asp-validation-for="DailySpinsPerUser" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">Thể lệ / mô tả</label>
+                    <textarea asp-for="Description" class="form-control" rows="3" maxlength="1000"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="StartsAtLocal" class="form-label">Ngày bắt đầu</label>
+                    <input asp-for="StartsAtLocal" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="StartsAtLocal" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EndsAtLocal" class="form-label">Ngày kết thúc</label>
+                    <input asp-for="EndsAtLocal" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="EndsAtLocal" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="MaximumSpinsPerUser" class="form-label">Tổng lượt tối đa mỗi tài khoản (0 = không giới hạn)</label>
+                    <input asp-for="MaximumSpinsPerUser" class="form-control" min="0" max="100000" />
+                    <span asp-validation-for="MaximumSpinsPerUser" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 d-flex flex-column justify-content-center gap-2">
+                    <label class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <span class="form-check-label">Bật chương trình</span>
+                    </label>
+                    <label class="form-check form-switch">
+                        <input asp-for="RequireLogin" class="form-check-input" />
+                        <span class="form-check-label">Yêu cầu đăng nhập</span>
+                    </label>
+                    <label class="form-check form-switch">
+                        <input asp-for="ShowRemainingPrizes" class="form-check-input" />
+                        <span class="form-check-label">Công khai số lượng giải còn lại</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="wheel-admin-card">
+            <div class="wheel-admin-section-heading">
+                <div>
+                    <h2>Phần thưởng & xác suất</h2>
+                    <p>Tổng xác suất các giải đang bật phải đúng 100%. Xác suất được xử lý ở backend.</p>
+                </div>
+                <div class="wheel-admin-actions">
+                    <select class="form-select" data-prize-sample aria-label="Mẫu phần thưởng">
+                        <option value="">Chọn mẫu phần thưởng</option>
+                        <option data-name="iPhone – Giải đặc biệt" data-type="Physical" data-description="Giải đặc biệt của chương trình.">iPhone – Giải đặc biệt</option>
+                        <option data-name="Hộp quà Giáng Sinh" data-type="Physical" data-description="Hộp quà theo cấu hình và số lượng Admin xác nhận.">Hộp quà Giáng Sinh</option>
+                        <option data-name="Voucher giảm 50%" data-type="VoucherPercentage" data-description="Voucher theo chính sách của mã hiện có được chọn.">Voucher giảm 50%</option>
+                        <option data-name="Voucher giảm 20%" data-type="VoucherPercentage" data-description="Voucher theo chính sách của mã hiện có được chọn.">Voucher giảm 20%</option>
+                        <option data-name="Voucher giảm 10%" data-type="VoucherPercentage" data-description="Voucher theo chính sách của mã hiện có được chọn.">Voucher giảm 10%</option>
+                        <option data-name="Phiếu giảm 50.000đ" data-type="VoucherAmount" data-description="Voucher theo chính sách của mã hiện có được chọn.">Phiếu giảm 50.000đ</option>
+                        <option data-name="Phiếu giảm 20.000đ" data-type="VoucherAmount" data-description="Voucher theo chính sách của mã hiện có được chọn.">Phiếu giảm 20.000đ</option>
+                        <option data-name="Hộp quà bí mật" data-type="Physical" data-description="Quà tặng bí mật theo cấu hình và số lượng Admin xác nhận.">Hộp quà bí mật</option>
+                        <option data-name="Chúc bạn may mắn lần sau" data-type="NoPrize" data-description="Không phát sinh phần quà cho kết quả này.">Chúc bạn may mắn lần sau</option>
+                    </select>
+                    <button type="button" class="btn btn-outline-secondary" data-add-sample>Thêm mẫu</button>
+                    <button type="button" class="btn btn-outline-danger" data-add-prize><i class="bi bi-plus-lg"></i> Giải trống</button>
+                </div>
+            </div>
+            <div class="wheel-admin-summary" aria-live="polite">
+                <span data-prize-count>@Model.Prizes.Count giải</span>
+                <span>Tổng xác suất đang bật: <strong data-prize-total>@activeProbability.ToString("0.##")%</strong></span>
+                <span class="text-danger" data-prize-feedback role="status"></span>
+            </div>
+            <div class="wheel-admin-prizes" data-prizes data-next-index="@Model.Prizes.Count">
+                @if (Model.Prizes.Count == 0)
+                {
+                    <p class="wheel-admin-no-prizes" data-no-prizes>Chưa có phần thưởng. Nhấn + Giải trống hoặc chọn mẫu để thêm.</p>
+                }
+                @for (var index = 0; index < Model.Prizes.Count; index++)
+                {
+                    var prize = Model.Prizes[index];
+                    <article class="wheel-admin-prize">
+                        <input asp-for="Prizes[index].Id" type="hidden" />
+                        <div class="wheel-admin-prize-heading">
+                            <strong>Phần thưởng @(index + 1)</strong>
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-remove-prize>Xóa giải</button>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-lg-4">
+                                <label asp-for="Prizes[index].Name" class="form-label">Tên giải</label>
+                                <input asp-for="Prizes[index].Name" class="form-control" maxlength="100" />
+                                <span asp-validation-for="Prizes[index].Name" class="text-danger"></span>
+                            </div>
+                            <div class="col-lg-4">
+                                <label asp-for="Prizes[index].RewardType" class="form-label">Loại giải</label>
+                                <select asp-for="Prizes[index].RewardType" class="form-select" data-reward-type>
+                                    <option value="@ChristmasWheelRewardTypes.Physical">Quà vật lý</option>
+                                    <option value="@ChristmasWheelRewardTypes.VoucherPercentage">Voucher phần trăm</option>
+                                    <option value="@ChristmasWheelRewardTypes.VoucherAmount">Voucher số tiền</option>
+                                    <option value="@ChristmasWheelRewardTypes.NoPrize">Không trúng</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-2">
+                                <label asp-for="Prizes[index].ProbabilityPercent" class="form-label">Xác suất (%)</label>
+                                <input asp-for="Prizes[index].ProbabilityPercent" type="number" class="form-control" min="0" max="100" step="0.01" />
+                                <span asp-validation-for="Prizes[index].ProbabilityPercent" class="text-danger"></span>
+                            </div>
+                            <div class="col-lg-2">
+                                <label asp-for="Prizes[index].InitialQuantity" class="form-label">Số lượng ban đầu</label>
+                                <input asp-for="Prizes[index].InitialQuantity" type="number" class="form-control" min="1" max="1000000" />
+                                <span asp-validation-for="Prizes[index].InitialQuantity" class="text-danger"></span>
+                            </div>
+                            <div class="col-lg-6">
+                                <label asp-for="Prizes[index].Description" class="form-label">Mô tả</label>
+                                <input asp-for="Prizes[index].Description" class="form-control" maxlength="500" />
+                            </div>
+                            <div class="col-lg-6">
+                                <label asp-for="Prizes[index].ImageUrl" class="form-label">URL ảnh (tuỳ chọn, nội bộ hoặc HTTPS)</label>
+                                <input asp-for="Prizes[index].ImageUrl" class="form-control" maxlength="500" />
+                                <span asp-validation-for="Prizes[index].ImageUrl" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Prizes[index].Icon" class="form-label">Bootstrap icon</label>
+                                <input asp-for="Prizes[index].Icon" class="form-control" maxlength="40" placeholder="bi-gift" />
+                                <span asp-validation-for="Prizes[index].Icon" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-8" data-voucher-field>
+                                <label asp-for="Prizes[index].VoucherTemplateId" class="form-label">Voucher hiện có trong hệ thống</label>
+                                <select asp-for="Prizes[index].VoucherTemplateId" class="form-select" data-voucher-template>
+                                    <option value="">-- Chọn voucher --</option>
+                                    @foreach (var voucher in Model.AvailableVouchers)
+                                    {
+                                        <option value="@voucher.Id" data-discount-type="@voucher.DiscountType">
+                                            @voucher.Name (@voucher.Code) — @voucher.DiscountValue @voucher.DiscountType
+                                        </option>
+                                    }
+                                </select>
+                                <span asp-validation-for="Prizes[index].VoucherTemplateId" class="text-danger"></span>
+                                <small class="text-muted">Khi trúng, hệ thống cấp mã cá nhân theo điều kiện của voucher đã chọn.</small>
+                            </div>
+                            <div class="col-md-4" data-voucher-field>
+                                <label asp-for="Prizes[index].VoucherValidityDays" class="form-label">Hiệu lực (ngày)</label>
+                                <input asp-for="Prizes[index].VoucherValidityDays" type="number" class="form-control" min="1" max="365" />
+                                <span asp-validation-for="Prizes[index].VoucherValidityDays" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-check mt-4">
+                                    <input asp-for="Prizes[index].IsActive" class="form-check-input" />
+                                    <span class="form-check-label">Giải đang bật</span>
+                                </label>
+                                <small class="text-muted">Số lượng còn lại: <span data-remaining-display data-current-initial="@prize.InitialQuantity" data-current-remaining="@prize.RemainingQuantity">@(prize.RemainingQuantity?.ToString() ?? "Không giới hạn")</span></small>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+            <template id="wheel-prize-template">
+                <article class="wheel-admin-prize">
+                    <input type="hidden" name="Prizes[__index__].Id" value="" />
+                    <div class="wheel-admin-prize-heading">
+                        <strong>Phần thưởng</strong>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-remove-prize>Xóa giải</button>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-lg-4"><label class="form-label">Tên giải</label><input name="Prizes[__index__].Name" class="form-control" maxlength="100" required /></div>
+                        <div class="col-lg-4"><label class="form-label">Loại giải</label><select name="Prizes[__index__].RewardType" class="form-select" data-reward-type><option value="Physical">Quà vật lý</option><option value="VoucherPercentage">Voucher phần trăm</option><option value="VoucherAmount">Voucher số tiền</option><option value="NoPrize">Không trúng</option></select></div>
+                        <div class="col-lg-2"><label class="form-label">Xác suất (%)</label><input name="Prizes[__index__].ProbabilityPercent" type="number" class="form-control" min="0" max="100" step="0.01" required /></div>
+                        <div class="col-lg-2"><label class="form-label">Số lượng ban đầu</label><input name="Prizes[__index__].InitialQuantity" type="number" class="form-control" min="1" max="1000000" /></div>
+                        <div class="col-lg-6"><label class="form-label">Mô tả</label><input name="Prizes[__index__].Description" class="form-control" maxlength="500" /></div>
+                        <div class="col-lg-6"><label class="form-label">URL ảnh (tuỳ chọn)</label><input name="Prizes[__index__].ImageUrl" class="form-control" maxlength="500" /></div>
+                        <div class="col-md-4"><label class="form-label">Bootstrap icon</label><input name="Prizes[__index__].Icon" class="form-control" maxlength="40" value="bi-gift" required /></div>
+                        <div class="col-md-8" data-voucher-field><label class="form-label">Voucher hiện có trong hệ thống</label><select name="Prizes[__index__].VoucherTemplateId" class="form-select" data-voucher-template><option value="">-- Chọn voucher --</option>@foreach (var voucher in Model.AvailableVouchers) { <option value="@voucher.Id" data-discount-type="@voucher.DiscountType">@voucher.Name (@voucher.Code) — @voucher.DiscountValue @voucher.DiscountType</option> }</select><small class="text-muted">Cấp mã cá nhân theo điều kiện voucher này khi trúng.</small></div>
+                        <div class="col-md-4" data-voucher-field><label class="form-label">Hiệu lực (ngày)</label><input name="Prizes[__index__].VoucherValidityDays" type="number" class="form-control" min="1" max="365" value="30" /></div>
+                        <div class="col-md-4"><input type="hidden" name="Prizes[__index__].IsActive" value="false" /><label class="form-check mt-4"><input name="Prizes[__index__].IsActive" type="checkbox" class="form-check-input" value="true" checked /><span class="form-check-label">Giải đang bật</span></label></div>
+                        <div class="col-12"><small class="text-muted">Số lượng còn lại sau khi lưu: <span data-remaining-display>—</span></small></div>
+                    </div>
+                </article>
+            </template>
+        </section>
+        <div class="wheel-admin-form-actions">
+            <button type="submit" class="btn btn-danger"><i class="bi bi-check-lg"></i> Lưu chương trình</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </div>
+    </form>
+</section>
+

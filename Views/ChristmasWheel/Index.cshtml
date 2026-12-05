@@ -1,0 +1,237 @@
+@model ChristmasWheelPageViewModel
+@using NAU_BOOKS.Web.ViewModels
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+
+@{
+    ViewData["Title"] = "Vòng quay Giáng Sinh";
+    var program = Model.Program;
+    var segments = Model.WheelSegments.Where(segment => segment.Weight > 0).ToList();
+    var totalWeight = Math.Max(1, segments.Sum(segment => segment.Weight));
+    var colors = new[] { "#b51f2b", "#14734b", "#c89227", "#1a5b43", "#d84b4b", "#277a5b", "#aa7620", "#246c4e", "#d2383d" };
+    var gradientStops = new List<string>();
+    var cursor = 0d;
+    for (var index = 0; index < segments.Count; index++)
+    {
+        var end = cursor + segments[index].Weight * 360d / totalWeight;
+        var color = colors[index % colors.Length];
+        gradientStops.Add($"{color} {cursor.ToString("0.###", CultureInfo.InvariantCulture)}deg {end.ToString("0.###", CultureInfo.InvariantCulture)}deg");
+        cursor = end;
+    }
+    var wheelGradient = gradientStops.Count > 0
+        ? $"conic-gradient(from -90deg, {string.Join(", ", gradientStops)})"
+        : "conic-gradient(#e9e9e9 0deg 360deg)";
+    var isSpinAllowed = segments.Count > 0 &&
+                        !Model.LoginRequired &&
+                        Model.RemainingTurns > 0 &&
+                        program is { IsActive: true } &&
+                        program.StartsAtUtc <= Model.ServerNowUtc &&
+                        program.EndsAtUtc > Model.ServerNowUtc;
+}
+
+<section class="christmas-wheel-page"
+         data-wheel-root
+         data-spin-url="@Url.Action("Spin", "ChristmasWheel")"
+         data-history-url="@Url.Action("Vouchers", "Account")">
+    <div class="wheel-snow" aria-hidden="true"></div>
+    <header class="wheel-hero">
+        <a class="wheel-brand" asp-controller="Home" asp-action="Index">
+            <img src="~/images/naubooks-logo.png" alt="NAU BOOKS" />
+        </a>
+        <div class="wheel-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="wheel-eyebrow"><i class="bi bi-stars"></i> Mùa lễ hội tri thức</p>
+        <h1>Vòng quay Giáng Sinh</h1>
+        <p class="wheel-subtitle">Săn quà tri thức cùng NAU BOOKS</p>
+        @if (program != null)
+        {
+            <p class="wheel-program-dates">
+                <i class="bi bi-calendar-event"></i>
+                @program.StartsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm") – @program.EndsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm") (giờ Việt Nam)
+            </p>
+        }
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="wheel-status" role="status">@Model.StatusMessage</div>
+    }
+
+    <div class="wheel-main">
+        <section class="wheel-game-card" aria-label="Vòng quay phần thưởng">
+            <div class="wheel-player">
+                <span class="wheel-avatar">
+                    @if (!string.IsNullOrWhiteSpace(Model.AvatarUrl))
+                    {
+                        <img src="@Model.AvatarUrl" alt="" />
+                    }
+                    else
+                    {
+                        <i class="bi bi-person-fill" aria-hidden="true"></i>
+                    }
+                </span>
+                <span class="wheel-player-copy">
+                    <strong>@Model.PlayerName</strong>
+                    <small>@(Model.IsAuthenticated ? "Thành viên NAU BOOKS" : "Đang chơi với tư cách khách")</small>
+                </span>
+                <span class="wheel-turn-count"><b data-turn-count>@Model.RemainingTurns</b><small>lượt còn lại</small></span>
+            </div>
+
+            @if (Model.LoginRequired && !string.IsNullOrWhiteSpace(Model.LoginUrl))
+            {
+                <a class="wheel-login-prompt" href="@Model.LoginUrl">
+                    <i class="bi bi-person-lock"></i>
+                    <span>Đăng nhập để tham gia và lưu phần thưởng vào tài khoản.</span>
+                    <b>Đăng nhập</b>
+                </a>
+            }
+
+            <div class="wheel-stage">
+                <span class="wheel-pointer" aria-hidden="true"><i class="bi bi-caret-down-fill"></i></span>
+                <div class="wheel-ring">
+                    <div class="wheel-disk" data-wheel-disk style="background:@wheelGradient">
+                        @for (var index = 0; index < segments.Count; index++)
+                        {
+                            var segment = segments[index];
+                            var midpoint = segments.Take(index).Sum(item => item.Weight) * 360d / totalWeight +
+                                           segment.Weight * 180d / totalWeight;
+                            <span class="wheel-sector-label"
+                                  data-segment-id="@segment.Id"
+                                  data-weight="@segment.Weight"
+                                  data-icon="@segment.Icon"
+                                  data-image-url="@segment.ImageUrl"
+                                  style="--mid-angle:@midpoint.ToString("0.###", CultureInfo.InvariantCulture)deg;--counter-angle:-@midpoint.ToString("0.###", CultureInfo.InvariantCulture)deg">
+                                <i class="bi @segment.Icon" aria-hidden="true"></i>
+                                @if (!string.IsNullOrWhiteSpace(segment.ImageUrl))
+                                {
+                                    <img src="@segment.ImageUrl" alt="" />
+                                }
+                                <small>@segment.Name</small>
+                            </span>
+                        }
+                        <span class="wheel-center"><i class="bi bi-book-half"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="wheel-spin-button" data-spin-button
+                    disabled="@(!isSpinAllowed)">
+                <i class="bi bi-arrow-repeat"></i> QUAY NGAY
+            </button>
+            <p class="wheel-spin-note" data-spin-message>
+                @if (Model.RemainingTurns <= 0 && !Model.LoginRequired)
+                {
+                    <text>Bạn đã dùng hết lượt quay hiện có.</text>
+                }
+                else
+                {
+                    <text>Kết quả được xác định an toàn bởi hệ thống.</text>
+                }
+            </p>
+            <input type="hidden" name="__RequestVerificationToken" value="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
+        </section>
+
+        <aside class="wheel-side-column">
+            <section class="wheel-info-card">
+                <h2><i class="bi bi-gift-fill"></i> Phần thưởng chương trình</h2>
+                @if (Model.Prizes.Count == 0)
+                {
+                    <p class="wheel-empty">Chưa có phần thưởng được cấu hình.</p>
+                }
+                else
+                {
+                    <ul class="wheel-prize-list">
+                        @foreach (var prize in Model.Prizes)
+                        {
+                            <li>
+                                <span class="wheel-prize-icon">
+                                    @if (!string.IsNullOrWhiteSpace(prize.ImageUrl))
+                                    {
+                                        <img src="@prize.ImageUrl" alt="" />
+                                    }
+                                    else
+                                    {
+                                        <i class="bi @prize.Icon"></i>
+                                    }
+                                </span>
+                                <span class="wheel-prize-copy"><strong>@prize.Name</strong><small>@prize.Description</small></span>
+                                @if (program?.ShowRemainingPrizes == true && prize.RemainingQuantity.HasValue)
+                                {
+                                    <small class="wheel-stock">@prize.RemainingQuantity còn</small>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+            </section>
+            <section class="wheel-info-card wheel-rules-card">
+                <h2><i class="bi bi-info-circle-fill"></i> Thể lệ tham gia</h2>
+                <ul>
+                    <li>Mỗi tài khoản nhận @program?.DailySpinsPerUser lượt miễn phí mỗi ngày; lượt tặng thêm được cộng riêng.</li>
+                    <li>Lượt quay được tính theo ngày Việt Nam (UTC+7).</li>
+                    <li>Voucher trúng thưởng được cấp vào tài khoản và áp dụng theo điều kiện hiển thị tại Checkout.</li>
+                    <li>Quà vật lý sẽ được NAU BOOKS xác nhận và hướng dẫn nhận sau khi trúng.</li>
+                    @if (!string.IsNullOrWhiteSpace(program?.Description))
+                    {
+                        <li>@program.Description</li>
+                    }
+                </ul>
+            </section>
+        </aside>
+    </div>
+
+    <section class="wheel-history-card">
+        <div class="wheel-history-heading">
+            <h2><i class="bi bi-clock-history"></i> Lịch sử quay của bạn</h2>
+            @if (Model.IsAuthenticated)
+            {
+                <a asp-controller="Account" asp-action="Vouchers">Voucher của tôi <i class="bi bi-arrow-right"></i></a>
+            }
+        </div>
+        @if (Model.History.Count == 0)
+        {
+            <p class="wheel-empty" data-history-empty>Bạn chưa có lượt quay nào trong chương trình này.</p>
+        }
+        else
+        {
+            <ul class="wheel-history-list" data-history-list>
+                @foreach (var spin in Model.History)
+                {
+                    <li><span><strong>@spin.PrizeName</strong><small>@spin.SpunAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</small></span><b>@(spin.Status == "NoPrize" ? "Chúc may mắn lần sau" : spin.Status == "Fulfilled" ? "Đã trao" : spin.Status == "VoucherIssued" ? "Voucher đã cấp" : "Đang xử lý")</b></li>
+                }
+            </ul>
+        }
+    </section>
+
+    <div class="wheel-result-backdrop" data-result-backdrop hidden>
+        <section class="wheel-result-dialog" role="dialog" aria-modal="true" aria-labelledby="wheel-result-title">
+            <button type="button" class="wheel-result-close" data-result-close aria-label="Đóng"><i class="bi bi-x-lg"></i></button>
+            <div class="wheel-result-icon" data-result-icon><i class="bi bi-gift-fill"></i></div>
+            <p class="wheel-result-eyebrow">Kết quả của bạn</p>
+            <h2 id="wheel-result-title" data-result-title>Chúc mừng!</h2>
+            <p data-result-description></p>
+            <div class="wheel-voucher-code" data-voucher-wrap hidden>
+                <code data-voucher-code></code>
+                <button type="button" data-copy-voucher>Chép mã</button>
+            </div>
+            <div class="wheel-result-actions">
+                @if (Model.IsAuthenticated)
+                {
+                    <a class="wheel-secondary-button" asp-controller="Account" asp-action="Vouchers">Voucher của tôi</a>
+                }
+                else
+                {
+                    <a class="wheel-secondary-button" href="@Model.LoginUrl">Đăng nhập / đăng ký</a>
+                }
+                <a class="wheel-primary-button" asp-controller="Home" asp-action="Index">Về trang chủ</a>
+            </div>
+        </section>
+    </div>
+    <canvas class="wheel-confetti" data-confetti aria-hidden="true"></canvas>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/christmas-wheel.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/christmas-wheel.js" asp-append-version="true" defer></script>
+}

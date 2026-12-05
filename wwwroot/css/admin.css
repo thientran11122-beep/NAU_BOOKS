@@ -172,6 +172,31 @@ a {
 .profile-avatar {
     width: 38px;
     height: 38px;
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 38px;
+}
+
+.profile-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.topbar-avatar {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 36px;
+}
+
+.topbar-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .profile-info {

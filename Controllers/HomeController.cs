@@ -123,6 +123,23 @@ public class HomeController : Controller
 
         try
         {
+            var promotionEvent = await _eventService.GetBySlugAsync("12-12");
+            if (promotionEvent != null &&
+                promotionEvent.EndDate >= DateTime.UtcNow)
+            {
+                model.PromotionEventSlug = promotionEvent.Slug;
+                model.PromotionEventBannerIds = (promotionEvent.HomepageBannerIds ??
+                                                  new List<string>())
+                    .ToHashSet(StringComparer.Ordinal);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Không thể tải liên kết banner sự kiện 12.12.");
+        }
+
+        try
+        {
             model.FlashSaleCampaign = await _flashSaleService.GetHomeCampaignAsync(
                 DateTime.UtcNow);
         }

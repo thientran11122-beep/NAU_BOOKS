@@ -1,0 +1,196 @@
+@model NAU_BOOKS.Web.Areas.Admin.Models.PaymentMethodsEditViewModel
+
+@{
+    ViewData["Title"] = "Cấu hình phương thức thanh toán";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Cấu hình phương thức thanh toán</h2>
+            <p class="text-muted mb-0">
+                Bật các phương thức khách có thể dùng tại Checkout.
+            </p>
+        </div>
+        <a asp-area="Admin" asp-controller="Payments" asp-action="Index"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Giao dịch
+        </a>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @success
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form asp-area="Admin" asp-controller="Payments" asp-action="Configuration"
+          method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="row g-4">
+            <div class="col-xl-6">
+                <section class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h3 class="h5 fw-bold mb-3">
+                            <i class="bi bi-bank text-primary me-2"></i>COD và VietQR – MB Bank
+                        </h3>
+
+                        <div class="form-check form-switch mb-4">
+                            <input asp-for="CashOnDeliveryEnabled"
+                                   class="form-check-input" role="switch" />
+                            <label asp-for="CashOnDeliveryEnabled"
+                                   class="form-check-label fw-semibold">
+                                Bật thanh toán khi nhận hàng (COD)
+                            </label>
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+                            <input asp-for="BankTransferEnabled"
+                                   class="form-check-input" role="switch" />
+                            <label asp-for="BankTransferEnabled"
+                                   class="form-check-label fw-semibold">
+                                Bật VietQR
+                            </label>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="BankName" class="form-label">Ngân hàng</label>
+                                <input asp-for="BankName" class="form-control" />
+                                <span asp-validation-for="BankName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="BankCode" class="form-label">Bank code</label>
+                                <input asp-for="BankCode" class="form-control" />
+                                <span asp-validation-for="BankCode" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="BankBin" class="form-label">BIN dự phòng</label>
+                                <input asp-for="BankBin" class="form-control" inputmode="numeric" />
+                                <span asp-validation-for="BankBin" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="BankAccountNumber" class="form-label">Số tài khoản</label>
+                                <input asp-for="BankAccountNumber" class="form-control" />
+                                <span asp-validation-for="BankAccountNumber" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="BankAccountName" class="form-label">Chủ tài khoản</label>
+                                <input asp-for="BankAccountName" class="form-control" />
+                                <span asp-validation-for="BankAccountName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+                        <div class="form-check form-switch mb-2">
+                            <input asp-for="VietQrUseOfficialApi"
+                                   class="form-check-input" role="switch" />
+                            <label asp-for="VietQrUseOfficialApi"
+                                   class="form-check-label fw-semibold">
+                                Ưu tiên QR động từ VietQR API chính thức
+                            </label>
+                        </div>
+                        @if (Model.VietQrApiConfigured)
+                        {
+                            <div class="alert alert-success mb-0">
+                                Đã cấu hình Bearer Token qua User Secrets/biến môi trường.
+                                Token không được hiển thị hoặc lưu trong MongoDB.
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning mb-0">
+                                Chưa cấu hình Bearer Token. Hệ thống sẽ dùng QR chuyển khoản dự phòng;
+                                giao dịch không tự xác nhận và Admin cần đối soát thủ công.
+                                Không nhập token tại trang này.
+                            </div>
+                        }
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-xl-6">
+                <section class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h3 class="h5 fw-bold mb-3">
+                            <i class="bi bi-phone text-danger me-2"></i>MoMo – QR cá nhân
+                        </h3>
+                        <div class="form-check form-switch mb-3">
+                            <input asp-for="MoMoEnabled" class="form-check-input" role="switch" />
+                            <label asp-for="MoMoEnabled" class="form-check-label fw-semibold">
+                                Bật MoMo
+                            </label>
+                        </div>
+                        <label asp-for="MoMoRecipientName" class="form-label">Tên người nhận</label>
+                        <input asp-for="MoMoRecipientName" class="form-control mb-2" />
+                        <span asp-validation-for="MoMoRecipientName" class="text-danger"></span>
+                        <label asp-for="MoMoQrImage" class="form-label mt-2">Tải ảnh QR MoMo</label>
+                        <input asp-for="MoMoQrImage" type="file" class="form-control"
+                               accept=".png,.jpg,.jpeg,.webp" />
+                        <span asp-validation-for="MoMoQrImage" class="text-danger"></span>
+                        @if (!string.IsNullOrWhiteSpace(Model.MoMoQrImageUrl))
+                        {
+                            <div class="mt-3">
+                                <img src="@Model.MoMoQrImageUrl" alt="QR MoMo hiện tại"
+                                     class="img-thumbnail" style="max-width:180px;max-height:220px;object-fit:contain" />
+                                <div class="small text-muted mt-1">Đang dùng QR cá nhân tĩnh.</div>
+                            </div>
+                        }
+                        <div class="small text-muted mt-3">
+                            Merchant API: @(Model.MoMoMerchantConfigured
+                                ? "Có cấu hình credentials, nhưng tích hợp API chưa được bật."
+                                : "Chưa cấu hình. Secret chỉ được đọc từ User Secrets/biến môi trường.")
+                            Thanh toán QR cá nhân luôn cần Admin xác nhận thủ công.
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="h5 fw-bold mb-3">
+                            <i class="bi bi-wallet2 text-primary me-2"></i>ZaloPay – QR cá nhân
+                        </h3>
+                        <div class="form-check form-switch mb-3">
+                            <input asp-for="ZaloPayEnabled" class="form-check-input" role="switch" />
+                            <label asp-for="ZaloPayEnabled" class="form-check-label fw-semibold">
+                                Bật ZaloPay
+                            </label>
+                        </div>
+                        <label asp-for="ZaloPayRecipientName" class="form-label">Tên người nhận</label>
+                        <input asp-for="ZaloPayRecipientName" class="form-control mb-2" />
+                        <span asp-validation-for="ZaloPayRecipientName" class="text-danger"></span>
+                        <label asp-for="ZaloPayQrImage" class="form-label mt-2">Tải ảnh QR ZaloPay</label>
+                        <input asp-for="ZaloPayQrImage" type="file" class="form-control"
+                               accept=".png,.jpg,.jpeg,.webp" />
+                        <span asp-validation-for="ZaloPayQrImage" class="text-danger"></span>
+                        @if (!string.IsNullOrWhiteSpace(Model.ZaloPayQrImageUrl))
+                        {
+                            <div class="mt-3">
+                                <img src="@Model.ZaloPayQrImageUrl" alt="QR ZaloPay hiện tại"
+                                     class="img-thumbnail" style="max-width:180px;max-height:220px;object-fit:contain" />
+                                <div class="small text-muted mt-1">Đang dùng QR cá nhân tĩnh.</div>
+                            </div>
+                        }
+                        <div class="small text-muted mt-3">
+                            Merchant API: @(Model.ZaloPayMerchantConfigured
+                                ? "Có cấu hình credentials, nhưng tích hợp API chưa được bật."
+                                : "Chưa cấu hình. Secret chỉ được đọc từ User Secrets/biến môi trường.")
+                            Thanh toán QR cá nhân luôn cần Admin xác nhận thủ công.
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-danger px-4">
+                <i class="bi bi-floppy me-1"></i>Lưu cấu hình thanh toán
+            </button>
+        </div>
+    </form>
+</div>

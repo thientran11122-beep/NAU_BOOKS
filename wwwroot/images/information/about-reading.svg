@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="title">
+  <title id="title">A welcoming reading space</title>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff3f1"/>
+      <stop offset="1" stop-color="#f4e3df"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0" x2="1">
+      <stop stop-color="#ba263d"/>
+      <stop offset="1" stop-color="#81172b"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="520" rx="34" fill="url(#bg)"/>
+  <circle cx="590" cy="115" r="52" fill="#f3c76e" opacity=".8"/>
+  <path d="M75 411h610" stroke="#d7b8b2" stroke-width="8" stroke-linecap="round"/>
+  <path d="M197 218h178v184H197z" rx="8" fill="url(#book)"/>
+  <path d="M375 218h178v184H375z" fill="#fdfcf9"/>
+  <path d="M375 218v184" stroke="#d3cbc3" stroke-width="7"/>
+  <path d="M226 258h115M226 282h92M409 258h114M409 282h88" stroke="#f8d8a2" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+  <path d="M226 326h108M409 326h118" stroke="#f8d8a2" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+  <path d="M165 402V177h26v225m369 0V177h26v225" fill="#c99d8d"/>
+  <path d="M160 177h38m358 0h38" stroke="#b37c70" stroke-width="12" stroke-linecap="round"/>
+  <path d="M105 401c12-48 38-71 77-69 7 28-1 51-25 69zm500 0c-12-48-38-71-77-69-7 28 1 51 25 69z" fill="#82906b"/>
+  <path d="M141 381c-14-26-14-48-1-67m519 67c14-26 14-48 1-67" fill="none" stroke="#82906b" stroke-width="9" stroke-linecap="round"/>
+  <path d="M298 170c16-34 40-48 72-40-1 29-19 48-54 57m145-17c-16-34-40-48-72-40 1 29 19 48 54 57" fill="#77916c"/>
+  <path d="M372 185v29" stroke="#77916c" stroke-width="8" stroke-linecap="round"/>
+</svg>

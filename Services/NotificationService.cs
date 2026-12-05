@@ -49,6 +49,58 @@ namespace NAU_BOOKS.Web.Services
             await _notifications.InsertOneAsync(notification);
         }
 
+        public Task CreateMembershipUpgradeNotificationAsync(
+            string userId,
+            MembershipTier tier,
+            CancellationToken cancellationToken = default)
+        {
+            if (!MongoDB.Bson.ObjectId.TryParse(userId, out _))
+                throw new ArgumentException("Mã thành viên không hợp lệ.", nameof(userId));
+
+            var benefits = (tier.Benefits ?? new List<MembershipBenefit>())
+                .Where(benefit => benefit.Enabled &&
+                                  !string.IsNullOrWhiteSpace(benefit.Name))
+                .Select(benefit => benefit.Name.Trim())
+                .Take(3);
+            var message = $"Chúc mừng bạn đã đạt hạng {tier.Name}.";
+            var benefitNames = string.Join(", ", benefits);
+            if (!string.IsNullOrWhiteSpace(benefitNames))
+                message += $" Quyền lợi mới: {benefitNames}.";
+
+            return _notifications.InsertOneAsync(
+                new Notification
+                {
+                    UserId = userId,
+                    Title = $"Chúc mừng bạn đạt hạng {tier.Name}!",
+                    Message = message,
+                    Type = "Membership",
+                    IsRead = false,
+                    CreatedAt = DateTime.UtcNow
+                },
+                cancellationToken: cancellationToken);
+        }
+
+        public Task CreateBirthdayVoucherNotificationAsync(
+            string userId,
+            string voucherCode,
+            CancellationToken cancellationToken = default)
+        {
+            if (!MongoDB.Bson.ObjectId.TryParse(userId, out _))
+                throw new ArgumentException("Mã thành viên không hợp lệ.", nameof(userId));
+
+            return _notifications.InsertOneAsync(
+                new Notification
+                {
+                    UserId = userId,
+                    Title = "Ưu đãi sinh nhật NAU BOOKS",
+                    Message = $"Chúc mừng sinh nhật! Voucher dành riêng cho bạn: {voucherCode}.",
+                    Type = "Membership",
+                    IsRead = false,
+                    CreatedAt = DateTime.UtcNow
+                },
+                cancellationToken: cancellationToken);
+        }
+
         // Lấy thông báo mới nhất của khách hàng
         public async Task<List<Notification>> GetLatestAsync(
             string userId,

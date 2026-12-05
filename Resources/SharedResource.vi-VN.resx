@@ -6,4 +6,46 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="Language.Current" xml:space="preserve"><value>Tiếng Việt</value></data>
   <data name="Footer.Copyright" xml:space="preserve"><value>© {0} NAU BOOKS. Bảo lưu mọi quyền.</value></data>
+  <data name="EventPromotion.PopupClose" xml:space="preserve"><value>Đóng</value></data>
+  <data name="EventPromotion.PopupOpen" xml:space="preserve"><value>Mở chương trình</value></data>
+  <data name="EventPromotion.JoinNow" xml:space="preserve"><value>THAM GIA NGAY</value></data>
+  <data name="EventPromotion.StartDate" xml:space="preserve"><value>Bắt đầu</value></data>
+  <data name="EventPromotion.EndDate" xml:space="preserve"><value>Kết thúc</value></data>
+  <data name="EventPromotion.CountdownStarts" xml:space="preserve"><value>Thời gian đến khi sự kiện bắt đầu</value></data>
+  <data name="EventPromotion.CountdownEnds" xml:space="preserve"><value>Thời gian còn lại</value></data>
+  <data name="EventPromotion.Days" xml:space="preserve"><value>Ngày</value></data>
+  <data name="EventPromotion.Hours" xml:space="preserve"><value>Giờ</value></data>
+  <data name="EventPromotion.Minutes" xml:space="preserve"><value>Phút</value></data>
+  <data name="EventPromotion.Seconds" xml:space="preserve"><value>Giây</value></data>
+  <data name="EventPromotion.EndedBody" xml:space="preserve"><value>Sự kiện đã kết thúc. Hẹn gặp bạn ở chương trình tiếp theo!</value></data>
+  <data name="EventPromotion.RefreshToView" xml:space="preserve"><value>Sự kiện vừa bắt đầu. Hãy tải lại trang để xem ưu đãi mới nhất.</value></data>
+  <data name="EventPromotion.BenefitsTitle" xml:space="preserve"><value>Ưu đãi mùa lễ hội</value></data>
+  <data name="EventPromotion.BenefitDiscount" xml:space="preserve"><value>Giảm giá đến 50% trên các ưu đãi được cấu hình</value></data>
+  <data name="EventPromotion.BenefitDailyDeals" xml:space="preserve"><value>Deal chớp nhoáng mỗi ngày</value></data>
+  <data name="EventPromotion.BenefitChristmas" xml:space="preserve"><value>Ưu đãi đặc biệt mùa Giáng Sinh</value></data>
+  <data name="EventPromotion.BenefitDiscover" xml:space="preserve"><value>Khám phá thế giới sách cùng NAU BOOKS</value></data>
+  <data name="EventPromotion.ProductsTitle" xml:space="preserve"><value>Sách đang có ưu đãi</value></data>
+  <data name="EventPromotion.ProductsIntro" xml:space="preserve"><value>Chỉ những ưu đãi Flash Sale đang hoạt động mới được hiển thị.</value></data>
+  <data name="EventPromotion.NoPromotions" xml:space="preserve"><value>Hiện chưa có sách tham gia với ưu đãi hợp lệ. Vui lòng quay lại sau.</value></data>
+  <data name="EventPromotion.ExploreBooks" xml:space="preserve"><value>Khám phá sách</value></data>
+  <data name="EventPromotion.Remaining" xml:space="preserve"><value>Còn {0} ưu đãi</value></data>
+  <data name="EventPromotion.ViewBook" xml:space="preserve"><value>Xem chi tiết</value></data>
+  <data name="EventPromotion.AddToCart" xml:space="preserve"><value>Thêm vào giỏ</value></data>
+  <data name="EventPromotion.Upcoming" xml:space="preserve"><value>Sự kiện chưa bắt đầu. Hãy quay lại khi chương trình bắt đầu.</value></data>
+  <data name="EventPromotion.EndedTitle" xml:space="preserve"><value>Chương trình đã kết thúc</value></data>
+  <data name="EventPromotion.UnavailableTitle" xml:space="preserve"><value>Sự kiện hiện không khả dụng</value></data>
+  <data name="EventPromotion.UnavailableBody" xml:space="preserve"><value>Sự kiện có thể đã bị ẩn hoặc không còn được tổ chức. Hãy khám phá các sách đang có trên NAU BOOKS.</value></data>
+  <data name="SmartSearch.History" xml:space="preserve"><value>Lịch sử tìm kiếm</value></data>
+  <data name="SmartSearch.ClearHistory" xml:space="preserve"><value>Xóa tất cả</value></data>
+  <data name="SmartSearch.RemoveHistory" xml:space="preserve"><value>Xóa từ khóa này</value></data>
+  <data name="SmartSearch.HotKeywords" xml:space="preserve"><value>Từ khóa phổ biến</value></data>
+  <data name="SmartSearch.Categories" xml:space="preserve"><value>Danh mục nổi bật</value></data>
+  <data name="SmartSearch.PopularBooks" xml:space="preserve"><value>Sách bán chạy</value></data>
+  <data name="SmartSearch.NewBooks" xml:space="preserve"><value>Sách mới phát hành</value></data>
+  <data name="SmartSearch.Searching" xml:space="preserve"><value>Đang tìm sách...</value></data>
+  <data name="SmartSearch.SearchResults" xml:space="preserve"><value>Kết quả tìm kiếm</value></data>
+  <data name="SmartSearch.NoResults" xml:space="preserve"><value>Không tìm thấy sách phù hợp.</value></data>
+  <data name="SmartSearch.RequestError" xml:space="preserve"><value>Chưa thể tải gợi ý tìm kiếm. Vui lòng thử lại.</value></data>
+  <data name="SmartSearch.InvalidQuery" xml:space="preserve"><value>Từ khóa tìm kiếm không hợp lệ hoặc vượt quá 100 ký tự.</value></data>
+  <data name="SmartSearch.Suggestions" xml:space="preserve"><value>Gợi ý tìm kiếm sách</value></data>
 </root>

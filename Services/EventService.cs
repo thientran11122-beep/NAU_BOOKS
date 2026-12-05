@@ -38,6 +38,25 @@ namespace NAU_BOOKS.Web.Services
                 .ToListAsync();
         }
 
+        public async Task<Event?> GetActivePopupAsync(
+            CancellationToken cancellationToken = default)
+        {
+            var now = DateTime.UtcNow;
+            return await _events
+                .Find(item =>
+                    item.IsActive &&
+                    item.PopupEnabled &&
+                    item.Slug != null &&
+                    item.Slug != string.Empty &&
+                    item.ImageUrl != null &&
+                    item.ImageUrl != string.Empty &&
+                    item.StartDate <= now &&
+                    item.EndDate >= now)
+                .SortBy(item => item.SortOrder)
+                .ThenByDescending(item => item.UpdatedAt)
+                .FirstOrDefaultAsync(cancellationToken);
+        }
+
         public async Task<Event?> GetByIdAsync(string id)
         {
             if (!ObjectId.TryParse(id, out _))
@@ -130,6 +149,18 @@ namespace NAU_BOOKS.Web.Services
                 return false;
 
             existingEvent.IsActive = !existingEvent.IsActive;
+            existingEvent.UpdatedAt = DateTime.UtcNow;
+
+            return await UpdateAsync(existingEvent);
+        }
+
+        public async Task<bool> TogglePopupAsync(string id)
+        {
+            var existingEvent = await GetByIdAsync(id);
+            if (existingEvent == null)
+                return false;
+
+            existingEvent.PopupEnabled = !existingEvent.PopupEnabled;
             existingEvent.UpdatedAt = DateTime.UtcNow;
 
             return await UpdateAsync(existingEvent);

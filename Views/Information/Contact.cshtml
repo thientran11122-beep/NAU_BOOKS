@@ -1,0 +1,117 @@
+@model NAU_BOOKS.Web.ViewModels.ContactPageViewModel
+@{
+    var email = string.IsNullOrWhiteSpace(Model.SiteSettings?.Email)
+        ? T["Information.Contact.EmailFallback"].Value
+        : Model.SiteSettings.Email;
+}
+
+<main class="information-page container">
+    <partial name="_InformationHeader" model="Model.Header" />
+
+    @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+    {
+        <div class="alert alert-success information-alert" role="status">
+            <i class="bi bi-check-circle-fill me-2"></i>@Model.SuccessMessage
+        </div>
+    }
+
+    <section class="row g-4 contact-layout">
+        <div class="col-lg-5">
+            <div class="information-card contact-details">
+                <h2>@T["Footer.Connect"]</h2>
+                <p class="text-muted">@T["Information.Contact.Intro"]</p>
+                <div class="contact-detail">
+                    <span class="information-icon"><i class="bi bi-envelope"></i></span>
+                    <div>
+                        <strong>@T["Footer.Email"]</strong>
+                        <a href="mailto:@email">@email</a>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <span class="information-icon"><i class="bi bi-telephone"></i></span>
+                    <div>
+                        <strong>@T["Footer.Hotline"]</strong>
+                        @if (!string.IsNullOrWhiteSpace(Model.SiteSettings?.Hotline))
+                        {
+                            <a href="tel:@Model.SiteSettings.Hotline">@Model.SiteSettings.Hotline</a>
+                        }
+                        else
+                        {
+                            <span>@T["Information.Contact.NotProvided"]</span>
+                        }
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <span class="information-icon"><i class="bi bi-geo-alt"></i></span>
+                    <div>
+                        <strong>@T["Footer.Address"]</strong>
+                        <span>
+                            @(string.IsNullOrWhiteSpace(Model.SiteSettings?.Address)
+                                ? T["Information.Contact.NotProvided"].Value
+                                : Model.SiteSettings.Address)
+                        </span>
+                    </div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.SiteSettings?.WorkingHours))
+                {
+                    <div class="contact-detail">
+                        <span class="information-icon"><i class="bi bi-clock"></i></span>
+                        <div>
+                            <strong>@T["Footer.WorkingHours"]</strong>
+                            <span>@Model.SiteSettings.WorkingHours</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <form asp-action="Contact"
+                  method="post"
+                  class="information-card contact-form">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Form.FullName" class="form-label"></label>
+                        <input asp-for="Form.FullName" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="Form.FullName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Form.Email" class="form-label"></label>
+                        <input asp-for="Form.Email" class="form-control" type="email" autocomplete="email" />
+                        <span asp-validation-for="Form.Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Form.Phone" class="form-label"></label>
+                        <input asp-for="Form.Phone" class="form-control" type="tel" autocomplete="tel" />
+                        <span asp-validation-for="Form.Phone" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Form.Subject" class="form-label"></label>
+                        <input asp-for="Form.Subject" class="form-control" />
+                        <span asp-validation-for="Form.Subject" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Form.Message" class="form-label"></label>
+                        <textarea asp-for="Form.Message"
+                                  class="form-control"
+                                  rows="5"
+                                  maxlength="4000"></textarea>
+                        <span asp-validation-for="Form.Message" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-danger btn-lg" type="submit">
+                            <i class="bi bi-send me-2"></i>@T["Information.Contact.Send"]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <partial name="_RelatedLinks" />
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -27,8 +27,42 @@
                 <p><strong>@T["Checkout.RecipientName"]:</strong> @Model.CustomerName</p>
                 <p><strong>@T["Auth.Phone"]:</strong> @Model.Phone</p>
                 <p><strong>@T["Checkout.Address"]:</strong> @Model.Address, @Model.Ward, @Model.Province</p>
-                <p><strong>@T["Checkout.PaymentMethod"]:</strong> @(Model.PaymentMethod == "COD" ? T["Checkout.CashOnDelivery"] : T["Checkout.BankTransfer"])</p>
+                <p>
+                    <strong>@T["Checkout.PaymentMethod"]:</strong>
+                    @if (Model.PaymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.CashOnDelivery)
+                    {
+                        @T["Checkout.CashOnDelivery"]
+                    }
+                    else if (Model.PaymentMethod == NAU_BOOKS.Web.Models.PaymentMethods.BankTransfer)
+                    {
+                        <span>VietQR</span>
+                    }
+                    else
+                    {
+                        @Model.PaymentMethod
+                    }
+                </p>
+                <p>
+                    <strong>@T["Orders.PaymentStatus"]:</strong>
+                    @NAU_BOOKS.Web.Services.OrderPaymentService.GetEffectiveStatus(Model)
+                </p>
                 <p><strong>@T["Checkout.Status"]:</strong> @Model.Status</p>
+
+                <div class="d-flex justify-content-between border-top pt-3">
+                    <span>@T["Cart.Subtotal"]</span>
+                    <strong>@Model.SubtotalAmount.ToString("N0") đ</strong>
+                </div>
+                <div class="d-flex justify-content-between pt-2">
+                    <span>Phí vận chuyển</span>
+                    <strong>@Model.ShippingAmount.ToString("N0") đ</strong>
+                </div>
+                @if (Model.VoucherDiscountAmount > 0)
+                {
+                    <div class="d-flex justify-content-between pt-2 text-success">
+                        <span>Mã giảm giá (@Model.VoucherCode)</span>
+                        <strong>−@Model.VoucherDiscountAmount.ToString("N0") đ</strong>
+                    </div>
+                }
 
                 <div class="d-flex justify-content-between border-top pt-3">
                     <strong>@T["Cart.Total"]</strong>
@@ -37,6 +71,8 @@
                     </strong>
                 </div>
             </div>
+
+            <partial name="_OrderPaymentInstructions" model="Model" />
 
             <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
                 <a asp-controller="Home" asp-action="Index"

@@ -1,0 +1,46 @@
+@model NAU_BOOKS.Web.ViewModels.InformationPageViewModel
+
+<main class="information-page container">
+    <partial name="_InformationHeader" model="Model.Header" />
+    <section class="row g-4 policy-grid">
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-geo-alt"></i></span>
+                <h2>@T["Information.Shipping.ScopeTitle"]</h2>
+                <p>@T["Information.Shipping.ScopeBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-clock-history"></i></span>
+                <h2>@T["Information.Shipping.TimeTitle"]</h2>
+                <p>@T["Information.Shipping.TimeBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-cash-coin"></i></span>
+                <h2>@T["Information.Shipping.FeeTitle"]</h2>
+                <p>@T["Information.Shipping.FeeBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-box-seam"></i></span>
+                <h2>@T["Information.Shipping.ProcessTitle"]</h2>
+                <p>@T["Information.Shipping.ProcessBody"]</p>
+            </article>
+        </div>
+        <div class="col-12">
+            <article class="information-card policy-notice">
+                <span class="information-icon"><i class="bi bi-info-circle"></i></span>
+                <div>
+                    <h2>@T["Information.Shipping.DelayTitle"]</h2>
+                    <p>@T["Information.Shipping.DelayBody"]</p>
+                </div>
+                <a class="btn btn-outline-danger" href="/lien-he">@T["Footer.Contact"]</a>
+            </article>
+        </div>
+    </section>
+    <partial name="_RelatedLinks" />
+</main>

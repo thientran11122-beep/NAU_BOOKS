@@ -1,0 +1,51 @@
+@model NAU_BOOKS.Web.ViewModels.InformationPageViewModel
+
+<main class="information-page container">
+    <partial name="_InformationHeader" model="Model.Header" />
+    <section class="row g-4 policy-grid">
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-box2-heart"></i></span>
+                <h2>@T["Information.Returns.ConditionTitle"]</h2>
+                <p>@T["Information.Returns.ConditionBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-calendar-check"></i></span>
+                <h2>@T["Information.Returns.DeadlineTitle"]</h2>
+                <p>@T["Information.Returns.DeadlineBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-check2-circle"></i></span>
+                <h2>@T["Information.Returns.EligibleTitle"]</h2>
+                <p>@T["Information.Returns.EligibleBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-arrow-repeat"></i></span>
+                <h2>@T["Information.Returns.StepsTitle"]</h2>
+                <p>@T["Information.Returns.StepsBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-wallet2"></i></span>
+                <h2>@T["Information.Returns.RefundTitle"]</h2>
+                <p>@T["Information.Returns.RefundBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-headset"></i></span>
+                <h2>@T["Information.Returns.SupportTitle"]</h2>
+                <p>@T["Information.Returns.SupportBody"]</p>
+                <a href="/lien-he">@T["Footer.Contact"] <i class="bi bi-arrow-up-right"></i></a>
+            </article>
+        </div>
+    </section>
+    <partial name="_RelatedLinks" />
+</main>

@@ -1,0 +1,178 @@
+@model NAU_BOOKS.Web.ViewModels.MembershipAdminConfigurationViewModel
+@{
+    ViewData["Title"] = "Hạng thành viên";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Hạng thành viên</h2>
+            <p class="text-muted mb-0">Cấu hình ngưỡng đơn hàng, huy hiệu, quyền lợi và voucher.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="History" class="btn btn-outline-secondary">
+                <i class="bi bi-clock-history me-1"></i>Lịch sử thay đổi
+            </a>
+            <form asp-action="Synchronize" method="post">
+                @Html.AntiForgeryToken()
+                <button class="btn btn-outline-danger" type="submit">
+                    <i class="bi bi-arrow-repeat me-1"></i>Đồng bộ lại
+                </button>
+            </form>
+        </div>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success" role="status">@success</div>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger" role="alert">@error</div>
+    }
+    @if (TempData["Warning"] is string warning)
+    {
+        <div class="alert alert-warning" role="alert">@warning</div>
+    }
+
+    <form asp-action="Save" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="form-check form-switch mb-4">
+            <input asp-for="AllowDowngradeOnInvalidatedOrders" class="form-check-input" />
+            <label asp-for="AllowDowngradeOnInvalidatedOrders" class="form-check-label">
+                Tự động hạ hạng nếu đơn đủ điều kiện bị hủy/hoàn tiền
+            </label>
+            <div class="form-text">Khi tắt, hạng hiện tại được giữ nguyên sau khi đơn không còn hợp lệ.</div>
+        </div>
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <label asp-for="BirthdayVoucherTemplateId" class="form-label fw-bold">
+                    Voucher ưu đãi sinh nhật (không bắt buộc)
+                </label>
+                <select asp-for="BirthdayVoucherTemplateId" class="form-select">
+                    <option value="">Không cấp voucher sinh nhật</option>
+                    @foreach (var voucher in Model.AvailableVouchers)
+                    {
+                        <option value="@voucher.Id">@voucher.Label</option>
+                    }
+                </select>
+                <span asp-validation-for="BirthdayVoucherTemplateId" class="text-danger small"></span>
+                <div class="form-text">
+                    Mã riêng được cấp vào lần thành viên mở hồ sơ trong ngày sinh nhật (UTC+7), lưu trong ví voucher.
+                </div>
+            </div>
+        </div>
+
+        @for (var tierIndex = 0; tierIndex < Model.Tiers.Count; tierIndex++)
+        {
+            var tier = Model.Tiers[tierIndex];
+            var customerCount = Model.CustomerCounts.TryGetValue(tier.Key, out var count)
+                ? count
+                : 0;
+            <input asp-for="Tiers[tierIndex].Key" type="hidden" />
+            <section class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="@tier.BadgeImage" alt="" width="58" height="58" />
+                        <div>
+                            <h4 class="fw-bold mb-0">@tier.Name</h4>
+                            <span class="text-muted small">@customerCount khách hàng hiện thuộc hạng này</span>
+                        </div>
+                    </div>
+                    <a asp-action="Customers" asp-route-tierKey="@tier.Key"
+                       class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-people me-1"></i>Xem khách hàng
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="Tiers[tierIndex].Name" class="form-label">Tên hạng</label>
+                            <input asp-for="Tiers[tierIndex].Name" class="form-control" />
+                            <span asp-validation-for="Tiers[tierIndex].Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Tiers[tierIndex].MinimumOrders" class="form-label">Số đơn tối thiểu</label>
+                            <input asp-for="Tiers[tierIndex].MinimumOrders" class="form-control" min="0" />
+                            <span asp-validation-for="Tiers[tierIndex].MinimumOrders" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Tiers[tierIndex].MaximumOrders" class="form-label">Số đơn tối đa</label>
+                            <input asp-for="Tiers[tierIndex].MaximumOrders" class="form-control" min="0"
+                                   placeholder="Không giới hạn" />
+                            <span asp-validation-for="Tiers[tierIndex].MaximumOrders" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Tiers[tierIndex].BadgeImage" class="form-label">Đường dẫn ảnh huy hiệu</label>
+                            <input asp-for="Tiers[tierIndex].BadgeImage" class="form-control" />
+                            <span asp-validation-for="Tiers[tierIndex].BadgeImage" class="text-danger small"></span>
+                            <div class="form-text">Dùng ảnh trong /images/membership/ hoặc /uploads/.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Tiers[tierIndex].VoucherTemplateId" class="form-label">Voucher thưởng hạng (không bắt buộc)</label>
+                            <select asp-for="Tiers[tierIndex].VoucherTemplateId" class="form-select">
+                                <option value="">Không cấp voucher</option>
+                                @foreach (var voucher in Model.AvailableVouchers)
+                                {
+                                    <option value="@voucher.Id">@voucher.Label</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Tiers[tierIndex].VoucherTemplateId" class="text-danger small"></span>
+                            <div class="form-text">Voucher được sao chép thành mã riêng, giới hạn một lần và chỉ dành cho thành viên.</div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <h6 class="fw-bold mb-3">Quyền lợi</h6>
+                    <div class="membership-tier-benefits"
+                         data-tier-index="@tierIndex"
+                         data-benefit-list>
+                        @for (var benefitIndex = 0; benefitIndex < tier.Benefits.Count; benefitIndex++)
+                        {
+                        <div class="row g-2 align-items-center mb-3 membership-benefit-row">
+                            <div class="col-lg-3">
+                                <input asp-for="Tiers[tierIndex].Benefits[benefitIndex].Name"
+                                       class="form-control" placeholder="Tên quyền lợi" />
+                            </div>
+                            <div class="col-lg-7">
+                                <input asp-for="Tiers[tierIndex].Benefits[benefitIndex].Description"
+                                       class="form-control" placeholder="Mô tả quyền lợi" />
+                            </div>
+                            <div class="col-lg-2">
+                                <div class="form-check form-switch">
+                                    <input asp-for="Tiers[tierIndex].Benefits[benefitIndex].Enabled"
+                                           class="form-check-input" />
+                                    <label asp-for="Tiers[tierIndex].Benefits[benefitIndex].Enabled"
+                                           class="form-check-label">Hiển thị</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 text-end">
+                                <button type="button" class="btn btn-sm btn-outline-secondary"
+                                        data-remove-benefit>
+                                    <i class="bi bi-x-lg me-1"></i>Xóa quyền lợi
+                                </button>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger mt-1"
+                            data-add-benefit>
+                        <i class="bi bi-plus-lg me-1"></i>Thêm quyền lợi
+                    </button>
+                </div>
+            </section>
+        }
+
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-danger btn-lg">
+                <i class="bi bi-save me-2"></i>Lưu cấu hình và đồng bộ
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/membership-admin.js" asp-append-version="true"></script>
+}

@@ -196,9 +196,26 @@ public async Task<(bool Success, string Message)> UpdateQuantityAsync(
             var cart = await GetCartAsync(userId);
 
             cart.Items.Clear();
+            cart.AppliedVoucherCode = null;
             cart.UpdatedAt = DateTime.UtcNow;
 
             await SaveCartAsync(cart);
+        }
+
+        public async Task<bool> SetAppliedVoucherCodeAsync(
+            string userId,
+            string? code)
+        {
+            if (!IsValidUserId(userId))
+                return false;
+
+            var cart = await GetCartAsync(userId);
+            cart.AppliedVoucherCode = string.IsNullOrWhiteSpace(code)
+                ? null
+                : code.Trim().ToUpperInvariant();
+            cart.UpdatedAt = DateTime.UtcNow;
+            await SaveCartAsync(cart);
+            return true;
         }
 
         // 7. Đếm tổng số sản phẩm trong giỏ

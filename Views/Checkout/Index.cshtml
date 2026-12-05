@@ -3,6 +3,14 @@
 
 @{
     ViewData["Title"] = T["Checkout.Title"];
+    var cashOnDeliveryAvailable =
+        ViewBag.CashOnDeliveryAvailable is bool codAvailable && codAvailable;
+    var bankTransferAvailable =
+        ViewBag.BankTransferAvailable is bool available && available;
+    var moMoAvailable = ViewBag.MoMoAvailable is bool momoAvailable && momoAvailable;
+    var zaloPayAvailable = ViewBag.ZaloPayAvailable is bool zaloAvailable && zaloAvailable;
+    var anyPaymentMethodAvailable = cashOnDeliveryAvailable ||
+        bankTransferAvailable || moMoAvailable || zaloPayAvailable;
 }
 
 <section class="container py-4">
@@ -75,34 +83,78 @@
                         <hr />
 
                         <h2 class="h5 fw-bold mb-3">@T["Checkout.PaymentMethod"]</h2>
+                        @if (!anyPaymentMethodAvailable)
+                        {
+                            <div class="alert alert-warning">
+                                Hiện chưa có phương thức thanh toán nào khả dụng. Vui lòng liên hệ NAU BOOKS.
+                            </div>
+                        }
 
                         <div class="form-check border rounded-3 p-3 mb-2">
                             <input asp-for="PaymentMethod"
                                    class="form-check-input ms-0 me-2"
                                    type="radio"
                                    value="COD"
-                                   id="paymentCOD" />
+                                   id="paymentCOD"
+                                   disabled="@(!cashOnDeliveryAvailable)" />
                             <label class="form-check-label" for="paymentCOD">
                                 <i class="bi bi-cash-stack text-success"></i>
                                 @T["Checkout.CashOnDelivery"]
                             </label>
+                            @if (!cashOnDeliveryAvailable)
+                            {
+                                <div class="small text-warning ms-4">
+                                    COD hiện chưa được bật.
+                                </div>
+                            }
                         </div>
 
                         <div class="form-check border rounded-3 p-3">
                             <input asp-for="PaymentMethod"
                                    class="form-check-input ms-0 me-2"
                                    type="radio"
-                                   value="BankTransfer"
-                                   id="paymentBank" />
+                                   value="@NAU_BOOKS.Web.Models.PaymentMethods.BankTransfer"
+                                   id="paymentBank"
+                                   disabled="@(!bankTransferAvailable)" />
                             <label class="form-check-label" for="paymentBank">
                                 <i class="bi bi-bank text-primary"></i>
-                                @T["Checkout.BankTransfer"]
+                                Chuyển khoản ngân hàng bằng VietQR
                             </label>
+                            @if (bankTransferAvailable)
+                            {
+                                <div class="small text-muted ms-4">
+                                    Quét mã VietQR riêng cho đơn hàng để thanh toán chính xác.
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="small text-warning ms-4">
+                                    VietQR hiện chưa được cấu hình; vui lòng chọn COD.
+                                </div>
+                            }
                         </div>
 
-                        <p class="small text-muted mt-2 mb-0">
-                            @T["Checkout.BankTransferNote"]
-                        </p>
+                        <div class="form-check border rounded-3 p-3 mt-2 @(zaloPayAvailable ? "" : "bg-light")">
+                            <input asp-for="PaymentMethod" class="form-check-input ms-0 me-2" type="radio"
+                                   value="@NAU_BOOKS.Web.Models.PaymentMethods.ZaloPay"
+                                   id="paymentZaloPay" disabled="@(!zaloPayAvailable)" />
+                            <label class="form-check-label @(zaloPayAvailable ? "" : "text-muted")" for="paymentZaloPay">
+                                <i class="bi bi-wallet2 text-primary"></i>
+                                Ví ZaloPay
+                            </label>
+                            <div class="small text-muted ms-4">@ViewBag.ZaloPayMessage</div>
+                        </div>
+
+                        <div class="form-check border rounded-3 p-3 mt-2 @(moMoAvailable ? "" : "bg-light")">
+                            <input asp-for="PaymentMethod" class="form-check-input ms-0 me-2" type="radio"
+                                   value="@NAU_BOOKS.Web.Models.PaymentMethods.MoMo"
+                                   id="paymentMoMo" disabled="@(!moMoAvailable)" />
+                            <label class="form-check-label @(moMoAvailable ? "" : "text-muted")" for="paymentMoMo">
+                                <i class="bi bi-phone text-danger"></i>
+                                Ví MoMo
+                            </label>
+                            <div class="small text-muted ms-4">@ViewBag.MoMoMessage</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -144,6 +196,55 @@
 
                         <hr />
 
+                        <section class="mb-4 p-3 border rounded-3 bg-light"
+                                 data-voucher-panel
+                                 data-apply-url="@Url.Action("ApplyVoucher", "Cart")"
+                                 data-remove-url="@Url.Action("RemoveVoucher", "Cart")">
+                            <h3 class="h6 fw-bold">Bạn có mã giảm giá?</h3>
+                            <div data-voucher-form>
+                                <div class="input-group">
+                                    <input name="code" value="@Model.VoucherCode"
+                                           class="form-control text-uppercase"
+                                           maxlength="50" placeholder="Nhập mã giảm giá"
+                                           autocomplete="off" />
+                                    <button type="button" class="btn btn-outline-danger"
+                                            data-voucher-apply>Áp dụng</button>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center gap-2 mt-2">
+                                <span class="small text-muted" data-voucher-current>
+                                    @(string.IsNullOrWhiteSpace(Model.VoucherCode)
+                                        ? "Chưa áp dụng mã"
+                                        : $"Đang áp dụng: {Model.VoucherCode}")
+                                </span>
+                                <button type="button" class="btn btn-sm btn-link text-danger p-0"
+                                        data-voucher-remove
+                                        @(string.IsNullOrWhiteSpace(Model.VoucherCode) ? "disabled" : null)>
+                                    Xóa mã
+                                </button>
+                            </div>
+                            <div class="small mt-2 @(string.IsNullOrWhiteSpace(Model.VoucherMessage) ? "text-muted" : Model.VoucherDiscount > 0 ? "text-success" : "text-danger")"
+                                 data-voucher-message aria-live="polite">
+                                @Model.VoucherMessage
+                            </div>
+                        </section>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">@T["Cart.Subtotal"]</span>
+                            <strong data-voucher-subtotal>@Model.Subtotal.ToString("N0") đ</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Phí vận chuyển</span>
+                            <strong data-voucher-shipping>@Model.ShippingFee.ToString("N0") đ</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 @(Model.VoucherDiscount > 0 ? "" : "d-none")"
+                             data-voucher-discount-row>
+                            <span class="text-muted">Mã giảm giá</span>
+                            <strong class="text-success" data-voucher-discount>−@Model.VoucherDiscount.ToString("N0") đ</strong>
+                        </div>
+
+                        <hr />
+
                         <div class="d-flex justify-content-between mb-3">
                             <span>@T["Cart.TotalQuantity"]</span>
                             <strong>@T["Common.ProductCount", Model.TotalQuantity]</strong>
@@ -151,12 +252,13 @@
 
                         <div class="d-flex justify-content-between mb-4">
                             <span class="fw-bold">@T["Checkout.TotalPayment"]</span>
-                            <strong class="text-danger fs-4">
+                            <strong class="text-danger fs-4" data-voucher-total>
                                 @Model.TotalAmount.ToString("N0") đ
                             </strong>
                         </div>
 
-                        <button type="submit" class="btn btn-danger w-100 py-3 fw-bold">
+                        <button type="submit" class="btn btn-danger w-100 py-3 fw-bold"
+                                disabled="@(!anyPaymentMethodAvailable)">
                             <i class="bi bi-bag-check me-2"></i>
                             @T["Checkout.ConfirmOrder"]
                         </button>
@@ -174,4 +276,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/voucher-apply.js" asp-append-version="true"></script>
 }

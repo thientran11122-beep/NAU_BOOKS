@@ -22,8 +22,10 @@ namespace NAU_BOOKS.Web.Controllers
         private readonly IWebHostEnvironment _environment;
         private readonly FavoriteService _favoriteService;
         private readonly CustomerVoucherService _voucherService;
+        private readonly VoucherService _catalogVoucherService;
         private readonly CartService _cartService;
         private readonly BookService _bookService;
+        private readonly MembershipService _membershipService;
         private readonly IStringLocalizer<SharedResource> _localizer;
 
         public AccountController(
@@ -33,8 +35,10 @@ namespace NAU_BOOKS.Web.Controllers
             IWebHostEnvironment environment,
             FavoriteService favoriteService,
             CustomerVoucherService voucherService,
+            VoucherService catalogVoucherService,
             CartService cartService,
             BookService bookService,
+            MembershipService membershipService,
             IStringLocalizer<SharedResource> localizer)
         {
             _accountService = accountService;
@@ -43,16 +47,21 @@ namespace NAU_BOOKS.Web.Controllers
             _environment = environment;
             _favoriteService = favoriteService;
             _voucherService = voucherService;
+            _catalogVoucherService = catalogVoucherService;
             _cartService = cartService;
             _bookService = bookService;
+            _membershipService = membershipService;
             _localizer = localizer;
         }
 
         // ĐĂNG NHẬP
         [HttpGet]
-        public IActionResult Login()
+        public IActionResult Login(string? returnUrl = null)
         {
-            return View(new LoginViewModel());
+            return View(new LoginViewModel
+            {
+                ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : null
+            });
         }
 
         [HttpPost]
@@ -113,6 +122,9 @@ if (string.Equals(
     return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
 }
 
+if (Url.IsLocalUrl(model.ReturnUrl))
+    return LocalRedirect(model.ReturnUrl!);
+
 return RedirectToAction("Index", "Home");
         }
 
@@ -162,7 +174,7 @@ return RedirectToAction("Index", "Home");
             }
 
             TempData["AccountMessage"] =
-                _localizer["Account.RegisterSuccess"];
+                _localizer["Account.RegisterSuccess"].Value;
 
             return RedirectToAction(nameof(Login));
         }
@@ -249,7 +261,7 @@ return RedirectToAction("Index", "Home");
             }
 
             TempData["ForgotPasswordMessage"] =
-                _localizer["Account.ForgotPasswordNotice"];
+                _localizer["Account.ForgotPasswordNotice"].Value;
 
             return RedirectToAction(nameof(ForgotPassword));
         }
@@ -319,7 +331,7 @@ return RedirectToAction("Index", "Home");
                 }
 
                 TempData["AccountMessage"] =
-                    _localizer["Account.ResetPasswordSuccess"];
+                    _localizer["Account.ResetPasswordSuccess"].Value;
 
                 return RedirectToAction(nameof(Login));
             }
@@ -345,8 +357,6 @@ public async Task<IActionResult> Profile()
     if (user == null)
         return Challenge();
 
-    SetAccountLayout(user, "Profile");
-
     var model = new ProfileViewModel
     {
         Id = user.Id,
@@ -358,6 +368,8 @@ public async Task<IActionResult> Profile()
         AvatarUrl = user.AvatarUrl
     };
 
+    await PopulateProfileMembershipAsync(user, model);
+    SetAccountLayout(user, "Profile");
     return View(model);
 }
 
@@ -365,20 +377,20 @@ public async Task<IActionResult> Profile()
 [Authorize]
 [HttpPost]
 [ValidateAntiForgeryToken]
-[RequestSizeLimit(6 * 1024 * 1024)]
 public async Task<IActionResult> Profile(ProfileViewModel model)
 {
     var user = await GetCurrentUserAsync();
     if (user == null || string.IsNullOrWhiteSpace(user.Id))
         return Challenge();
 
-    SetAccountLayout(user, "Profile");
     model.Id = user.Id;
     model.Email = user.Email;
     model.AvatarUrl = user.AvatarUrl;
     ModelState.Remove(nameof(model.Id));
     ModelState.Remove(nameof(model.Email));
     ModelState.Remove(nameof(model.AvatarUrl));
+    await PopulateProfileMembershipAsync(user, model);
+    SetAccountLayout(user, "Profile");
 
     if (!string.IsNullOrEmpty(model.Gender) &&
         model.Gender is not ("Nam" or "Nữ" or "Khác"))
@@ -400,43 +412,20 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
         return View(model);
     }
 
-    string? newAvatarUrl = null;
-    string? savedAvatarPath = null;
-
     try
     {
-        if (model.AvatarFile is { Length: > 0 })
-        {
-            if (!await IsValidAvatarAsync(model.AvatarFile))
-            {
-                ModelState.AddModelError(
-                    nameof(model.AvatarFile),
-                    _localizer["Account.InvalidAvatar"]
-                );
-                return View(model);
-            }
-
-            (newAvatarUrl, savedAvatarPath) =
-                await SaveAvatarAsync(model.AvatarFile);
-        }
-
         var success = await _accountService.UpdateProfileAsync(
             user.Id,
             model.FullName,
             model.Phone,
             model.Gender,
-            model.DateOfBirth,
-            newAvatarUrl);
+            model.DateOfBirth);
 
         if (!success)
-        {
-            DeleteFileIfExists(savedAvatarPath);
             return NotFound();
-        }
     }
     catch (Exception ex)
     {
-        DeleteFileIfExists(savedAvatarPath);
         _logger.LogError(
             ex,
             "Không thể cập nhật hồ sơ khách hàng {UserId}.",
@@ -445,12 +434,6 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
             string.Empty,
             _localizer["Account.ProfileSaveFailed"]);
         return View(model);
-    }
-
-    if (newAvatarUrl != null &&
-        !string.Equals(user.AvatarUrl, newAvatarUrl, StringComparison.Ordinal))
-    {
-        DeleteManagedAvatar(user.AvatarUrl);
     }
 
     // Cập nhật tên hiển thị trong Cookie đăng nhập
@@ -477,8 +460,76 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
         );
     }
 
-    TempData["ProfileSuccess"] = _localizer["Account.ProfileSaveSuccess"];
+    TempData["ProfileSuccess"] = _localizer["Account.ProfileSaveSuccess"].Value;
 
+    return RedirectToAction(nameof(Profile));
+}
+
+private async Task PopulateProfileMembershipAsync(
+    User user,
+    ProfileViewModel model)
+{
+    if (string.IsNullOrWhiteSpace(user.Id) ||
+        user.Role != "Customer")
+        return;
+
+    model.Membership = await _membershipService.GetSummaryAsync(user.Id);
+    if (model.Membership.CelebrationPending)
+    {
+        await _membershipService.ClearCelebrationAsync(
+            user.Id,
+            model.Membership.CelebrationTierKey);
+    }
+}
+
+[Authorize]
+[HttpPost]
+[ValidateAntiForgeryToken]
+[RequestSizeLimit(6 * 1024 * 1024)]
+public async Task<IActionResult> UpdateAvatar(IFormFile? avatarFile)
+{
+    var user = await GetCurrentUserAsync();
+    if (user == null || string.IsNullOrWhiteSpace(user.Id))
+        return Challenge();
+
+    if (avatarFile == null)
+    {
+        TempData["AvatarError"] = _localizer["Account.InvalidAvatar"].Value;
+        return RedirectToAction(nameof(Profile));
+    }
+
+    string? newAvatarUrl = null;
+    string? savedAvatarPath = null;
+    try
+    {
+        if (!await IsValidAvatarAsync(avatarFile))
+        {
+            TempData["AvatarError"] = _localizer["Account.InvalidAvatar"].Value;
+            return RedirectToAction(nameof(Profile));
+        }
+
+        (newAvatarUrl, savedAvatarPath) = await SaveAvatarAsync(avatarFile);
+        if (!await _accountService.UpdateAvatarAsync(user.Id, newAvatarUrl))
+        {
+            DeleteFileIfExists(savedAvatarPath);
+            return NotFound();
+        }
+    }
+    catch (Exception ex)
+    {
+        DeleteFileIfExists(savedAvatarPath);
+        _logger.LogError(
+            ex,
+            "Không thể cập nhật ảnh đại diện cho tài khoản {UserId}.",
+            user.Id);
+        TempData["AvatarError"] = _localizer["Account.ProfileSaveFailed"].Value;
+        return RedirectToAction(nameof(Profile));
+    }
+
+    if (!string.Equals(user.AvatarUrl, newAvatarUrl, StringComparison.Ordinal))
+        DeleteManagedAvatar(user.AvatarUrl);
+
+    TempData["AvatarSuccess"] = _localizer["Account.ProfileSaveSuccess"].Value;
     return RedirectToAction(nameof(Profile));
 }
 
@@ -562,11 +613,11 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
      var saved = await _accountService.SaveAddressAsync(user.Id, address);
      if (!saved)
      {
-         TempData["AccountError"] = _localizer["Account.AddressSaveFailed"];
+         TempData["AccountError"] = _localizer["Account.AddressSaveFailed"].Value;
      }
      else
      {
-         TempData["AccountSuccess"] = _localizer["Account.AddressSaveSuccess"];
+         TempData["AccountSuccess"] = _localizer["Account.AddressSaveSuccess"].Value;
      }
 
      return RedirectToAction(nameof(Addresses));
@@ -583,8 +634,8 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
 
      var updated = await _accountService.SetDefaultAddressAsync(user.Id, id);
      TempData[updated ? "AccountSuccess" : "AccountError"] = updated
-         ? _localizer["Account.AddressDefaultSuccess"]
-         : _localizer["Account.AddressNotFound"];
+         ? _localizer["Account.AddressDefaultSuccess"].Value
+         : _localizer["Account.AddressNotFound"].Value;
      return RedirectToAction(nameof(Addresses));
  }
 
@@ -599,8 +650,8 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
 
      var deleted = await _accountService.DeleteAddressAsync(user.Id, id);
      TempData[deleted ? "AccountSuccess" : "AccountError"] = deleted
-         ? _localizer["Account.AddressDeleteSuccess"]
-         : _localizer["Account.AddressNotFound"];
+         ? _localizer["Account.AddressDeleteSuccess"].Value
+         : _localizer["Account.AddressNotFound"].Value;
      return RedirectToAction(nameof(Addresses));
  }
 
@@ -641,7 +692,7 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
          return View(model);
      }
 
-     TempData["AccountSuccess"] = _localizer["Account.PasswordChangeSuccess"];
+     TempData["AccountSuccess"] = _localizer["Account.PasswordChangeSuccess"].Value;
      return RedirectToAction(nameof(ChangePassword));
  }
 
@@ -688,8 +739,8 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
          });
 
      TempData[saved ? "AccountSuccess" : "AccountError"] = saved
-         ? _localizer["Account.InvoiceSaveSuccess"]
-         : _localizer["Account.InvoiceSaveFailed"];
+         ? _localizer["Account.InvoiceSaveSuccess"].Value
+         : _localizer["Account.InvoiceSaveFailed"].Value;
      return RedirectToAction(nameof(Invoice));
  }
 
@@ -712,25 +763,69 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
      }
 
      var vouchers = await _voucherService.GetByUserIdAsync(user.Id);
+     var linkedVouchers = await _catalogVoucherService.GetByIdsAsync(
+         vouchers
+             .Where(voucher => !string.IsNullOrWhiteSpace(voucher.VoucherId))
+             .Select(voucher => voucher.VoucherId!));
+     var linkedById = linkedVouchers
+         .Where(voucher => voucher.Id != null)
+         .ToDictionary(voucher => voucher.Id!, StringComparer.Ordinal);
      var model = new VoucherWalletViewModel { CartTotal = cartTotal };
      var now = DateTime.UtcNow;
 
      foreach (var voucher in vouchers)
      {
+         var hasCurrentVoucher = false;
+         if (voucher.VoucherId != null)
+         {
+             if (linkedById.TryGetValue(voucher.VoucherId, out var currentVoucher))
+             {
+                 hasCurrentVoucher = true;
+                 voucher.Code = currentVoucher.Code;
+                 voucher.Title = currentVoucher.Name;
+                 voucher.Description = currentVoucher.Description;
+                 voucher.DiscountType = currentVoucher.DiscountType == "Percentage"
+                     ? "Percent"
+                     : currentVoucher.DiscountType == "FixedAmount"
+                         ? "Amount"
+                         : currentVoucher.DiscountType;
+                 voucher.DiscountValue = currentVoucher.DiscountValue;
+                 voucher.MinimumOrderAmount = currentVoucher.MinimumOrderAmount;
+                 voucher.MaximumDiscountAmount = currentVoucher.MaximumDiscountAmount;
+                 voucher.StartsAt = currentVoucher.StartsAtUtc;
+                 voucher.ExpiresAt = currentVoucher.EndsAtUtc;
+                 voucher.IsActive = currentVoucher.IsActive;
+                 voucher.BannerImage = currentVoucher.BannerImage;
+             }
+             else
+             {
+                 voucher.IsActive = false;
+             }
+         }
+
          var isUsed = voucher.RedeemedAt.HasValue;
          var isExpired = !voucher.IsActive ||
                          (voucher.ExpiresAt.HasValue && voucher.ExpiresAt <= now);
+         var isNotStarted = voucher.StartsAt.HasValue &&
+                            voucher.StartsAt > now;
          var category = isUsed ? "used" : isExpired ? "expired" : "available";
          var validDiscount = voucher.DiscountValue > 0 &&
-             (voucher.DiscountType == "Amount" ||
-              (voucher.DiscountType == "Percent" && voucher.DiscountValue <= 100));
+             (voucher.DiscountType is "Amount" or "FixedAmount" ||
+              (voucher.DiscountType is "Percent" or "Percentage" &&
+               voucher.DiscountValue <= 100));
          var canApply = category == "available" &&
+                        hasCurrentVoucher &&
+                        !isNotStarted &&
                         validDiscount &&
                         cartTotal >= voucher.MinimumOrderAmount;
          var message = isUsed
              ? "Voucher đã được sử dụng."
              : isExpired
                  ? "Voucher đã hết hạn hoặc không còn hiệu lực."
+                 : isNotStarted
+                     ? "Voucher chưa đến thời gian sử dụng."
+                     : !hasCurrentVoucher
+                         ? "Mã không còn trong kho voucher hiện hành nên không thể áp dụng."
                  : !validDiscount
                      ? "Thông tin mức giảm của voucher không hợp lệ."
                      : cartTotal < voucher.MinimumOrderAmount
@@ -870,7 +965,14 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
 
      var header = new byte[12];
      await using var stream = file.OpenReadStream();
-     var read = await stream.ReadAsync(header.AsMemory());
+     var read = 0;
+     while (read < header.Length)
+     {
+         var count = await stream.ReadAsync(header.AsMemory(read));
+         if (count == 0)
+             break;
+         read += count;
+     }
      var extension = Path.GetExtension(file.FileName);
 
      return extension.Equals(".jpg", StringComparison.OrdinalIgnoreCase) ||
@@ -887,11 +989,15 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
 
  private async Task<(string Url, string Path)> SaveAvatarAsync(IFormFile file)
  {
+     if (string.IsNullOrWhiteSpace(_environment.WebRootPath))
+         throw new InvalidOperationException("WebRootPath is not configured.");
+
      var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
      var directory = Path.Combine(_environment.WebRootPath, "uploads", "avatars");
      Directory.CreateDirectory(directory);
      var fileName = $"{Guid.NewGuid():N}{extension}";
      var path = Path.Combine(directory, fileName);
+     var createdFile = false;
 
      try
      {
@@ -900,11 +1006,13 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
              FileMode.CreateNew,
              FileAccess.Write,
              FileShare.None);
+         createdFile = true;
          await file.CopyToAsync(stream);
      }
      catch
      {
-         DeleteFileIfExists(path);
+         if (createdFile)
+             DeleteFileIfExists(path);
          throw;
      }
 
@@ -920,11 +1028,21 @@ public async Task<IActionResult> Profile(ProfileViewModel model)
          return;
      }
 
+     var fileName = avatarUrl[managedPrefix.Length..];
+     if (Path.GetFileName(fileName) != fileName ||
+         !AvatarTypes.ContainsKey(Path.GetExtension(fileName)) ||
+         !Guid.TryParseExact(Path.GetFileNameWithoutExtension(fileName), "N", out _))
+     {
+         return;
+     }
+
      var root = Path.GetFullPath(
          Path.Combine(_environment.WebRootPath, "uploads", "avatars"));
      var candidate = Path.GetFullPath(Path.Combine(
          _environment.WebRootPath,
-         avatarUrl.TrimStart('/').Replace('/', Path.DirectorySeparatorChar)));
+         "uploads",
+         "avatars",
+         fileName));
      var rootWithSeparator = root.EndsWith(Path.DirectorySeparatorChar)
          ? root
          : root + Path.DirectorySeparatorChar;

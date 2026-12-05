@@ -30,3 +30,10 @@ _backups/
 # Operating system
 Thumbs.db
 .DS_Store
+# User uploaded private images
+wwwroot/uploads/avatars/*
+wwwroot/uploads/payment-methods/*
+
+# Keep folders in Git
+!wwwroot/uploads/avatars/.gitkeep
+!wwwroot/uploads/payment-methods/.gitkeep

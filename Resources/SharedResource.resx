@@ -4,6 +4,111 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Information.Home" xml:space="preserve"><value>Trang chủ</value></data>
+  <data name="Information.Breadcrumb" xml:space="preserve"><value>Điều hướng</value></data>
+  <data name="Information.Related" xml:space="preserve"><value>Khám phá thêm</value></data>
+  <data name="Information.RelatedIntro" xml:space="preserve"><value>Tìm hiểu thêm về NAU BOOKS và các dịch vụ dành cho bạn.</value></data>
+  <data name="Information.About.Title" xml:space="preserve"><value>Giới thiệu NAU BOOKS</value></data>
+  <data name="Information.About.Intro" xml:space="preserve"><value>Không gian dành cho những người yêu sách và hành trình khám phá tri thức mỗi ngày.</value></data>
+  <data name="Information.About.MissionTitle" xml:space="preserve"><value>Sứ mệnh</value></data>
+  <data name="Information.About.MissionBody" xml:space="preserve"><value>NAU BOOKS mong muốn đưa những cuốn sách hữu ích đến gần hơn với mọi độc giả, giúp việc tìm và chọn sách trở nên thuận tiện, đáng tin cậy.</value></data>
+  <data name="Information.About.VisionTitle" xml:space="preserve"><value>Tầm nhìn</value></data>
+  <data name="Information.About.VisionBody" xml:space="preserve"><value>Trở thành điểm đến mua sách trực tuyến thân thiện, nơi mỗi người có thể tìm thấy cảm hứng đọc và học tập lâu dài.</value></data>
+  <data name="Information.About.ValuesTitle" xml:space="preserve"><value>Giá trị cốt lõi</value></data>
+  <data name="Information.About.ValuesBody" xml:space="preserve"><value>Độc giả là trọng tâm; thông tin rõ ràng; lựa chọn sách có trách nhiệm; phục vụ tận tâm; không ngừng cải thiện trải nghiệm.</value></data>
+  <data name="Information.About.CommitmentTitle" xml:space="preserve"><value>Cam kết với khách hàng</value></data>
+  <data name="Information.About.CommitmentBody" xml:space="preserve"><value>Chúng tôi nỗ lực cung cấp thông tin sản phẩm minh bạch, bảo vệ dữ liệu cá nhân và hỗ trợ khách hàng qua các kênh liên hệ được công bố.</value></data>
+  <data name="Information.Contact.Title" xml:space="preserve"><value>Liên hệ NAU BOOKS</value></data>
+  <data name="Information.Contact.Intro" xml:space="preserve"><value>Gửi câu hỏi hoặc góp ý cho chúng tôi. Đội ngũ NAU BOOKS sẽ tiếp nhận và phản hồi qua thông tin bạn cung cấp.</value></data>
+  <data name="Information.Contact.Name" xml:space="preserve"><value>Họ và tên</value></data>
+  <data name="Information.Contact.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Information.Contact.Phone" xml:space="preserve"><value>Số điện thoại</value></data>
+  <data name="Information.Contact.Subject" xml:space="preserve"><value>Chủ đề</value></data>
+  <data name="Information.Contact.Message" xml:space="preserve"><value>Nội dung</value></data>
+  <data name="Information.Contact.Send" xml:space="preserve"><value>Gửi liên hệ</value></data>
+  <data name="Information.Contact.Success" xml:space="preserve"><value>Thông tin liên hệ đã được gửi thành công. Cảm ơn bạn!</value></data>
+  <data name="Information.Contact.Failure" xml:space="preserve"><value>Chưa thể gửi thông tin lúc này. Vui lòng thử lại sau hoặc liên hệ qua email.</value></data>
+  <data name="Information.Contact.EmailFallback" xml:space="preserve"><value>support@naubooks.vn</value></data>
+  <data name="Information.Contact.NotProvided" xml:space="preserve"><value>Vui lòng liên hệ qua biểu mẫu hoặc email.</value></data>
+  <data name="Information.Contact.Validation.Required" xml:space="preserve"><value>Vui lòng nhập thông tin này.</value></data>
+  <data name="Information.Contact.Validation.NameLength" xml:space="preserve"><value>Họ tên cần có từ 2 đến 100 ký tự.</value></data>
+  <data name="Information.Contact.Validation.Email" xml:space="preserve"><value>Vui lòng nhập địa chỉ email hợp lệ.</value></data>
+  <data name="Information.Contact.Validation.Phone" xml:space="preserve"><value>Số điện thoại không đúng định dạng.</value></data>
+  <data name="Information.Contact.Validation.SubjectLength" xml:space="preserve"><value>Chủ đề cần có từ 3 đến 120 ký tự.</value></data>
+  <data name="Information.Contact.Validation.MessageLength" xml:space="preserve"><value>Nội dung cần có từ 10 đến 4.000 ký tự.</value></data>
+  <data name="Information.News.Title" xml:space="preserve"><value>Tin tức và cảm hứng đọc</value></data>
+  <data name="Information.News.Intro" xml:space="preserve"><value>Câu chuyện, gợi ý chọn sách và những ý tưởng nhỏ dành cho hành trình đọc của bạn.</value></data>
+  <data name="Information.News.ReadMore" xml:space="preserve"><value>Đọc tiếp</value></data>
+  <data name="Information.News.Published" xml:space="preserve"><value>Ngày đăng</value></data>
+  <data name="Information.News.Previous" xml:space="preserve"><value>Trước</value></data>
+  <data name="Information.News.Next" xml:space="preserve"><value>Tiếp</value></data>
+  <data name="Information.News.Page" xml:space="preserve"><value>Trang {0} / {1}</value></data>
+  <data name="Information.News.Article1.Title" xml:space="preserve"><value>Chọn sách phù hợp với mục tiêu của bạn</value></data>
+  <data name="Information.News.Article1.Summary" xml:space="preserve"><value>Bắt đầu từ điều bạn tò mò, quỹ thời gian và trải nghiệm đọc mong muốn để chọn cuốn sách đồng hành.</value></data>
+  <data name="Information.News.Article1.Content" xml:space="preserve"><value>Hãy xác định chủ đề bạn muốn khám phá và xem kỹ phần giới thiệu, mục lục cùng thông tin tác giả. Đọc thử một đoạn ngắn giúp bạn cảm nhận cách viết. Nếu mới bắt đầu, một cuốn nhập môn dễ tiếp cận thường là lựa chọn tốt hơn một danh sách dài. Bạn cũng có thể tìm sách theo danh mục hoặc liên hệ NAU BOOKS để được hỗ trợ.</value></data>
+  <data name="Information.News.Article2.Title" xml:space="preserve"><value>Xây dựng thói quen đọc từ những khoảng thời gian nhỏ</value></data>
+  <data name="Information.News.Article2.Summary" xml:space="preserve"><value>Một lịch đọc vừa sức và góc đọc quen thuộc có thể giúp bạn duy trì niềm vui với sách.</value></data>
+  <data name="Information.News.Article2.Content" xml:space="preserve"><value>Thay vì đặt mục tiêu quá lớn, hãy dành một khoảng thời gian ngắn phù hợp với lịch sinh hoạt mỗi ngày. Để cuốn sách ở nơi dễ lấy, ghi lại một ý tưởng bạn yêu thích và cho phép mình đổi sách khi chủ đề không còn phù hợp. Sự đều đặn quan trọng hơn tốc độ đọc.</value></data>
+  <data name="Information.News.Article3.Title" xml:space="preserve"><value>Mẹo giữ sách sạch đẹp theo thời gian</value></data>
+  <data name="Information.News.Article3.Summary" xml:space="preserve"><value>Bảo quản sách đúng cách giúp trang giấy và bìa sách bền đẹp hơn trong quá trình sử dụng.</value></data>
+  <data name="Information.News.Article3.Content" xml:space="preserve"><value>Đặt sách ở nơi khô ráo, tránh ánh nắng trực tiếp và nguồn ẩm. Dùng tay sạch khi đọc, không gập góc trang và không ép sách quá chặt trên kệ. Nếu mang sách theo, một túi bọc phù hợp sẽ hạn chế bụi bẩn và va quệt. Hãy kiểm tra kệ sách định kỳ để giữ không gian thông thoáng.</value></data>
+  <data name="Information.News.Article4.Title" xml:space="preserve"><value>Tạo một góc đọc khiến bạn muốn quay lại</value></data>
+  <data name="Information.News.Article4.Summary" xml:space="preserve"><value>Ánh sáng dễ chịu, chỗ ngồi thoải mái và vài cuốn sách yêu thích là khởi đầu đơn giản.</value></data>
+  <data name="Information.News.Article4.Content" xml:space="preserve"><value>Chọn nơi yên tĩnh với ánh sáng đủ để đọc thoải mái. Một chiếc ghế phù hợp, bàn nhỏ để đặt sách và nước uống sẽ giúp bạn thư giãn. Không cần trang trí cầu kỳ; hãy để những cuốn sách bạn đang đọc trong tầm tay và điều chỉnh góc đọc theo thói quen của mình.</value></data>
+  <data name="Information.Guide.Title" xml:space="preserve"><value>Hướng dẫn mua hàng</value></data>
+  <data name="Information.Guide.Intro" xml:space="preserve"><value>Các bước đặt sách trực tuyến tại NAU BOOKS từ lúc tìm kiếm đến khi theo dõi đơn hàng.</value></data>
+  <data name="Information.Guide.SearchTitle" xml:space="preserve"><value>1. Tìm kiếm sách</value></data>
+  <data name="Information.Guide.SearchBody" xml:space="preserve"><value>Dùng ô tìm kiếm để tra cứu theo tên sách hoặc tác giả, hoặc duyệt các danh mục trên website.</value></data>
+  <data name="Information.Guide.DetailsTitle" xml:space="preserve"><value>2. Xem chi tiết sách</value></data>
+  <data name="Information.Guide.DetailsBody" xml:space="preserve"><value>Kiểm tra mô tả, tác giả, giá, tình trạng còn hàng và các thông tin liên quan trước khi chọn mua.</value></data>
+  <data name="Information.Guide.CartTitle" xml:space="preserve"><value>3. Thêm vào giỏ hàng</value></data>
+  <data name="Information.Guide.CartBody" xml:space="preserve"><value>Chọn số lượng phù hợp, thêm sách vào giỏ và kiểm tra lại sản phẩm trước khi tiếp tục.</value></data>
+  <data name="Information.Guide.OrderTitle" xml:space="preserve"><value>4. Đặt hàng</value></data>
+  <data name="Information.Guide.OrderBody" xml:space="preserve"><value>Nhập chính xác thông tin người nhận và địa chỉ giao hàng. Xem lại tổng kết đơn trước khi xác nhận.</value></data>
+  <data name="Information.Guide.PaymentTitle" xml:space="preserve"><value>5. Thanh toán</value></data>
+  <data name="Information.Guide.PaymentBody" xml:space="preserve"><value>Chọn phương thức thanh toán đang được hiển thị ở bước đặt hàng và làm theo hướng dẫn trên màn hình.</value></data>
+  <data name="Information.Guide.TrackTitle" xml:space="preserve"><value>6. Theo dõi đơn hàng</value></data>
+  <data name="Information.Guide.TrackBody" xml:space="preserve"><value>Đăng nhập và mở mục đơn hàng trong tài khoản để xem trạng thái cập nhật. Nếu cần hỗ trợ, hãy liên hệ NAU BOOKS kèm mã đơn hàng.</value></data>
+  <data name="Information.Shipping.Title" xml:space="preserve"><value>Chính sách vận chuyển</value></data>
+  <data name="Information.Shipping.Intro" xml:space="preserve"><value>Thông tin giao nhận giúp bạn chủ động theo dõi đơn sách từ khi xác nhận đến khi nhận hàng.</value></data>
+  <data name="Information.Shipping.ScopeTitle" xml:space="preserve"><value>Phạm vi giao hàng</value></data>
+  <data name="Information.Shipping.ScopeBody" xml:space="preserve"><value>NAU BOOKS tiếp nhận đơn theo khu vực giao hàng mà đơn vị vận chuyển hỗ trợ. Khả năng giao đến địa chỉ cụ thể sẽ được xác nhận khi xử lý đơn.</value></data>
+  <data name="Information.Shipping.TimeTitle" xml:space="preserve"><value>Thời gian giao hàng</value></data>
+  <data name="Information.Shipping.TimeBody" xml:space="preserve"><value>Thời gian phụ thuộc vào địa chỉ nhận, thời điểm xác nhận đơn và lịch hoạt động của đơn vị vận chuyển. Thông tin cập nhật được cung cấp theo trạng thái đơn hàng.</value></data>
+  <data name="Information.Shipping.FeeTitle" xml:space="preserve"><value>Phí vận chuyển</value></data>
+  <data name="Information.Shipping.FeeBody" xml:space="preserve"><value>Phí giao hàng được thông báo theo đơn và khu vực trước khi hoàn tất đặt hàng. Mọi ưu đãi vận chuyển, nếu có, áp dụng theo điều kiện được công bố tại thời điểm mua.</value></data>
+  <data name="Information.Shipping.ProcessTitle" xml:space="preserve"><value>Quy trình xử lý đơn</value></data>
+  <data name="Information.Shipping.ProcessBody" xml:space="preserve"><value>Đơn hàng được tiếp nhận, kiểm tra tồn kho, đóng gói và bàn giao cho đơn vị vận chuyển. Hãy bảo đảm số điện thoại và địa chỉ nhận hàng chính xác.</value></data>
+  <data name="Information.Shipping.DelayTitle" xml:space="preserve"><value>Khi giao hàng chậm</value></data>
+  <data name="Information.Shipping.DelayBody" xml:space="preserve"><value>Nếu trạng thái đơn không cập nhật hoặc đơn giao chậm hơn dự kiến, vui lòng liên hệ bộ phận hỗ trợ và cung cấp mã đơn để được kiểm tra.</value></data>
+  <data name="Information.Returns.Title" xml:space="preserve"><value>Chính sách đổi trả</value></data>
+  <data name="Information.Returns.Intro" xml:space="preserve"><value>Chúng tôi tiếp nhận yêu cầu hỗ trợ khi sách có vấn đề về giao nhận hoặc không đúng với đơn hàng.</value></data>
+  <data name="Information.Returns.ConditionTitle" xml:space="preserve"><value>Điều kiện đổi trả</value></data>
+  <data name="Information.Returns.ConditionBody" xml:space="preserve"><value>Sản phẩm cần còn nguyên tình trạng nhận được, kèm bao bì và thông tin đơn hàng. Với sách bị hư hỏng hoặc giao sai, vui lòng giữ nguyên hiện trạng và cung cấp hình ảnh để đối chiếu.</value></data>
+  <data name="Information.Returns.DeadlineTitle" xml:space="preserve"><value>Thời hạn yêu cầu</value></data>
+  <data name="Information.Returns.DeadlineBody" xml:space="preserve"><value>Hãy liên hệ NAU BOOKS sớm nhất có thể sau khi nhận hàng. Nhân viên hỗ trợ sẽ xác nhận thời hạn áp dụng và điều kiện cụ thể theo tình trạng đơn hàng.</value></data>
+  <data name="Information.Returns.EligibleTitle" xml:space="preserve"><value>Trường hợp được xem xét</value></data>
+  <data name="Information.Returns.EligibleBody" xml:space="preserve"><value>Các trường hợp giao nhầm sản phẩm, thiếu hàng hoặc sản phẩm bị hư hại trong quá trình vận chuyển sẽ được kiểm tra dựa trên thông tin đơn và bằng chứng cung cấp.</value></data>
+  <data name="Information.Returns.StepsTitle" xml:space="preserve"><value>Quy trình yêu cầu đổi trả</value></data>
+  <data name="Information.Returns.StepsBody" xml:space="preserve"><value>Gửi mã đơn, mô tả vấn đề và hình ảnh liên quan qua trang liên hệ. Chờ hướng dẫn từ bộ phận hỗ trợ trước khi gửi sản phẩm về.</value></data>
+  <data name="Information.Returns.RefundTitle" xml:space="preserve"><value>Quy định hoàn tiền</value></data>
+  <data name="Information.Returns.RefundBody" xml:space="preserve"><value>Sau khi yêu cầu được xác nhận và sản phẩm được kiểm tra (nếu cần), phương án hoàn tiền hoặc đổi hàng sẽ được thông báo. Thời gian nhận tiền phụ thuộc phương thức thanh toán và đơn vị xử lý.</value></data>
+  <data name="Information.Returns.SupportTitle" xml:space="preserve"><value>Liên hệ hỗ trợ</value></data>
+  <data name="Information.Returns.SupportBody" xml:space="preserve"><value>Vui lòng liên hệ NAU BOOKS qua biểu mẫu liên hệ hoặc email hỗ trợ, kèm mã đơn hàng để được hướng dẫn.</value></data>
+  <data name="Information.Privacy.Title" xml:space="preserve"><value>Chính sách bảo mật</value></data>
+  <data name="Information.Privacy.Intro" xml:space="preserve"><value>NAU BOOKS tôn trọng quyền riêng tư và xử lý thông tin cá nhân theo mục đích phục vụ hoạt động mua sắm, hỗ trợ khách hàng.</value></data>
+  <data name="Information.Privacy.CollectedTitle" xml:space="preserve"><value>Thông tin được thu thập</value></data>
+  <data name="Information.Privacy.CollectedBody" xml:space="preserve"><value>Thông tin có thể gồm họ tên, email, số điện thoại, địa chỉ giao hàng, nội dung liên hệ, thông tin đơn hàng và dữ liệu kỹ thuật cần thiết khi sử dụng website.</value></data>
+  <data name="Information.Privacy.UseTitle" xml:space="preserve"><value>Mục đích sử dụng</value></data>
+  <data name="Information.Privacy.UseBody" xml:space="preserve"><value>Thông tin được dùng để xử lý đơn, giao hàng, hỗ trợ khách hàng, bảo vệ tài khoản, duy trì hoạt động website và thực hiện nghĩa vụ pháp lý khi áp dụng.</value></data>
+  <data name="Information.Privacy.SecurityTitle" xml:space="preserve"><value>Bảo vệ dữ liệu</value></data>
+  <data name="Information.Privacy.SecurityBody" xml:space="preserve"><value>Chúng tôi áp dụng các biện pháp quản lý và kỹ thuật phù hợp nhằm hạn chế truy cập, sử dụng hoặc tiết lộ dữ liệu trái phép. Không có phương thức truyền tải hay lưu trữ nào đảm bảo an toàn tuyệt đối.</value></data>
+  <data name="Information.Privacy.RightsTitle" xml:space="preserve"><value>Quyền của khách hàng</value></data>
+  <data name="Information.Privacy.RightsBody" xml:space="preserve"><value>Bạn có thể liên hệ để yêu cầu xem, cập nhật hoặc xử lý thông tin cá nhân của mình theo quy định áp dụng. Chúng tôi có thể cần xác minh danh tính trước khi tiếp nhận yêu cầu.</value></data>
+  <data name="Information.Privacy.SharingTitle" xml:space="preserve"><value>Chia sẻ với bên thứ ba</value></data>
+  <data name="Information.Privacy.SharingBody" xml:space="preserve"><value>Thông tin chỉ được cung cấp cho đơn vị vận chuyển, thanh toán hoặc nhà cung cấp cần thiết để hoàn thành dịch vụ; hoặc khi pháp luật yêu cầu. Các bên nhận thông tin cần sử dụng đúng mục đích liên quan.</value></data>
+  <data name="Information.Privacy.CookiesTitle" xml:space="preserve"><value>Cookie và công nghệ tương tự</value></data>
+  <data name="Information.Privacy.CookiesBody" xml:space="preserve"><value>Website có thể sử dụng cookie cần thiết để duy trì phiên đăng nhập, ngôn ngữ và chức năng giỏ hàng. Bạn có thể quản lý cookie trong trình duyệt; việc tắt cookie có thể ảnh hưởng một số chức năng.</value></data>
   <data name="Maintenance.Title" xml:space="preserve"><value>Bảo trì</value></data>
   <data name="Maintenance.Message" xml:space="preserve"><value>Chúng tôi đang nâng cấp hệ thống. Vui lòng quay lại sau.</value></data>
   <data name="Language.Current" xml:space="preserve"><value>Tiếng Việt</value></data>
@@ -82,7 +187,7 @@
   <data name="Home.ViewAll" xml:space="preserve"><value>Xem tất cả</value></data>
   <data name="Home.QuickCategories" xml:space="preserve"><value>Danh mục nhanh</value></data>
   <data name="Home.HolidayFest" xml:space="preserve"><value>Fahasa Holiday Fest</value></data>
-  <data name="Home.CheckInRewards" xml:space="preserve"><value>Điểm Danh Săn Thưởng</value></data>
+  <data name="Home.CheckInRewards" xml:space="preserve"><value>Vòng quay Giáng Sinh</value></data>
   <data name="Home.Computers" xml:space="preserve"><value>Máy Tính</value></data>
   <data name="Home.GiftCards" xml:space="preserve"><value>Gift Cards</value></data>
   <data name="Home.Discounts" xml:space="preserve"><value>Mã Giảm Giá</value></data>
@@ -589,4 +694,46 @@
   <data name="Books.CatalogError" xml:space="preserve"><value>Không thể tải danh sách sách lúc này.</value></data>
   <data name="Books.DetailsError" xml:space="preserve"><value>Không thể tải thông tin sách lúc này.</value></data>
   <data name="BookDetails.ReviewSaveError" xml:space="preserve"><value>Không thể lưu đánh giá lúc này. Vui lòng thử lại sau.</value></data>
+  <data name="EventPromotion.PopupClose" xml:space="preserve"><value>Đóng</value></data>
+  <data name="EventPromotion.PopupOpen" xml:space="preserve"><value>Mở chương trình</value></data>
+  <data name="EventPromotion.JoinNow" xml:space="preserve"><value>THAM GIA NGAY</value></data>
+  <data name="EventPromotion.StartDate" xml:space="preserve"><value>Bắt đầu</value></data>
+  <data name="EventPromotion.EndDate" xml:space="preserve"><value>Kết thúc</value></data>
+  <data name="EventPromotion.CountdownStarts" xml:space="preserve"><value>Thời gian đến khi sự kiện bắt đầu</value></data>
+  <data name="EventPromotion.CountdownEnds" xml:space="preserve"><value>Thời gian còn lại</value></data>
+  <data name="EventPromotion.Days" xml:space="preserve"><value>Ngày</value></data>
+  <data name="EventPromotion.Hours" xml:space="preserve"><value>Giờ</value></data>
+  <data name="EventPromotion.Minutes" xml:space="preserve"><value>Phút</value></data>
+  <data name="EventPromotion.Seconds" xml:space="preserve"><value>Giây</value></data>
+  <data name="EventPromotion.EndedBody" xml:space="preserve"><value>Sự kiện đã kết thúc. Hẹn gặp bạn ở chương trình tiếp theo!</value></data>
+  <data name="EventPromotion.RefreshToView" xml:space="preserve"><value>Sự kiện vừa bắt đầu. Hãy tải lại trang để xem ưu đãi mới nhất.</value></data>
+  <data name="EventPromotion.BenefitsTitle" xml:space="preserve"><value>Ưu đãi mùa lễ hội</value></data>
+  <data name="EventPromotion.BenefitDiscount" xml:space="preserve"><value>Giảm giá đến 50% trên các ưu đãi được cấu hình</value></data>
+  <data name="EventPromotion.BenefitDailyDeals" xml:space="preserve"><value>Deal chớp nhoáng mỗi ngày</value></data>
+  <data name="EventPromotion.BenefitChristmas" xml:space="preserve"><value>Ưu đãi đặc biệt mùa Giáng Sinh</value></data>
+  <data name="EventPromotion.BenefitDiscover" xml:space="preserve"><value>Khám phá thế giới sách cùng NAU BOOKS</value></data>
+  <data name="EventPromotion.ProductsTitle" xml:space="preserve"><value>Sách đang có ưu đãi</value></data>
+  <data name="EventPromotion.ProductsIntro" xml:space="preserve"><value>Chỉ những ưu đãi Flash Sale đang hoạt động mới được hiển thị.</value></data>
+  <data name="EventPromotion.NoPromotions" xml:space="preserve"><value>Hiện chưa có sách tham gia với ưu đãi hợp lệ. Vui lòng quay lại sau.</value></data>
+  <data name="EventPromotion.ExploreBooks" xml:space="preserve"><value>Khám phá sách</value></data>
+  <data name="EventPromotion.Remaining" xml:space="preserve"><value>Còn {0} ưu đãi</value></data>
+  <data name="EventPromotion.ViewBook" xml:space="preserve"><value>Xem chi tiết</value></data>
+  <data name="EventPromotion.AddToCart" xml:space="preserve"><value>Thêm vào giỏ</value></data>
+  <data name="EventPromotion.Upcoming" xml:space="preserve"><value>Sự kiện chưa bắt đầu. Hãy quay lại khi chương trình bắt đầu.</value></data>
+  <data name="EventPromotion.EndedTitle" xml:space="preserve"><value>Chương trình đã kết thúc</value></data>
+  <data name="EventPromotion.UnavailableTitle" xml:space="preserve"><value>Sự kiện hiện không khả dụng</value></data>
+  <data name="EventPromotion.UnavailableBody" xml:space="preserve"><value>Sự kiện có thể đã bị ẩn hoặc không còn được tổ chức. Hãy khám phá các sách đang có trên NAU BOOKS.</value></data>
+  <data name="SmartSearch.History" xml:space="preserve"><value>Lịch sử tìm kiếm</value></data>
+  <data name="SmartSearch.ClearHistory" xml:space="preserve"><value>Xóa tất cả</value></data>
+  <data name="SmartSearch.RemoveHistory" xml:space="preserve"><value>Xóa từ khóa này</value></data>
+  <data name="SmartSearch.HotKeywords" xml:space="preserve"><value>Từ khóa phổ biến</value></data>
+  <data name="SmartSearch.Categories" xml:space="preserve"><value>Danh mục nổi bật</value></data>
+  <data name="SmartSearch.PopularBooks" xml:space="preserve"><value>Sách bán chạy</value></data>
+  <data name="SmartSearch.NewBooks" xml:space="preserve"><value>Sách mới phát hành</value></data>
+  <data name="SmartSearch.Searching" xml:space="preserve"><value>Đang tìm sách...</value></data>
+  <data name="SmartSearch.SearchResults" xml:space="preserve"><value>Kết quả tìm kiếm</value></data>
+  <data name="SmartSearch.NoResults" xml:space="preserve"><value>Không tìm thấy sách phù hợp.</value></data>
+  <data name="SmartSearch.RequestError" xml:space="preserve"><value>Chưa thể tải gợi ý tìm kiếm. Vui lòng thử lại.</value></data>
+  <data name="SmartSearch.InvalidQuery" xml:space="preserve"><value>Từ khóa tìm kiếm không hợp lệ hoặc vượt quá 100 ký tự.</value></data>
+  <data name="SmartSearch.Suggestions" xml:space="preserve"><value>Gợi ý tìm kiếm sách</value></data>
 </root>

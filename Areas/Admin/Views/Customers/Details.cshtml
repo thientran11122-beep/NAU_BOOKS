@@ -108,6 +108,13 @@
                     else
                     {
                         <span class="badge bg-primary">Khách hàng</span>
+                        @if (ViewBag.MembershipTier is NAU_BOOKS.Web.Models.MembershipTier membershipTier)
+                        {
+                            <span class="badge bg-light text-dark border ms-1">
+                                <img src="@membershipTier.BadgeImage" alt="" width="20" height="20" />
+                                @membershipTier.Name
+                            </span>
+                        }
                     }
 
                     <hr />

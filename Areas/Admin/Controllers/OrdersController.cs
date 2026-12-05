@@ -15,6 +15,10 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
     {
         private readonly IMongoCollection<Order> _orders;
         private readonly NotificationService _notificationService;
+        private readonly VoucherService _voucherService;
+        private readonly CustomerVoucherService _customerVoucherService;
+        private readonly MembershipService _membershipService;
+        private readonly ILogger<OrdersController> _logger;
 
         private static readonly string[] AllowedStatuses =
         {
@@ -27,12 +31,20 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
 
         public OrdersController(
             MongoDbService mongoDbService,
-            NotificationService notificationService)
+            NotificationService notificationService,
+            VoucherService voucherService,
+            CustomerVoucherService customerVoucherService,
+            MembershipService membershipService,
+            ILogger<OrdersController> logger)
         {
             _orders = mongoDbService.Database
                 .GetCollection<Order>("orders");
 
             _notificationService = notificationService;
+            _voucherService = voucherService;
+            _customerVoucherService = customerVoucherService;
+            _membershipService = membershipService;
+            _logger = logger;
         }
 
         // DANH SÁCH ĐƠN HÀNG
@@ -147,6 +159,14 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Details), new { id });
             }
 
+            if (status == "Đã hủy" &&
+                order.PaymentStatus == PaymentStatuses.Paid)
+            {
+                TempData["Error"] =
+                    "Đơn đã thanh toán; cần xử lý hoàn tiền trước khi hủy đơn.";
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
             // KIỂM TRA QUY TRÌNH CHUYỂN TRẠNG THÁI
             bool validTransition = status switch
             {
@@ -188,14 +208,43 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
             };
 
             // CẬP NHẬT MONGODB
-            var update = Builders<Order>.Update
+            var updates = new List<UpdateDefinition<Order>>
+            {
+                Builders<Order>.Update
                 .Set(x => x.Status, status)
                 .Set(x => x.UpdatedAt, now)
-                .Push(x => x.StatusHistory, history);
+                .Push(x => x.StatusHistory, history)
+            };
+            var markOnlinePaymentFailed =
+                status == "Đã hủy" &&
+                order.PaymentMethod != PaymentMethods.CashOnDelivery &&
+                order.PaymentStatus != PaymentStatuses.Paid;
+            if (markOnlinePaymentFailed)
+            {
+                updates.Add(Builders<Order>.Update
+                    .Set(x => x.PaymentStatus, PaymentStatuses.Failed)
+                    .Push(x => x.PaymentHistory, new PaymentStatusHistoryEntry
+                    {
+                        Status = PaymentStatuses.Failed,
+                        ChangedAtUtc = now,
+                        ChangedBy = User.Identity?.Name ?? "Admin",
+                        Note = "Đơn hàng bị hủy trước khi thanh toán trực tuyến được xác nhận."
+                    }));
+            }
+            var update = Builders<Order>.Update.Combine(updates);
 
             // Chỉ cập nhật nếu trạng thái chưa bị thay đổi ở phiên khác
+            var statusFilter = Builders<Order>.Filter.And(
+                Builders<Order>.Filter.Eq(x => x.Id, id),
+                Builders<Order>.Filter.Eq(x => x.Status, order.Status));
+            if (status == "Đã hủy")
+            {
+                statusFilter &= Builders<Order>.Filter.Ne(
+                    x => x.PaymentStatus,
+                    PaymentStatuses.Paid);
+            }
             var result = await _orders.UpdateOneAsync(
-                x => x.Id == id && x.Status == order.Status,
+                statusFilter,
                 update
             );
 
@@ -210,22 +259,105 @@ namespace NAU_BOOKS.Web.Areas.Admin.Controllers
             // CẬP NHẬT ĐỐI TƯỢNG ĐỂ GỬI THÔNG BÁO
             order.Status = status;
             order.UpdatedAt = now;
+            var membershipSyncSucceeded = true;
+            if ((status is "Đã giao hàng" or "Đã hủy") &&
+                ObjectId.TryParse(order.OwnerId, out _))
+            {
+                try
+                {
+                    await _membershipService.RecalculateUserAsync(
+                        order.OwnerId,
+                        status == "Đã giao hàng"
+                            ? "Đơn hàng giao thành công"
+                            : "Đơn hàng bị hủy",
+                        order.Id,
+                        invalidatedOrder: status == "Đã hủy");
+                }
+                catch (Exception membershipException)
+                {
+                    membershipSyncSucceeded = false;
+                    _logger.LogError(
+                        membershipException,
+                        "Đơn hàng {OrderCode} đã cập nhật nhưng không thể đồng bộ hạng thành viên {UserId}.",
+                        order.OrderCode,
+                        order.OwnerId);
+                }
+            }
+
+            var voucherReleaseFailed = false;
+            if (status == "Đã hủy" && !string.IsNullOrWhiteSpace(order.VoucherId))
+            {
+                try
+                {
+                    if (!await _voucherService.ReleaseRedemptionAsync(
+                            order.VoucherId,
+                            order.Id!))
+                    {
+                        voucherReleaseFailed = true;
+                        _logger.LogError(
+                            "Không thể hoàn lượt voucher cho đơn hàng {OrderCode}, voucher {VoucherId}.",
+                            order.OrderCode,
+                            order.VoucherId);
+                    }
+                    else
+                    {
+                        try
+                        {
+                            await _customerVoucherService.MarkUnredeemedAsync(
+                                order.OwnerId,
+                                order.VoucherId,
+                                order.CreatedAt);
+                        }
+                        catch (Exception walletException)
+                        {
+                            _logger.LogError(
+                                walletException,
+                                "Đã hoàn lượt voucher cho đơn hàng {OrderCode} nhưng không thể cập nhật ví của {UserId}.",
+                                order.OrderCode,
+                                order.OwnerId);
+                        }
+                    }
+                }
+                catch (Exception voucherException)
+                {
+                    voucherReleaseFailed = true;
+                    _logger.LogError(
+                        voucherException,
+                        "Không thể hoàn lượt voucher cho đơn hàng {OrderCode}, voucher {VoucherId}.",
+                        order.OrderCode,
+                        order.VoucherId);
+                }
+            }
 
             // GỬI THÔNG BÁO CHO KHÁCH HÀNG
+            var notificationSent = true;
             try
             {
                 await _notificationService
                     .CreateOrderStatusNotificationAsync(order);
-
-                TempData["Success"] =
-                    "Cập nhật trạng thái đơn hàng và gửi thông báo thành công.";
             }
             catch (Exception)
             {
                 // Đơn hàng đã được cập nhật trong MongoDB.
                 // Lỗi thông báo không làm mất dữ liệu đơn hàng.
-                TempData["Success"] =
-                    "Đã cập nhật đơn hàng nhưng chưa gửi được thông báo.";
+                notificationSent = false;
+            }
+
+            if (voucherReleaseFailed)
+            {
+                TempData["Error"] =
+                    "Đơn hàng đã hủy nhưng chưa thể hoàn lượt voucher. Vui lòng kiểm tra lại.";
+            }
+            else
+            {
+                TempData["Success"] = notificationSent
+                    ? "Cập nhật trạng thái đơn hàng và gửi thông báo thành công."
+                    : "Đã cập nhật đơn hàng nhưng chưa gửi được thông báo.";
+            }
+            if (!membershipSyncSucceeded)
+            {
+                TempData["Warning"] =
+                    "Đơn hàng đã cập nhật nhưng chưa đồng bộ hạng thành viên. Hãy chạy Đồng bộ hạng trong Admin Membership.";
             }
 
             return RedirectToAction(nameof(Details), new { id });

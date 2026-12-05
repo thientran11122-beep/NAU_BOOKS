@@ -1,0 +1,37 @@
+@model IReadOnlyList<NAU_BOOKS.Web.Models.Category>
+
+@{
+    ViewData["Title"] = T["Sidebar.AllCategories"];
+}
+
+<section class="store-section container">
+    <div class="store-section-heading">
+        <h1 class="h3 mb-0">@T["Sidebar.AllCategories"]</h1>
+    </div>
+
+    @if (ViewData["CatalogError"] is string catalogError)
+    {
+        <div class="alert alert-warning">@catalogError</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-light border">@T["Books.NoResults"]</div>
+    }
+    else
+    {
+        <div class="category-catalog-grid">
+            @foreach (var category in Model.Where(item => !string.IsNullOrWhiteSpace(item.Id)))
+            {
+                <a class="category-catalog-card"
+                   asp-controller="Books"
+                   asp-action="Index"
+                   asp-route-categoryId="@category.Id">
+                    <span class="category-catalog-icon"><i class="bi bi-journal-bookmark"></i></span>
+                    <span class="category-catalog-name">@category.Name</span>
+                    <i class="bi bi-chevron-right category-catalog-arrow" aria-hidden="true"></i>
+                </a>
+            }
+        </div>
+    }
+</section>

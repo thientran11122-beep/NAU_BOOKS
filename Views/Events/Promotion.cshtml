@@ -1,0 +1,387 @@
+@using System.Globalization
+@model NAU_BOOKS.Web.ViewModels.EventPromotionPageViewModel
+
+@{
+    ViewData["Title"] = Model.Event.Title;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/event-promotion.css" asp-append-version="true" />
+}
+
+<main class="holiday-event-page @(Model.Is1212Event ? "holiday-event-page--1212" : null)">
+    <div class="holiday-event-snow" aria-hidden="true"></div>
+    <div class="container holiday-event-container">
+        <nav aria-label="@T["Information.Breadcrumb"]" class="holiday-event-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">@T["Information.Home"]</a>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            <span>@Model.Event.Title</span>
+        </nav>
+
+        <section class="holiday-event-hero">
+            @if (!Model.IsEnded)
+            {
+                <div class="holiday-event-hero__art">
+                    <img src="@Model.Event.ImageUrl" alt="@Model.Event.Title"
+                         class="holiday-event-hero__image" />
+                    <span class="holiday-event-hero__spark holiday-event-hero__spark--one" aria-hidden="true"></span>
+                    <span class="holiday-event-hero__spark holiday-event-hero__spark--two" aria-hidden="true"></span>
+                </div>
+            }
+            else
+            {
+                <div class="holiday-event-hero__art holiday-event-hero__art--ended">
+                    <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                    <span>@T["EventPromotion.EndedTitle"]</span>
+                </div>
+            }
+            <div class="holiday-event-hero__content">
+                <p class="holiday-event-eyebrow">
+                    <i class="bi bi-snow2" aria-hidden="true"></i>
+                    @(Model.Is1212Event ? "NAU BOOKS 12.12" : "NAU BOOKS HOLIDAY FEST")
+                </p>
+                <h1>@Model.Event.Title</h1>
+                @if (!string.IsNullOrWhiteSpace(Model.Event.Description))
+                {
+                    <p class="holiday-event-lead">@Model.Event.Description</p>
+                }
+
+                <div class="holiday-event-dates">
+                    <div>
+                        <span>@T["EventPromotion.StartDate"]</span>
+                        <strong>@Model.StartDateLocal</strong>
+                    </div>
+                    <div>
+                        <span>@T["EventPromotion.EndDate"]</span>
+                        <strong>@Model.EndDateLocal</strong>
+                    </div>
+                </div>
+
+                @if (Model.IsEnded)
+                {
+                    <div class="holiday-event-status holiday-event-status--ended" role="status">
+                        <i class="bi bi-calendar-x" aria-hidden="true"></i>
+                        <span>@T["EventPromotion.EndedBody"]</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="holiday-event-countdown"
+                         data-promotion-countdown
+                         data-target-utc="@Model.CountdownTargetUtc"
+                         data-countdown-mode="@(Model.IsUpcoming ? "upcoming" : "active")"
+                         data-countdown-expired="@T["EventPromotion.EndedBody"]"
+                         data-countdown-started="@T["EventPromotion.RefreshToView"]">
+                        <p data-countdown-message>@(Model.IsUpcoming ? T["EventPromotion.CountdownStarts"] : T["EventPromotion.CountdownEnds"])</p>
+                        <div class="holiday-event-countdown__units">
+                            <div><strong data-unit="days">00</strong><span>@T["EventPromotion.Days"]</span></div>
+                            <div><strong data-unit="hours">00</strong><span>@T["EventPromotion.Hours"]</span></div>
+                            <div><strong data-unit="minutes">00</strong><span>@T["EventPromotion.Minutes"]</span></div>
+                            <div><strong data-unit="seconds">00</strong><span>@T["EventPromotion.Seconds"]</span></div>
+                        </div>
+                        <p class="holiday-event-countdown__notice" data-countdown-notice hidden></p>
+                    </div>
+                }
+
+                @if (Model.IsLive)
+                {
+                    var shoppingUrl = Model.RegistrationUrl ??
+                                      Url.Action("Index", "Books") ??
+                                      "/";
+                    <a class="holiday-event-register" href="@shoppingUrl"
+                       target="@(shoppingUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? "_blank" : null)"
+                       rel="noopener">
+                        @(Model.Is1212Event ? "MUA SẮM NGAY" : T["EventPromotion.JoinNow"])
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                }
+            </div>
+        </section>
+
+        @if (Model.IsLive)
+        {
+            <section class="holiday-event-benefits" aria-labelledby="holiday-benefits-title">
+                <div class="holiday-event-section-heading">
+                    <span class="holiday-event-heading-icon"><i class="bi bi-stars" aria-hidden="true"></i></span>
+                    <h2 id="holiday-benefits-title">@T["EventPromotion.BenefitsTitle"]</h2>
+                </div>
+                <div class="holiday-event-benefit-grid">
+                    <article><i class="bi bi-tag-fill" aria-hidden="true"></i><h3>@T["EventPromotion.BenefitDiscount"]</h3></article>
+                    <article><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i><h3>@T["EventPromotion.BenefitDailyDeals"]</h3></article>
+                    <article><i class="bi bi-gift-fill" aria-hidden="true"></i><h3>@T["EventPromotion.BenefitChristmas"]</h3></article>
+                    <article><i class="bi bi-book-half" aria-hidden="true"></i><h3>@T["EventPromotion.BenefitDiscover"]</h3></article>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.Event.Content))
+                {
+                    <div class="holiday-event-description">@Model.Event.Content</div>
+                }
+            </section>
+
+            <section class="holiday-event-products" aria-labelledby="holiday-products-title">
+                <div class="holiday-event-section-heading">
+                    <span class="holiday-event-heading-icon"><i class="bi bi-bookmark-star-fill" aria-hidden="true"></i></span>
+                    <div>
+                        <h2 id="holiday-products-title">@T["EventPromotion.ProductsTitle"]</h2>
+                        <p>@T["EventPromotion.ProductsIntro"]</p>
+                    </div>
+                </div>
+
+                @if (Model.Products.Count == 0)
+                {
+                    <div class="holiday-event-empty">
+                        <i class="bi bi-book" aria-hidden="true"></i>
+                        <p>@T["EventPromotion.NoPromotions"]</p>
+                        <a asp-controller="Books" asp-action="Index">
+                            @T["EventPromotion.ExploreBooks"]
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="holiday-event-product-grid" data-event-products>
+                        @for (var productIndex = 0; productIndex < Model.Products.Count; productIndex++)
+                        {
+                            var product = Model.Products[productIndex];
+                            var comparePrice = product.Book.OriginalPrice > product.Book.Price
+                                ? product.Book.OriginalPrice
+                                : product.Book.Price;
+                            var discountPercent = Math.Round(
+                                (comparePrice - product.Offer.FlashPrice) * 100m / comparePrice);
+                            <article class="holiday-event-product"
+                                     hidden="@(productIndex >= 12 ? "hidden" : null)">
+                                <a asp-controller="Books" asp-action="Details"
+                                   asp-route-id="@product.Book.Id"
+                                   class="holiday-event-product__image-link">
+                                    @if (!string.IsNullOrWhiteSpace(product.Book.ImageUrl))
+                                    {
+                                        <img src="@product.Book.ImageUrl" alt="@product.Book.Title"
+                                             loading="lazy" />
+                                    }
+                                    else
+                                    {
+                                        <span class="holiday-event-product__placeholder">
+                                            <i class="bi bi-book" aria-hidden="true"></i>
+                                        </span>
+                                    }
+                                    <span class="holiday-event-product__discount">-@discountPercent%</span>
+                                </a>
+                                <div class="holiday-event-product__body">
+                                    <h3>
+                                        <a asp-controller="Books" asp-action="Details"
+                                           asp-route-id="@product.Book.Id">@product.Book.Title</a>
+                                    </h3>
+                                    <p class="holiday-event-product__author">@product.Book.Author</p>
+                                    <div class="holiday-event-product__prices">
+                                        <strong>@product.Offer.FlashPrice.ToString("N0", CultureInfo.CurrentCulture) ₫</strong>
+                                        <del>@comparePrice.ToString("N0", CultureInfo.CurrentCulture) ₫</del>
+                                    </div>
+                                    @if (product.Offer.RemainingQuantity is int remaining)
+                                    {
+                                        <p class="holiday-event-product__stock">
+                                            @T["EventPromotion.Remaining", remaining]
+                                        </p>
+                                    }
+                                    <div class="holiday-event-product__actions">
+                                        <a asp-controller="Books" asp-action="Details"
+                                           asp-route-id="@product.Book.Id" class="btn btn-outline-danger">
+                                            @T["EventPromotion.ViewBook"]
+                                        </a>
+                                        <form asp-controller="Cart" asp-action="Add" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="bookId" value="@product.Book.Id" />
+                                            <input type="hidden" name="quantity" value="1" />
+                                            <button type="submit" class="btn btn-danger">
+                                                <i class="bi bi-cart-plus" aria-hidden="true"></i>
+                                                @T["EventPromotion.AddToCart"]
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                    @if (Model.Products.Count > 12)
+                    {
+                        <button type="button" class="btn btn-outline-danger holiday-event-show-more"
+                                data-show-more-products>
+                            Xem thêm sách ưu đãi
+                        </button>
+                    }
+                }
+            </section>
+
+            <section class="holiday-event-vouchers" aria-labelledby="holiday-vouchers-title">
+                <div class="holiday-event-section-heading">
+                    <span class="holiday-event-heading-icon"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i></span>
+                    <div>
+                        <h2 id="holiday-vouchers-title">Mã giảm giá 12.12</h2>
+                        <p>Voucher thật đang hoạt động, được chọn từ hệ thống NAU BOOKS.</p>
+                    </div>
+                </div>
+                @if (Model.Vouchers.Count == 0)
+                {
+                    <div class="holiday-event-empty">
+                        <i class="bi bi-ticket" aria-hidden="true"></i>
+                        <p>Hiện chưa có mã giảm giá hợp lệ cho sự kiện.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="holiday-event-voucher-grid">
+                        @foreach (var voucher in Model.Vouchers)
+                        {
+                            var voucherEndsLocal = new DateTimeOffset(
+                                    DateTime.SpecifyKind(voucher.EndsAtUtc, DateTimeKind.Utc))
+                                .ToOffset(TimeSpan.FromHours(7));
+                            <article class="holiday-event-voucher">
+                                <div class="holiday-event-voucher__value">
+                                    <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+                                    <strong>
+                                        @if (voucher.DiscountType is "Percentage" or "Percent")
+                                        {
+                                            @($"{voucher.DiscountValue:N0}%")
+                                        }
+                                        else
+                                        {
+                                            @($"{voucher.DiscountValue:N0} ₫")
+                                        }
+                                    </strong>
+                                    <span>ƯU ĐÃI</span>
+                                </div>
+                                <div class="holiday-event-voucher__details">
+                                    <h3>@voucher.Name</h3>
+                                    @if (!string.IsNullOrWhiteSpace(voucher.Description))
+                                    {
+                                        <p>@voucher.Description</p>
+                                    }
+                                    <p class="holiday-event-voucher__condition">
+                                        Đơn tối thiểu @voucher.MinimumOrderAmount.ToString("N0", CultureInfo.CurrentCulture) ₫
+                                        · Hạn dùng @voucherEndsLocal.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture)
+                                        @if (voucher.MaximumDiscountAmount is > 0)
+                                        {
+                                            <span> · Giảm tối đa @voucher.MaximumDiscountAmount.Value.ToString("N0", CultureInfo.CurrentCulture) ₫</span>
+                                        }
+                                        @if (voucher.ApplicableBookIds.Count > 0 ||
+                                             voucher.ApplicableCategories.Count > 0)
+                                        {
+                                            <span> · Chỉ áp dụng cho sách/danh mục được chỉ định</span>
+                                        }
+                                        @if (voucher.ExcludedBookIds.Count > 0)
+                                        {
+                                            <span> · Có sản phẩm không áp dụng</span>
+                                        }
+                                        <span> · Tối đa @voucher.PerUserLimit lần/tài khoản</span>
+                                    </p>
+                                    <div class="holiday-event-voucher__actions">
+                                        <code>@voucher.Code</code>
+                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                data-copy-voucher="@voucher.Code">
+                                            <i class="bi bi-copy" aria-hidden="true"></i> Sao chép
+                                        </button>
+                                        <span class="small text-muted" data-copy-feedback aria-live="polite"></span>
+                                        @if (User.Identity?.IsAuthenticated == true)
+                                        {
+                                            <form asp-controller="Vouchers" asp-action="Save" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@voucher.Id" />
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-bookmark-plus" aria-hidden="true"></i> Lưu mã
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            var loginReturnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+                                            <a class="btn btn-sm btn-danger"
+                                               asp-controller="Account" asp-action="Login"
+                                               asp-route-returnUrl="@loginReturnUrl">
+                                                Đăng nhập để lưu mã
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+            </section>
+
+            <section class="holiday-event-bestsellers" aria-labelledby="holiday-bestsellers-title">
+                <div class="holiday-event-section-heading">
+                    <span class="holiday-event-heading-icon"><i class="bi bi-trophy-fill" aria-hidden="true"></i></span>
+                    <div>
+                        <h2 id="holiday-bestsellers-title">Sách bán chạy</h2>
+                        <p>Xếp hạng từ các đơn hàng giao thành công trong hệ thống.</p>
+                    </div>
+                </div>
+                @if (Model.BestSellerBooks.Count == 0)
+                {
+                    <div class="holiday-event-empty">
+                        <i class="bi bi-bar-chart" aria-hidden="true"></i>
+                        <p>Chưa có dữ liệu đơn hàng hoàn tất để xếp hạng sách.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="holiday-event-bestseller-grid">
+                        @foreach (var bestseller in Model.BestSellerBooks)
+                        {
+                            <article class="holiday-event-bestseller">
+                                <a asp-controller="Books" asp-action="Details"
+                                   asp-route-id="@bestseller.Book.Id">
+                                    <img src="@bestseller.Book.ImageUrl" alt="@bestseller.Book.Title" loading="lazy" />
+                                </a>
+                                <div>
+                                    <span class="holiday-event-bestseller__rank">#@bestseller.Rank</span>
+                                    <h3>
+                                        <a asp-controller="Books" asp-action="Details"
+                                           asp-route-id="@bestseller.Book.Id">@bestseller.Book.Title</a>
+                                    </h3>
+                                    <p>@bestseller.SoldCount.ToString("N0", CultureInfo.CurrentCulture) đã bán</p>
+                                    <strong>@bestseller.Book.Price.ToString("N0", CultureInfo.CurrentCulture) ₫</strong>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+            </section>
+        }
+        else if (Model.IsUpcoming)
+        {
+            <div class="holiday-event-status holiday-event-status--upcoming" role="status">
+                <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                <span>@T["EventPromotion.Upcoming"]</span>
+            </div>
+        }
+
+        @if (Model.HasActiveWheel)
+        {
+            <section class="holiday-event-wheel" aria-labelledby="holiday-wheel-title">
+                <div>
+                    <span><i class="bi bi-gift-fill" aria-hidden="true"></i> Quà tặng & vòng quay</span>
+                    <h2 id="holiday-wheel-title">Thử vận may cùng NAU BOOKS</h2>
+                    <p>Chương trình vòng quay đang hoạt động. Phần thưởng được xác nhận bởi hệ thống.</p>
+                </div>
+                <a class="btn btn-light" asp-controller="ChristmasWheel" asp-action="Index">
+                    Tham gia vòng quay <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </section>
+        }
+
+        <footer class="holiday-event-footer">
+            <a asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house" aria-hidden="true"></i>
+                @T["Information.Home"]
+            </a>
+            <a asp-controller="Books" asp-action="Index">
+                @T["EventPromotion.ExploreBooks"]
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </footer>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/event-promotion.js" asp-append-version="true" defer></script>
+}

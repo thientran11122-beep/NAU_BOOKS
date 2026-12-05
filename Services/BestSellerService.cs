@@ -119,6 +119,32 @@ public sealed class BestSellerService
         return books;
     }
 
+    public async Task<(IReadOnlyList<BestSellerBookViewModel> Books, int TotalCount, int Page)>
+        GetPublicPageAsync(int page, int pageSize)
+    {
+        var salesByBook = await _orderService.GetDeliveredSalesByBookAsync();
+        if (salesByBook.Count == 0)
+            return (Array.Empty<BestSellerBookViewModel>(), 0, 1);
+
+        var rankedBooks = await GetRankedBooksAsync(
+            salesByBook,
+            categoryId: null,
+            limit: int.MaxValue);
+        if (rankedBooks.Count == 0)
+            return (Array.Empty<BestSellerBookViewModel>(), 0, 1);
+
+        var boundedPageSize = Math.Clamp(pageSize, 1, 48);
+        var totalPages = (int)Math.Ceiling(rankedBooks.Count / (double)boundedPageSize);
+        var selectedPage = Math.Clamp(page, 1, totalPages);
+        var pageBooks = rankedBooks
+            .Skip((selectedPage - 1) * boundedPageSize)
+            .Take(boundedPageSize)
+            .ToList();
+        await AddRatingSummariesAsync(pageBooks);
+
+        return (pageBooks, rankedBooks.Count, selectedPage);
+    }
+
     public async Task<bool> SaveSettingsAsync(
         int productDisplayLimit,
         IEnumerable<BestSellerBookPreference> featuredBooks)

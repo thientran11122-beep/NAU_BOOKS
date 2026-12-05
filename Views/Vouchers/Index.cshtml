@@ -1,0 +1,275 @@
+@model NAU_BOOKS.Web.ViewModels.VoucherCatalogViewModel
+@{
+    ViewData["Title"] = "Kho mã giảm giá";
+    var hasVouchers = Model.Sections.Any(section => section.Vouchers.Count > 0);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/vouchers.css" asp-append-version="true" />
+}
+
+<main class="voucher-page container py-4 py-lg-5">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Mã giảm giá</li>
+        </ol>
+    </nav>
+
+    <header class="voucher-hero">
+        <div class="voucher-hero-copy">
+            <span class="voucher-hero-kicker"><i class="bi bi-stars"></i> ƯU ĐÃI DÀNH CHO BẠN</span>
+            <h1>KHO MÃ GIẢM GIÁ <span>NAU BOOKS</span></h1>
+            <p>Chọn mã phù hợp, kiểm tra điều kiện và áp dụng ngay cho giỏ sách của bạn.</p>
+            @if (Model.IsAuthenticated)
+            {
+                <a asp-controller="Account" asp-action="Vouchers" class="btn voucher-wallet-link">
+                    <i class="bi bi-wallet2 me-1"></i> Ví mã đã lưu
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login"
+                   asp-route-returnUrl="/Vouchers" class="btn voucher-wallet-link">
+                    <i class="bi bi-person-circle me-1"></i> Đăng nhập để lưu mã
+                </a>
+            }
+        </div>
+        <div class="voucher-hero-art" aria-hidden="true">
+            <span class="voucher-hero-ticket"><i class="bi bi-ticket-perforated-fill"></i></span>
+            <span class="voucher-hero-spark voucher-hero-spark-one">+</span>
+            <span class="voucher-hero-spark voucher-hero-spark-two">✦</span>
+            <span class="voucher-hero-seal">NAU<br />BOOKS</span>
+        </div>
+    </header>
+
+    @if (TempData["VoucherSuccess"] is string success)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-4" role="status">
+            @success
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+    @if (TempData["VoucherInfo"] is string info)
+    {
+        <div class="alert alert-info alert-dismissible fade show mt-4" role="status">
+            @info
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+    @if (TempData["VoucherError"] is string error)
+    {
+        <div class="alert alert-warning alert-dismissible fade show mt-4" role="alert">
+            @error
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+
+    @if (hasVouchers)
+    {
+        <div class="voucher-section-nav" aria-label="Nhóm mã giảm giá">
+            @foreach (var voucherGroup in Model.Sections.Where(group => group.Vouchers.Count > 0))
+            {
+                <a href="#voucher-@voucherGroup.Key">
+                    <i class="bi @voucherGroup.Icon"></i> @voucherGroup.Title
+                </a>
+            }
+        </div>
+
+        @foreach (var voucherGroup in Model.Sections)
+        {
+            if (voucherGroup.Vouchers.Count == 0)
+            {
+                continue;
+            }
+
+            <section class="voucher-section" id="voucher-@voucherGroup.Key">
+                <div class="voucher-section-heading">
+                    <div class="voucher-section-icon"><i class="bi @voucherGroup.Icon"></i></div>
+                    <div>
+                        <h2>@voucherGroup.Title</h2>
+                        <p>@voucherGroup.Description</p>
+                    </div>
+                    <span class="voucher-section-count">@voucherGroup.Vouchers.Count mã</span>
+                </div>
+
+                <div class="row g-3">
+                    @foreach (var voucher in voucherGroup.Vouchers)
+                    {
+                        var isUpcoming = voucher.StartsAtUtc > Model.ServerNowUtc;
+                        var remaining = voucher.UsageLimit.HasValue
+                            ? Math.Max(0, voucher.UsageLimit.Value - voucher.UsedCount)
+                            : (int?)null;
+                        var usagePercent = voucher.UsageLimit is > 0
+                            ? Math.Clamp((int)Math.Round(voucher.UsedCount * 100d / voucher.UsageLimit.Value), 0, 100)
+                            : 0;
+                        var userUseCount = Model.CurrentUserId == null
+                            ? 0
+                            : (voucher.Redemptions ?? new List<NAU_BOOKS.Web.Models.VoucherRedemption>())
+                                .Count(redemption => redemption.UserId == Model.CurrentUserId);
+                        var userLimitReached = Model.CurrentUserId != null &&
+                                               userUseCount >= voucher.PerUserLimit;
+                        var endsAtUnixMs = new DateTimeOffset(
+                            DateTime.SpecifyKind(voucher.EndsAtUtc, DateTimeKind.Utc))
+                            .ToUnixTimeMilliseconds();
+                        var discountLabel = voucher.DiscountType is "Percentage" or "Percent"
+                            ? $"Giảm {voucher.DiscountValue:0.##}%"
+                            : $"Giảm {voucher.DiscountValue:N0} đ";
+
+                        <div class="col-12 col-xl-6">
+                            <article class="voucher-card @(voucherGroup.IsExpired ? "is-expired" : "")">
+                                <div class="voucher-card-rail">
+                                    <i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i>
+                                    <span>NAU BOOKS</span>
+                                </div>
+                                <div class="voucher-card-content">
+                                    @if (!string.IsNullOrWhiteSpace(voucher.BannerImage))
+                                    {
+                                        <img class="voucher-card-banner"
+                                             src="@Url.Content(voucher.BannerImage)"
+                                             alt=""
+                                             loading="lazy" />
+                                    }
+                                    <div class="d-flex justify-content-between align-items-start gap-2">
+                                        <div>
+                                            <span class="voucher-discount">@discountLabel</span>
+                                            <h3>@voucher.Name</h3>
+                                        </div>
+                                        @if (voucherGroup.IsExpired)
+                                        {
+                                            <span class="badge text-bg-secondary flex-shrink-0">Đã hết hạn</span>
+                                        }
+                                        else if (isUpcoming)
+                                        {
+                                            <span class="badge text-bg-warning flex-shrink-0">Sắp diễn ra</span>
+                                        }
+                                        else if (voucher.UsageLimit.HasValue)
+                                        {
+                                            <span class="badge text-bg-danger flex-shrink-0">Còn @remaining lượt</span>
+                                        }
+                                        @if (!voucherGroup.IsExpired &&
+                                             !isUpcoming &&
+                                             voucher.EndsAtUtc - Model.ServerNowUtc <= TimeSpan.FromHours(24))
+                                        {
+                                            <span class="badge text-bg-warning flex-shrink-0">
+                                                Còn <span data-countdown data-ends-at="@endsAtUnixMs">đang tính...</span>
+                                            </span>
+                                        }
+                                        @if (userLimitReached && !voucherGroup.IsExpired)
+                                        {
+                                            <span class="badge text-bg-secondary flex-shrink-0">Bạn đã dùng hết lượt</span>
+                                        }
+                                    </div>
+
+                                    @if (!string.IsNullOrWhiteSpace(voucher.Description))
+                                    {
+                                        <p class="voucher-description">@voucher.Description</p>
+                                    }
+
+                                    <div class="voucher-code-row">
+                                        <span class="voucher-code">@voucher.Code</span>
+                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                data-copy-code="@voucher.Code">
+                                            <i class="bi bi-copy me-1"></i>Sao chép
+                                        </button>
+                                    </div>
+
+                                    <dl class="voucher-facts">
+                                        <div>
+                                            <dt>Đơn tối thiểu</dt>
+                                            <dd>@voucher.MinimumOrderAmount.ToString("N0") đ</dd>
+                                        </div>
+                                        @if (voucher.DiscountType is "Percentage" or "Percent" &&
+                                             voucher.MaximumDiscountAmount is > 0)
+                                        {
+                                            <div>
+                                                <dt>Giảm tối đa</dt>
+                                                <dd>@voucher.MaximumDiscountAmount.Value.ToString("N0") đ</dd>
+                                            </div>
+                                        }
+                                        <div>
+                                            <dt>Thời gian</dt>
+                                            <dd>@voucher.StartsAtUtc.AddHours(7).ToString("dd/MM HH:mm") – @voucher.EndsAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</dd>
+                                        </div>
+                                    </dl>
+
+                                    <div class="voucher-conditions">
+                                        <strong>Điều kiện áp dụng</strong>
+                                        <span>
+                                            @if (voucher.ApplicableCategories.Count == 0 &&
+                                                 voucher.ApplicableBookIds.Count == 0)
+                                            {
+                                                @:Áp dụng cho toàn bộ sách còn kinh doanh
+                                            }
+                                            else
+                                            {
+                                                @:Áp dụng cho sản phẩm thuộc phạm vi được chọn
+                                            }
+                                            @if (voucher.ExcludedBookIds.Count > 0)
+                                            {
+                                                @:; loại trừ @voucher.ExcludedBookIds.Count sách
+                                            }
+                                        </span>
+                                    </div>
+
+                                    @if (voucher.UsageLimit.HasValue)
+                                    {
+                                        <div class="voucher-usage">
+                                            <div class="d-flex justify-content-between small">
+                                                <span>Đã sử dụng</span>
+                                                <span>@voucher.UsedCount / @voucher.UsageLimit</span>
+                                            </div>
+                                            <div class="progress" role="progressbar"
+                                                 aria-label="Tỷ lệ lượt sử dụng"
+                                                 aria-valuenow="@usagePercent" aria-valuemin="0" aria-valuemax="100">
+                                                <div class="progress-bar" style="width:@usagePercent%"></div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    <div class="voucher-card-actions">
+                                        @if (!voucherGroup.IsExpired)
+                                        {
+                                            <form asp-controller="Vouchers" asp-action="Save" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@voucher.Id" />
+                                                <button type="submit" class="btn btn-outline-danger">
+                                                    <i class="bi bi-bookmark-plus me-1"></i>Lưu mã
+                                                </button>
+                                            </form>
+                                        }
+                                        @if (!voucherGroup.IsExpired && !isUpcoming && !userLimitReached)
+                                        {
+                                            <a asp-controller="Cart" asp-action="Index"
+                                               asp-route-voucherCode="@voucher.Code"
+                                               class="btn btn-danger">
+                                                Sử dụng ngay <i class="bi bi-arrow-right ms-1"></i>
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    }
+    else
+    {
+        <section class="voucher-empty">
+            <span><i class="bi bi-ticket-perforated"></i></span>
+            <h2>Chưa có mã giảm giá khả dụng</h2>
+            <p>Các chương trình mới sẽ xuất hiện tại đây khi được NAU BOOKS kích hoạt.</p>
+            <a asp-controller="Books" asp-action="Index" class="btn btn-danger">
+                Khám phá sách <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </section>
+    }
+
+    <div class="voucher-copy-feedback" role="status" aria-live="polite"></div>
+</main>
+
+@section Scripts {
+    <script src="~/js/vouchers.js" asp-append-version="true"></script>
+}

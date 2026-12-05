@@ -14,12 +14,150 @@
         <i class="bi bi-person-vcard"></i>
     </div>
 
+    @if (TempData["AvatarSuccess"] is string avatarSuccess)
+    {
+        <div class="alert alert-success" role="status">@avatarSuccess</div>
+    }
+    @if (TempData["AvatarError"] is string avatarError)
+    {
+        <div class="alert alert-danger" role="alert">@avatarError</div>
+    }
     @if (TempData["ProfileSuccess"] != null)
     {
         <div class="alert alert-success">@TempData["ProfileSuccess"]</div>
     }
 
-    <form asp-controller="Account" asp-action="Profile" method="post" enctype="multipart/form-data">
+    @if (Model.Membership is { } membership)
+    {
+        <section class="nau-membership-card mb-4" aria-labelledby="membership-title">
+            @if (membership.CelebrationPending)
+            {
+                <div class="nau-membership-celebration" role="status">
+                    <i class="bi bi-stars" aria-hidden="true"></i>
+                    Chúc mừng bạn đã lên hạng @membership.TierName!
+                </div>
+            }
+            <div class="nau-membership-main">
+                <div class="nau-membership-avatar">
+                    <i class="bi bi-person-fill" aria-hidden="true"></i>
+                    @if (!string.IsNullOrWhiteSpace(Model.AvatarUrl))
+                    {
+                        <img src="@Model.AvatarUrl" alt="" data-user-avatar />
+                    }
+                </div>
+                <div class="nau-membership-copy">
+                    <span class="nau-membership-eyebrow">NAU BOOKS MEMBERSHIP</span>
+                    <h4 id="membership-title">Hạng thành viên @membership.TierName</h4>
+                    <p class="mb-1">Đơn hàng giao thành công: <strong>@membership.CompletedOrderCount</strong></p>
+                    <small>
+                        Ngày đạt hạng:
+                        @(membership.AchievedAtUtc?.ToLocalTime().ToString("dd/MM/yyyy") ?? "Chưa ghi nhận")
+                    </small>
+                </div>
+                <img class="nau-membership-badge" src="@membership.BadgeImage"
+                     alt="Huy hiệu hạng @membership.TierName" />
+            </div>
+            <div class="nau-membership-progress">
+                <div class="d-flex justify-content-between gap-2 mb-2">
+                    @if (membership.NextTierName != null)
+                    {
+                        <span>Còn <strong>@membership.OrdersToNextTier</strong> đơn để lên hạng @membership.NextTierName</span>
+                    }
+                    else
+                    {
+                        <span>Bạn đang ở hạng thành viên cao nhất</span>
+                    }
+                    <strong>@membership.ProgressPercent%</strong>
+                </div>
+                <div class="progress" role="progressbar"
+                     aria-valuenow="@membership.ProgressPercent" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: @membership.ProgressPercent%"></div>
+                </div>
+            </div>
+            <div class="nau-membership-benefits">
+                <h5><i class="bi bi-gift me-2"></i>Quyền lợi hạng @membership.TierName</h5>
+                @if (membership.Benefits.Count > 0)
+                {
+                    <ul>
+                        @foreach (var benefit in membership.Benefits)
+                        {
+                            <li>
+                                <strong>@benefit.Name</strong>
+                                @if (!string.IsNullOrWhiteSpace(benefit.Description))
+                                {
+                                    <span> — @benefit.Description</span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="mb-0 text-muted">Quyền lợi đang được cập nhật.</p>
+                }
+                <a asp-controller="Account" asp-action="Vouchers" class="btn btn-sm btn-outline-danger mt-2">
+                    <i class="bi bi-ticket-perforated me-1"></i>Xem voucher của tôi
+                </a>
+            </div>
+        </section>
+    }
+
+    <section class="nau-avatar-editor mb-4" aria-labelledby="avatar-editor-title">
+        <div class="nau-avatar-editor-heading">
+            <div class="nau-profile-avatar-column">
+                <div class="nau-profile-avatar-preview"
+                     role="img" aria-label="@T["Account.Avatar"]">
+                    <i class="bi bi-person-fill nau-profile-avatar-fallback"
+                       id="profile-avatar-fallback" aria-hidden="true"></i>
+                    @if (!string.IsNullOrWhiteSpace(Model.AvatarUrl))
+                    {
+                        <img id="profile-avatar-preview" src="@Model.AvatarUrl"
+                             data-original-src="@Model.AvatarUrl"
+                             alt="" />
+                    }
+                    else
+                    {
+                        <img id="profile-avatar-preview" alt=""
+                             class="d-none" />
+                    }
+                    <button type="button" class="nau-avatar-camera"
+                            id="choose-avatar" aria-label="Thay đổi ảnh đại diện">
+                        <i class="bi bi-camera-fill" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <strong class="nau-avatar-editor-name">@Model.FullName</strong>
+            </div>
+        </div>
+        <div class="nau-avatar-editor-copy">
+            <h4 id="avatar-editor-title">Ảnh đại diện</h4>
+            <p>Ảnh của bạn sẽ hiển thị trên hồ sơ và các khu vực tài khoản.</p>
+            <button type="button" class="btn btn-outline-danger btn-sm"
+                    id="choose-avatar-text">
+                <i class="bi bi-camera me-1"></i>Thay đổi ảnh đại diện
+            </button>
+        </div>
+
+        <form asp-controller="Account" asp-action="UpdateAvatar"
+              method="post" enctype="multipart/form-data" id="avatar-form">
+            @Html.AntiForgeryToken()
+            <input type="file" id="avatar-file" name="avatarFile"
+                   class="visually-hidden"
+                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+            <div id="avatar-file-error" class="text-danger small mt-2"
+                 role="alert" hidden></div>
+            <div class="nau-avatar-editor-actions mt-3" id="avatar-actions" hidden>
+                <button type="submit" class="btn btn-danger btn-sm">
+                    <i class="bi bi-check2 me-1"></i>Lưu ảnh
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm"
+                        id="cancel-avatar">
+                    Hủy
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <form asp-controller="Account" asp-action="Profile" method="post">
         @Html.AntiForgeryToken()
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
         <div class="nau-form-row">
@@ -62,14 +200,6 @@
                 <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
             </div>
         </div>
-        <div class="nau-form-row">
-            <label asp-for="AvatarFile">@T["Account.Avatar"]</label>
-            <div>
-                <input asp-for="AvatarFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
-                <small>@T["Account.AvatarRules"]</small>
-                <span asp-validation-for="AvatarFile" class="text-danger small"></span>
-            </div>
-        </div>
         <div class="nau-profile-actions">
             <button type="submit"><i class="bi bi-save me-2"></i>@T["Account.SaveChanges"]</button>
         </div>
@@ -78,4 +208,81 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const input = document.getElementById("avatar-file");
+            const image = document.getElementById("profile-avatar-preview");
+            const fallback = document.getElementById("profile-avatar-fallback");
+            const actions = document.getElementById("avatar-actions");
+            const error = document.getElementById("avatar-file-error");
+            const originalSrc = image.dataset.originalSrc || "";
+            let previewUrl = null;
+
+            const showFallback = () => {
+                image.classList.add("d-none");
+                fallback.classList.remove("d-none");
+            };
+
+            const showImage = (src) => {
+                image.src = src;
+                image.classList.remove("d-none");
+                fallback.classList.add("d-none");
+            };
+
+            image.addEventListener("error", showFallback);
+            if (image.complete && image.naturalWidth === 0)
+                showFallback();
+
+            document.getElementById("choose-avatar").addEventListener("click", () => input.click());
+            document.getElementById("choose-avatar-text").addEventListener("click", () => input.click());
+
+            input.addEventListener("change", () => {
+                const file = input.files && input.files[0];
+                error.hidden = true;
+                error.textContent = "";
+                if (!file) return;
+
+                const extension = file.name.split(".").pop().toLowerCase();
+                const allowed = {
+                    jpg: "image/jpeg",
+                    jpeg: "image/jpeg",
+                    png: "image/png",
+                    webp: "image/webp"
+                };
+                if (file.size > 5 * 1024 * 1024 ||
+                    !allowed[extension] ||
+                    file.type !== allowed[extension]) {
+                    error.textContent = "Chọn JPG, JPEG, PNG hoặc WEBP hợp lệ, dung lượng tối đa 5MB.";
+                    error.hidden = false;
+                    input.value = "";
+                    actions.hidden = true;
+                    if (previewUrl) {
+                        URL.revokeObjectURL(previewUrl);
+                        previewUrl = null;
+                    }
+                    if (originalSrc) showImage(originalSrc);
+                    else showFallback();
+                    return;
+                }
+
+                if (previewUrl) URL.revokeObjectURL(previewUrl);
+                previewUrl = URL.createObjectURL(file);
+                showImage(previewUrl);
+                actions.hidden = false;
+            });
+
+            document.getElementById("cancel-avatar").addEventListener("click", () => {
+                input.value = "";
+                actions.hidden = true;
+                error.hidden = true;
+                error.textContent = "";
+                if (previewUrl) {
+                    URL.revokeObjectURL(previewUrl);
+                    previewUrl = null;
+                }
+                if (originalSrc) showImage(originalSrc);
+                else showFallback();
+            });
+        })();
+    </script>
 }

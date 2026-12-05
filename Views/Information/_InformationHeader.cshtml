@@ -1,0 +1,13 @@
+@model NAU_BOOKS.Web.ViewModels.InformationHeaderViewModel
+
+<header class="information-heading">
+    <nav aria-label="@T["Information.Breadcrumb"]">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">@T["Information.Home"]</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+        </ol>
+    </nav>
+    <span class="information-eyebrow">NAU BOOKS</span>
+    <h1>@Model.Title</h1>
+    <p>@Model.Intro</p>
+</header>

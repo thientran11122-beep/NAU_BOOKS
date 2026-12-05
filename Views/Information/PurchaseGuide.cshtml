@@ -1,0 +1,55 @@
+@model NAU_BOOKS.Web.ViewModels.InformationPageViewModel
+
+<main class="information-page container">
+    <partial name="_InformationHeader" model="Model.Header" />
+    <section class="row g-4 information-steps">
+        <div class="col-md-6 col-xl-4">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-search"></i></span>
+                <h2>@T["Information.Guide.SearchTitle"]</h2>
+                <p>@T["Information.Guide.SearchBody"]</p>
+                <a href="/Books">@T["Information.Guide.SearchTitle"] <i class="bi bi-arrow-up-right"></i></a>
+            </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-book"></i></span>
+                <h2>@T["Information.Guide.DetailsTitle"]</h2>
+                <p>@T["Information.Guide.DetailsBody"]</p>
+                <a href="/Books">@T["Information.Guide.SearchTitle"] <i class="bi bi-arrow-up-right"></i></a>
+            </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-cart3"></i></span>
+                <h2>@T["Information.Guide.CartTitle"]</h2>
+                <p>@T["Information.Guide.CartBody"]</p>
+                <a href="/Cart">@T["Header.Cart"] <i class="bi bi-arrow-up-right"></i></a>
+            </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-bag-check"></i></span>
+                <h2>@T["Information.Guide.OrderTitle"]</h2>
+                <p>@T["Information.Guide.OrderBody"]</p>
+                <a href="/Checkout">@T["Information.Guide.OrderTitle"] <i class="bi bi-arrow-up-right"></i></a>
+            </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-credit-card"></i></span>
+                <h2>@T["Information.Guide.PaymentTitle"]</h2>
+                <p>@T["Information.Guide.PaymentBody"]</p>
+            </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <article class="information-card h-100">
+                <span class="information-icon"><i class="bi bi-truck"></i></span>
+                <h2>@T["Information.Guide.TrackTitle"]</h2>
+                <p>@T["Information.Guide.TrackBody"]</p>
+                <a href="/Account/Login?returnUrl=%2FOrders">@T["Header.MyOrders"] <i class="bi bi-arrow-up-right"></i></a>
+            </article>
+        </div>
+    </section>
+    <partial name="_RelatedLinks" />
+</main>
